@@ -7,7 +7,7 @@ import '../support/qa_seed.dart';
 
 void registerProfileNavFlow() {
   qaTest(
-    'profile: plan badge, Go Pro, language, theme, legal, settings, logout',
+    'profile: plan badge, Go Pro, no theme/language, legal, settings, logout',
     (tester) async {
       await launchSignedIn(tester);
       await tapText(tester, 'Profile');
@@ -27,20 +27,9 @@ void registerProfileNavFlow() {
       await tapOn(tester, find.bySemanticsLabel(AppStrings.paywallClose));
       await waitGone(tester, find.text(AppStrings.paywallTitle));
 
-      // Language sheet → Bangla.
-      await tapText(tester, AppStrings.profileAppLanguage);
-      await waitFor(tester, find.text(AppStrings.profileLanguageNote));
-      await shot(tester, 'profile', 'language-sheet');
-      await tapText(tester, 'Bangla');
-      await waitFor(tester, find.text('Language preference saved.'));
-      await shot(tester, 'profile', 'language-saved');
-      await pumpFor(tester, const Duration(seconds: 4));
-
-      // Theme: Dark / Auto are "coming soon".
-      await tapText(tester, AppStrings.themeDark);
-      await tapText(tester, AppStrings.themeAuto);
-      await shot(tester, 'profile', 'theme-dark-auto-coming-soon');
-      await tapText(tester, AppStrings.themeLight);
+      // Theme and App language are hidden in v1 (#46).
+      expect(find.text(AppStrings.profileAppLanguage), findsNothing);
+      expect(find.text(AppStrings.themeDark), findsNothing);
 
       // Scroll to the lower groups.
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
@@ -51,10 +40,10 @@ void registerProfileNavFlow() {
       await waitFor(tester, find.text(AppStrings.paywallTitle));
       await tapOn(tester, find.bySemanticsLabel(AppStrings.paywallClose));
       await waitGone(tester, find.text(AppStrings.paywallTitle));
-      await tapText(tester, AppStrings.profilePrivacyTerms);
-      await waitFor(tester, find.byType(AlertDialog));
-      await shot(tester, 'profile', 'privacy-terms');
-      await tapText(tester, AppStrings.legalClose);
+      // Privacy Policy and Terms open the web pages in the browser (not
+      // tapped here: that would leave the app).
+      expect(find.text(AppStrings.privacyPolicyTitle), findsOneWidget);
+      expect(find.text(AppStrings.termsTitle), findsOneWidget);
 
       // More settings → back.
       await tapText(tester, AppStrings.profileMoreSettings);
