@@ -249,6 +249,64 @@ void main() {
     expect(_code(result), AiFailureCodes.offline);
     expect(_message(result), AiFailureMessages.offline);
   });
+
+  test('a retry that gets through once the connection is back shows its result '
+      'in place', () async {
+    final server = FakeAiServer([
+      const FakeAiReply.offline(),
+      const FakeAiReply.offline(),
+      const FakeAiReply.offline(),
+      FakeAiReply(200, aiSuccessBody('generateProfessionalSummary', _summary)),
+    ]);
+
+    final result = await serviceFor(
+      server,
+    ).generateProfessionalSummary(profile: _cv());
+
+    expect(
+      result.when(
+        success: (suggestion) => suggestion.suggestedText,
+        failure: (failure) => failure.message,
+      ),
+      'Flutter developer who ships.',
+    );
+    expect(server.requests, hasLength(4));
+    final keys = {
+      for (final request in server.requests) request.headers['Idempotency-Key'],
+    };
+    expect(keys, hasLength(1), reason: 'one key across every retry');
+  });
+
+  test('a request that may have reached the server is never reported as '
+      'offline', () async {
+    final cases = {
+      'dropped, then offline': [
+        const FakeAiReply.dropped(),
+        const FakeAiReply.offline(),
+      ],
+      'offline, then dropped on the last retry': [
+        const FakeAiReply.offline(),
+        const FakeAiReply.offline(),
+        const FakeAiReply.offline(),
+        const FakeAiReply.dropped(),
+      ],
+    };
+
+    for (final entry in cases.entries) {
+      final server = FakeAiServer(entry.value);
+      final result = await serviceFor(
+        server,
+      ).generateProfessionalSummary(profile: _cv());
+
+      expect(server.requests, hasLength(4), reason: entry.key);
+      expect(_code(result), AiFailureCodes.unconfirmed, reason: entry.key);
+      expect(
+        _message(result),
+        AiFailureMessages.unconfirmed,
+        reason: entry.key,
+      );
+    }
+  });
 }
 
 String? _code(Result<Object?> result) =>

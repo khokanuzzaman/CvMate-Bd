@@ -1066,6 +1066,12 @@ abstract final class AppStrings {
   static const String pendingAiCopied = 'Copied';
   static const String pendingAiClose = 'Close';
 
+  // AI request whose answer was lost after it may have reached the server
+  static const String aiResultUnconfirmed =
+      'Your connection dropped before the result arrived. If it was '
+      "created, you'll get it without a second charge: try again, or "
+      'reopen the app.';
+
   // Privacy, rating and feedback (Settings)
   static const String privacySection = 'Privacy';
   static const String shareUsageAnalytics = 'Share usage analytics';

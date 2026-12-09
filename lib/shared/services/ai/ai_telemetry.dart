@@ -36,6 +36,7 @@ class AiTelemetry {
     AiFailureCodes.quotaExceeded,
     AiFailureCodes.rateLimited,
     AiFailureCodes.offline,
+    AiFailureCodes.unconfirmed,
     AiFailureCodes.consentRequired,
     AiFailureCodes.authRequired,
   };
@@ -74,7 +75,8 @@ class AiTelemetry {
       AiFailureCodes.rateLimited => AiResult.rateLimited,
       AiFailureCodes.unavailable => AiResult.unavailable,
       AiFailureCodes.tooLong => AiResult.tooLong,
-      AiFailureCodes.offline => AiResult.offline,
+      // A lost connection either way; analytics has no separate value yet.
+      AiFailureCodes.offline || AiFailureCodes.unconfirmed => AiResult.offline,
       _ => AiResult.error,
     };
   }
