@@ -991,7 +991,8 @@ abstract final class AppStrings {
 
   static const String logOutTitle = 'Log out';
   static const String logOutBody =
-      'Log out now? Your local CVs and drafts will remain on this device.';
+      'Log out now? Your CVs stay on this device but are hidden until you '
+      'log in again.';
   static const String logOutCancel = 'Cancel';
   static const String legalClose = 'Close';
   static const String privacyPolicyTitle = 'Privacy Policy';
@@ -1027,8 +1028,8 @@ abstract final class AppStrings {
       'Need help? Use "Report a problem / Send feedback" below. We read every '
       'message, and if you allow it we reply to your sign-in email.';
   static const String settingsLogOutBody =
-      'Log out of CvMate now? Your local CVs and drafts will stay on this '
-      'device.';
+      'Log out of CvMate now? Your CVs stay on this device but are hidden '
+      'until you log in again.';
   static const String settingsGuestModeBody =
       'You are using CvMate without an account. Your data stays on this '
       'device.';

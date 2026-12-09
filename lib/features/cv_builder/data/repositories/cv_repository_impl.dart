@@ -48,6 +48,19 @@ class CvRepositoryImpl implements CvRepository {
 
   String? get _uid => _authRepository.currentUser?.uid;
 
+  /// The account that owns CVs on this device right now. Guests (signed out
+  /// or anonymous) own nothing: their CVs stay unowned until the first
+  /// account signs in and adopts them.
+  String? get _ownerUid {
+    final user = _authRepository.currentUser;
+    return user == null || user.isAnonymous ? null : user.uid;
+  }
+
+  /// A CV saved by another account stays on the device but is hidden, so a
+  /// later guest or account never sees or adopts it.
+  static bool _isVisibleTo(LocalCv cv, String? owner) =>
+      cv.ownerUid == null || cv.ownerUid == owner;
+
   @override
   Future<CvProfile> createEmptyCv({String? title}) async {
     final now = DateTime.now();
@@ -108,16 +121,37 @@ class CvRepositoryImpl implements CvRepository {
 
   @override
   Future<List<CvProfile>> getAllCvs() async {
-    final dtos = await _localDataSource.getAllCvs();
-    final profiles = dtos.map((dto) => dto.profile).toList()
-      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final owner = _ownerUid;
+    final stored = await _localDataSource.getAllCvs();
+    final profiles = [
+      for (final cv in stored)
+        if (_isVisibleTo(cv, owner)) cv.dto.profile,
+    ]..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
     return profiles;
   }
 
   @override
   Future<CvProfile?> getCvById(String id) async {
-    final dto = await _localDataSource.getCvById(id);
-    return dto?.profile;
+    final cv = await _localDataSource.getCvById(id);
+    if (cv == null || !_isVisibleTo(cv, _ownerUid)) {
+      return null;
+    }
+    return cv.dto.profile;
+  }
+
+  /// Gives every unowned (guest) CV on this device to the signed-in account.
+  /// No-op for guests. Called before sync and before logout, so CVs made
+  /// while signed in never fall back to the guest or to the next account.
+  Future<void> adoptGuestCvs() async {
+    final owner = _ownerUid;
+    if (owner == null) {
+      return;
+    }
+    for (final cv in await _localDataSource.getAllCvs()) {
+      if (cv.ownerUid == null) {
+        await _localDataSource.saveCv(cv.dto, ownerUid: owner);
+      }
+    }
   }
 
   @override
@@ -127,7 +161,7 @@ class CvRepositoryImpl implements CvRepository {
       updatedAt: DateTime.now(),
     );
     final dto = CvProfileDto(normalized);
-    await _localDataSource.saveCv(dto);
+    await _localDataSource.saveCv(dto, ownerUid: _ownerUid);
     _mirror((uid) => _remoteDataSource.upsert(uid, dto));
     return normalized;
   }
@@ -136,11 +170,15 @@ class CvRepositoryImpl implements CvRepository {
   /// pushes any local CVs the cloud is missing or older on. Conflict policy v1:
   /// last-write-wins by `updatedAt`; a local CV without a remote counterpart is
   /// never dropped. No-ops when signed out or when Firestore is unreachable.
+  /// Only guest CVs and this account's own CVs are pushed: CVs another account
+  /// left on the device stay hidden and are never uploaded here.
   Future<void> pullAndReconcile() async {
     final uid = _uid;
     if (uid == null) {
       return;
     }
+    final owner = _ownerUid;
+    await adoptGuestCvs();
 
     final List<CvProfileDto> remoteDtos;
     try {
@@ -152,8 +190,8 @@ class CvRepositoryImpl implements CvRepository {
     }
 
     final localById = {
-      for (final dto in await _localDataSource.getAllCvs())
-        dto.profile.id: dto.profile,
+      for (final cv in await _localDataSource.getAllCvs())
+        if (_isVisibleTo(cv, owner)) cv.dto.profile.id: cv.dto.profile,
     };
     final remoteById = {for (final dto in remoteDtos) dto.profile.id: dto.profile};
 
@@ -161,7 +199,7 @@ class CvRepositoryImpl implements CvRepository {
     for (final remote in remoteById.values) {
       final local = localById[remote.id];
       if (local == null || remote.updatedAt.isAfter(local.updatedAt)) {
-        await _localDataSource.saveCv(CvProfileDto(remote));
+        await _localDataSource.saveCv(CvProfileDto(remote), ownerUid: owner);
       }
     }
 
