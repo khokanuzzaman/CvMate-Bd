@@ -215,6 +215,21 @@ void main() {
     expect(find.text(AppStrings.paywallRestoredNothing), findsOneWidget);
   });
 
+  testWidgets('a restore that finds Pro before the server catches up says '
+      'the plan was found, never "Payment received"', (tester) async {
+    final billing = FakeBillingService(
+      restoreOutcome: const PurchaseOutcome.completed(hasPro: true),
+    );
+    await _open(tester, billing: billing);
+
+    await _tap(tester, find.text(AppStrings.paywallRestore));
+
+    expect(billing.restoreCount, 1);
+    expect(find.text(AppStrings.paywallRestoreActivationSlow), findsOneWidget);
+    expect(find.text(AppStrings.paywallActivationSlow), findsNothing);
+    expect(find.text(AppStrings.paywallTitle), findsOneWidget);
+  });
+
   testWidgets('no countdowns or fake urgency', (tester) async {
     await _open(tester);
     await _tap(tester, find.text(AppStrings.paywallYearly));

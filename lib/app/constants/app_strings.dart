@@ -674,6 +674,9 @@ abstract final class AppStrings {
       'automatically.';
   static const String paywallRestoredNothing =
       'No active subscription was found for this store account.';
+  static const String paywallRestoreActivationSlow =
+      'We found your plan. Activating it can take a minute — your plan '
+      'updates automatically.';
   static const String paywallProActive =
       "You're Pro. Thanks for supporting "
       'CvMate!';
