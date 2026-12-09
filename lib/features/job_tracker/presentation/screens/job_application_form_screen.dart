@@ -580,6 +580,7 @@ class _ContactAndNotesCard extends StatelessWidget {
             label: 'Contact email',
             hintText: 'Optional',
             keyboardType: TextInputType.emailAddress,
+            autocorrect: false,
           ),
           const SizedBox(height: AppSpacing.s14),
           AppTextArea(
