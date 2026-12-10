@@ -1010,7 +1010,7 @@ abstract final class AppStrings {
   static const String profileLogIn = 'Log in';
   static const String profileCreateAccount = 'Create account';
   static String profileVersion(String version) => 'CvMate $version';
-  static const String profileHowToUse = 'How to use CvMate';
+  static const String profileHelp = 'Help';
   static const String profileReplayIntro = 'Replay intro';
   static const String guestBackupHint =
       'Your CVs are saved only on this device. Sign in to back them up.';
@@ -1115,6 +1115,68 @@ abstract final class AppStrings {
   static const String pendingAiCopy = 'Copy';
   static const String pendingAiCopied = 'Copied';
   static const String pendingAiClose = 'Close';
+
+  // Builder coach marks (one-time tips)
+  static String tipProgress(int steps) =>
+      '$steps short steps, saved automatically.';
+  static const String tipAiImprove =
+      'Stuck? Tap here and AI writes a first draft you can edit.';
+  static const String tipPreview = 'Tap the eye to preview your CV any time.';
+  static const String tipGotIt = 'Got it';
+  static const String tipDismiss = 'Dismiss tip';
+
+  // Guest account sheet
+  static const String accountPromptTitle =
+      'Back up your CV and use AI — create a free account';
+  static const String accountPromptBody =
+      'Keep your CV safe if you change phones, and sign in on any device.';
+  static String accountPromptFree(int aiActions, int exports) =>
+      'Free includes $aiActions AI actions and $exports '
+      '${exports == 1 ? 'export' : 'exports'}.';
+  static const String accountPromptCreate = 'Create account';
+  static const String accountPromptLater = 'Later';
+
+  // Home: Getting started checklist
+  static const String checklistTitle = 'Getting started';
+  static String checklistProgress(int done, int total) =>
+      '$done of $total done';
+  static const String checklistHide = 'Hide checklist';
+  static const String checklistCreateCv = 'Create your CV';
+  static const String checklistFillSections = 'Fill 3 sections';
+  static const String checklistTryAi = 'Try AI improve';
+  static const String checklistPickTemplate = 'Pick a template';
+  static const String checklistExport = 'Export your PDF';
+  static String checklistItemDone(String label) => '$label, done';
+
+  // First export
+  static const String firstExportTitle = 'Your CV is ready';
+  static const String firstExportBody =
+      'Send it to employers, or make a version for one job.';
+  static const String firstExportShare = 'Share';
+  static const String firstExportTailor = 'Tailor it to a job post next';
+
+  // Profile > How to use CvMate
+  static const String howToTitle = 'How to use CvMate';
+  static const String howToBuildTitle = 'Build your CV';
+  static const String howToBuildBody =
+      'Fill 7 short steps. Everything saves as you go.';
+  static const String howToTemplatesTitle = 'Pick a template';
+  static const String howToTemplatesBody =
+      'Switch templates any time from the preview. Your content stays.';
+  static const String howToAiTitle = 'Improve with AI';
+  static const String howToAiBody =
+      'AI drafts a summary, bullets or skills. Edit them before you save.';
+  static const String howToTailorTitle = 'Tailor to a job';
+  static const String howToTailorBody =
+      'Paste a job post to get a version of your CV that matches it.';
+  static const String howToAtsTitle = 'Check the ATS score';
+  static const String howToAtsBody =
+      'See which keywords a job wants and which ones your CV misses.';
+  static const String howToExportTitle = 'Export and apply';
+  static const String howToExportBody =
+      'Download a clean PDF and share it straight from your phone.';
+  static const String howToMore = 'More';
+  static const String howToSendFeedback = 'Send feedback';
 
   // Privacy, rating and feedback (Settings)
   static const String privacySection = 'Privacy';
