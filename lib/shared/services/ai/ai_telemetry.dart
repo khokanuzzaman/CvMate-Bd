@@ -18,7 +18,7 @@ final aiTelemetryProvider = Provider<AiTelemetry>((ref) {
 
 /// What one AI request reports: `ai_action_start` / `ai_action_result`,
 /// `quota_exhausted`, a non-fatal with the error code for real failures, and
-/// the rating rules (a success after tailoring, a setback after an error).
+/// the rating rules (no rating request in a launch with an AI error).
 /// Never the prompt, the CV or the answer.
 class AiTelemetry {
   const AiTelemetry({
@@ -50,12 +50,11 @@ class AiTelemetry {
       analytics.log(AnalyticsEvent.aiActionResult(action, result, elapsed)),
     );
     if (failure == null) {
-      if (action == AiAction.tailorCv) {
-        unawaited(review.onTailoringSucceeded());
-      }
       return;
     }
-    review.recordSetback();
+    if (failure.code != AiFailureCodes.consentRequired) {
+      review.recordError();
+    }
     if (result == AiResult.quota) {
       unawaited(analytics.log(AnalyticsEvent.quotaExhausted(action)));
     }

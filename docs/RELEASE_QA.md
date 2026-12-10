@@ -125,14 +125,14 @@ Also check:
 
 ## 8. Ratings prompt rules
 
-- [ ] **First launch:** after a successful export, no rating prompt.
-- [ ] **Second launch or later:** after a successful export, the iOS rating
+- [ ] **First launch:** after two successful exports, no rating prompt.
+- [ ] **Second launch or later:** the 1st export never asks; after the 2nd
+      successful export (or applying an AI result), the iOS rating
       sheet may appear. In TestFlight it never appears, so check that
       `review_prompt_requested` shows in DebugView instead.
-- [ ] There is no prompt within 10 minutes of an AI error, a failed export or
-      the paywall.
-- [ ] There is no prompt after the 1st tailoring; the 2nd successful tailoring
-      may ask.
+- [ ] There is no prompt for the rest of a launch that had an AI error or a
+      failed export, and none within 10 minutes of the paywall.
+- [ ] Saving a tailored copy or applying an AI suggestion may ask.
 - [ ] There is never a "Do you like CvMate?" question before the system sheet.
 - [ ] Settings > **Rate CvMate** opens the App Store page.
 
