@@ -10,6 +10,7 @@ import 'package:careermatebd/features/cover_letter/presentation/controllers/cove
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_flow_controller.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_record.dart';
+import 'package:careermatebd/shared/services/entitlement/entitlement_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -25,7 +26,7 @@ const _jobPost =
     'interfaces with React, JavaScript, TypeScript, Next.js, REST API and Git. '
     'Experience with CI/CD, design systems and Agile teams is a plus.';
 
-const _usedFreeExport = EntitlementRecord(freeExportsUsed: 1);
+const _usedFreeExport = EntitlementRecord(freeExportsUsed: kFreeExportLimit);
 
 Future<CoreFlowApp> _open(
   WidgetTester tester, {

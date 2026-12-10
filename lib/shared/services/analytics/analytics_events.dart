@@ -1,6 +1,8 @@
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_step.dart';
+import 'package:careermatebd/features/guidance/domain/builder_tips.dart';
+import 'package:careermatebd/features/guidance/domain/getting_started.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:flutter/foundation.dart';
 
@@ -24,11 +26,41 @@ class AnalyticsEvent {
 
   static const appOpen = AnalyticsEvent._('app_open');
 
-  factory AnalyticsEvent.onboardingStep(int step) =>
-      AnalyticsEvent._('onboarding_step', {'step': step});
+  /// [card]: 1–3, the welcome card on screen.
+  factory AnalyticsEvent.onboardingView(int card) =>
+      AnalyticsEvent._('onboarding_view', {'card': card});
 
-  factory AnalyticsEvent.onboardingComplete(OnboardingChoice choice) =>
-      AnalyticsEvent._('onboarding_complete', {'choice': choice.wire});
+  factory AnalyticsEvent.onboardingSkip(int atCard) =>
+      AnalyticsEvent._('onboarding_skip', {'at_card': atCard});
+
+  factory AnalyticsEvent.onboardingGoal(GoalProperty goal) =>
+      AnalyticsEvent._('onboarding_goal', {'goal': goal.wire});
+
+  factory AnalyticsEvent.onboardingMarket(MarketProperty market) =>
+      AnalyticsEvent._('onboarding_market', {'market': market.wire});
+
+  factory AnalyticsEvent.onboardingComplete(OnboardingPath path) =>
+      AnalyticsEvent._('onboarding_complete', {'path': path.wire});
+
+  factory AnalyticsEvent.tipShown(BuilderTip tip) =>
+      AnalyticsEvent._('tip_shown', {'tip_id': _snake(tip.name)});
+
+  factory AnalyticsEvent.tipDismissed(BuilderTip tip) =>
+      AnalyticsEvent._('tip_dismissed', {'tip_id': _snake(tip.name)});
+
+  static const accountPromptShown = AnalyticsEvent._('account_prompt_shown');
+  static const accountPromptAccepted = AnalyticsEvent._(
+    'account_prompt_accepted',
+  );
+  static const accountPromptLater = AnalyticsEvent._('account_prompt_later');
+
+  factory AnalyticsEvent.checklistItemDone(ChecklistItem item) =>
+      AnalyticsEvent._('checklist_item_done', {'item': _snake(item.name)});
+
+  static const checklistDismissed = AnalyticsEvent._('checklist_dismissed');
+  static const firstCvCreated = AnalyticsEvent._('first_cv_created');
+  static const firstAiUsed = AnalyticsEvent._('first_ai_used');
+  static const firstExport = AnalyticsEvent._('first_export');
 
   factory AnalyticsEvent.signUp(AuthMethod method) =>
       AnalyticsEvent._('sign_up', {'method': method.wire});
@@ -167,8 +199,21 @@ abstract final class AnalyticsSchema {
   /// range as `(min, max)`.
   static final Map<String, Map<String, Object>> events = {
     'app_open': {},
-    'onboarding_step': {'step': (1, 3)},
-    'onboarding_complete': {'choice': _wires(OnboardingChoice.values)},
+    'onboarding_view': {'card': (1, 3)},
+    'onboarding_skip': {'at_card': (1, 3)},
+    'onboarding_goal': {'goal': _wires(GoalProperty.values)},
+    'onboarding_market': {'market': _wires(MarketProperty.values)},
+    'onboarding_complete': {'path': _wires(OnboardingPath.values)},
+    'tip_shown': {'tip_id': _names(BuilderTip.values)},
+    'tip_dismissed': {'tip_id': _names(BuilderTip.values)},
+    'account_prompt_shown': {},
+    'account_prompt_accepted': {},
+    'account_prompt_later': {},
+    'checklist_item_done': {'item': _names(ChecklistItem.values)},
+    'checklist_dismissed': {},
+    'first_cv_created': {},
+    'first_ai_used': {},
+    'first_export': {},
     'sign_up': {'method': _wires(AuthMethod.values)},
     'login': {'method': _wires(AuthMethod.values)},
     'logout': {},

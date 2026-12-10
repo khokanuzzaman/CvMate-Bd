@@ -7,23 +7,25 @@ import '../../../helpers/builder_harness.dart';
 
 void main() {
   test(
-    'first export is allowed and the second is blocked (fair 1 free)',
+    'two exports are allowed and the third is blocked (fair 2 free)',
     () async {
       final store = FakeEntitlementStore();
       final service = EntitlementService(store);
+      expect(kFreeExportLimit, 2);
 
-      final first = await service.checkExport(cvId: 'cv-a');
-      expect(first, ExportAccess.freeExport);
-      expect(await service.remainingFreeExports, 1);
-
-      await service.recordSuccessfulExport(first);
+      for (var used = 0; used < kFreeExportLimit; used++) {
+        expect(await service.remainingFreeExports, kFreeExportLimit - used);
+        final access = await service.checkExport(cvId: 'cv-a');
+        expect(access, ExportAccess.freeExport);
+        await service.recordSuccessfulExport(access);
+      }
 
       expect(await service.checkExport(cvId: 'cv-a'), ExportAccess.blocked);
       expect(await service.remainingFreeExports, 0);
       expect(
         store.saveCount,
-        1,
-        reason: 'exactly one successful export persisted',
+        kFreeExportLimit,
+        reason: 'each successful export persisted',
       );
     },
   );
@@ -39,7 +41,7 @@ void main() {
 
       expect(
         await service.remainingFreeExports,
-        1,
+        kFreeExportLimit,
         reason: 'checks do not consume',
       );
       expect(
@@ -65,7 +67,9 @@ void main() {
 
   test('an expired cached Pro is not Pro', () async {
     final service = EntitlementService(
-      FakeEntitlementStore(const EntitlementRecord(freeExportsUsed: 1)),
+      FakeEntitlementStore(
+        const EntitlementRecord(freeExportsUsed: kFreeExportLimit),
+      ),
       server: _Server(
         AiEntitlement(
           isPro: true,
@@ -94,11 +98,16 @@ void main() {
     final service = EntitlementService(store, server: server);
 
     expect(await service.checkExport(cvId: 'cv-old'), ExportAccess.unlockedCv);
-    // The free export comes first; the purchased unlock is kept.
-    expect(await service.checkExport(cvId: 'cv-new'), ExportAccess.freeExport);
+    // The free exports come first; the purchased unlock is kept.
+    for (var i = 0; i < kFreeExportLimit; i++) {
+      expect(
+        await service.checkExport(cvId: 'cv-new'),
+        ExportAccess.freeExport,
+      );
+      await service.recordSuccessfulExport(ExportAccess.freeExport);
+    }
     expect(server.claims, isEmpty);
 
-    await service.recordSuccessfulExport(ExportAccess.freeExport);
     expect(await service.checkExport(cvId: 'cv-new'), ExportAccess.unlockedCv);
     expect(server.claims, ['cv-new']);
   });
@@ -108,7 +117,9 @@ void main() {
       const AiEntitlement(isPro: false, actionsLeft: 0, cvExportUnlocks: 1),
     );
     final service = EntitlementService(
-      FakeEntitlementStore(const EntitlementRecord(freeExportsUsed: 1)),
+      FakeEntitlementStore(
+        const EntitlementRecord(freeExportsUsed: kFreeExportLimit),
+      ),
       server: server,
     );
 

@@ -10,6 +10,7 @@ import 'package:careermatebd/shared/services/billing/billing_service.dart';
 import 'package:careermatebd/shared/services/billing/fake_billing_service.dart';
 import 'package:careermatebd/shared/services/entitlement/ai_entitlement.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_record.dart';
+import 'package:careermatebd/shared/services/entitlement/entitlement_service.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,7 +26,7 @@ void main() {
       'continues on the unlocked CV', (tester) async {
     var exports = 0;
     final store = FakeEntitlementStore(
-      const EntitlementRecord(freeExportsUsed: 1),
+      const EntitlementRecord(freeExportsUsed: kFreeExportLimit),
     );
     final entitlement = FakeAiEntitlementController(
       freeEntitlement,

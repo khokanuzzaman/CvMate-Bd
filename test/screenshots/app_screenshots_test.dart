@@ -32,7 +32,10 @@ import 'package:careermatebd/features/settings/presentation/controllers/settings
 import 'package:careermatebd/shared/services/entitlement/entitlement_store.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:careermatebd/features/interview_prep/data/repositories/interview_prep_session_repository_impl.dart';
+import 'package:careermatebd/features/guidance/presentation/screens/how_to_use_screen.dart';
+import 'package:careermatebd/features/onboarding/presentation/screens/onboarding_personalize_screen.dart';
 import 'package:careermatebd/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:careermatebd/features/onboarding/presentation/screens/onboarding_start_screen.dart';
 import 'package:careermatebd/features/splash/presentation/screens/splash_screen.dart';
 import 'package:careermatebd/features/subscription/presentation/screens/paywall_screen.dart';
 import 'package:careermatebd/features/tailoring/presentation/screens/tailoring_screen.dart';
@@ -157,6 +160,31 @@ void main() {
       final key = GlobalKey();
       await pumpScreenshotScreen(tester, key, const OnboardingScreen());
       await expectCaptured(tester, key, '03_onboarding');
+    });
+
+    testWidgets('onboarding personalize', (tester) async {
+      useScreenshotSurface(tester);
+      final key = GlobalKey();
+      await pumpScreenshotScreen(
+        tester,
+        key,
+        const OnboardingPersonalizeScreen(),
+      );
+      await expectCaptured(tester, key, '03b_onboarding_personalize');
+    });
+
+    testWidgets('onboarding start', (tester) async {
+      useScreenshotSurface(tester);
+      final key = GlobalKey();
+      await pumpScreenshotScreen(tester, key, const OnboardingStartScreen());
+      await expectCaptured(tester, key, '03c_onboarding_start');
+    });
+
+    testWidgets('how to use CvMate', (tester) async {
+      useScreenshotSurface(tester);
+      final key = GlobalKey();
+      await pumpScreenshotScreen(tester, key, const HowToUseScreen());
+      await expectCaptured(tester, key, '24d_how_to_use');
     });
 
     testWidgets('login', (tester) async {
