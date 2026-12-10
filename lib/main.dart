@@ -4,6 +4,7 @@ import 'package:careermatebd/firebase_options.dart';
 import 'package:careermatebd/shared/services/app_check/app_check_service.dart';
 import 'package:careermatebd/shared/services/crash/crash_reporter.dart';
 import 'package:careermatebd/shared/services/entitlement/ai_entitlement_repository.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
 import 'package:careermatebd/shared/services/review/review_prompt_store.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/widgets.dart';
@@ -32,6 +33,7 @@ Future<void> main() async {
   await Hive.initFlutter();
   await HiveAiEntitlementCache.openBox();
   await HiveReviewPromptStore.openBox();
+  await HiveGuidanceStore.openBox();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await activateAppCheck();

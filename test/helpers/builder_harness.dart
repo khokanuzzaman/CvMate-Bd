@@ -13,6 +13,7 @@ import 'package:careermatebd/shared/services/entitlement/entitlement_store.dart'
 import 'package:careermatebd/shared/services/pdf/cv_pdf_rasterizer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -53,6 +54,7 @@ Future<ProviderContainer> pumpBuilderApp(
   String initialLocation = builderPath,
   String? loadDraftId,
   CvPdfRasterizer? rasterizer,
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = const Size(390, 1500);
   tester.view.devicePixelRatio = 1;
@@ -66,6 +68,7 @@ Future<ProviderContainer> pumpBuilderApp(
       cvPdfRasterizerProvider.overrideWithValue(
         rasterizer ?? testPdfRasterizer(),
       ),
+      ...overrides,
     ],
   );
   addTearDown(container.dispose);

@@ -5,6 +5,8 @@ import 'package:careermatebd/shared/services/ai/ai_server_client.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:careermatebd/shared/services/crash/crash_reporter.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_controller.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
 import 'package:careermatebd/shared/services/review/review_prompter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,6 +15,9 @@ final aiTelemetryProvider = Provider<AiTelemetry>((ref) {
     analytics: ref.watch(analyticsServiceProvider),
     crash: ref.watch(crashReporterProvider),
     review: ref.watch(reviewPrompterProvider),
+    onSuccess: () => ref
+        .read(guidanceControllerProvider.notifier)
+        .markOnce(GuidanceFlag.firstAiUsed),
   );
 });
 
@@ -25,11 +30,15 @@ class AiTelemetry {
     required this.analytics,
     required this.crash,
     required this.review,
+    this.onSuccess,
   });
 
   final AnalyticsService analytics;
   final CrashReporter crash;
   final ReviewPrompter review;
+
+  /// After any successful AI action (the "Try AI improve" checklist item).
+  final void Function()? onSuccess;
 
   /// Codes that are normal states, not failures worth a crash report.
   static const Set<String> _expected = {
@@ -50,6 +59,7 @@ class AiTelemetry {
       analytics.log(AnalyticsEvent.aiActionResult(action, result, elapsed)),
     );
     if (failure == null) {
+      onSuccess?.call();
       return;
     }
     if (failure.code != AiFailureCodes.consentRequired) {

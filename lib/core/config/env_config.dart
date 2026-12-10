@@ -28,14 +28,15 @@ abstract final class EnvConfig {
   /// Set it to false to use the AI server in a debug build.
   static bool get useMockAi => _readBool('USE_MOCK_AI', defaultValue: true);
 
-  /// Whether this build answers AI features with the mock. Never in release:
-  /// a release build always uses the AI server.
+  /// Whether this build answers AI features with the mock (and shows the
+  /// MOCK AI ribbon). Debug builds only: release and profile builds always use
+  /// the AI server.
   static bool get isMockAiActive =>
-      mockAiActive(isRelease: kReleaseMode, flag: useMockAi);
+      mockAiActive(isDebug: kDebugMode, flag: useMockAi);
 
-  /// The rule behind [isMockAiActive]: release ignores the USE_MOCK_AI flag.
-  static bool mockAiActive({required bool isRelease, required bool flag}) =>
-      !isRelease && flag;
+  /// The rule behind [isMockAiActive]: only a debug build honours USE_MOCK_AI.
+  static bool mockAiActive({required bool isDebug, required bool flag}) =>
+      isDebug && flag;
 
   /// Why this build must not start, or null when its AI setup is acceptable.
   ///
