@@ -670,6 +670,16 @@ class CvBuilderController extends Notifier<CvBuilderState> {
     _logCreatedIfPending();
   }
 
+  /// The first CV from onboarding: the chosen market style and, when known,
+  /// its suggested template. Not a `template_selected`: the user did not pick
+  /// it.
+  void applyStarterPreset(CvStyle style, {CvTemplate? template}) {
+    if (template != null) {
+      _updateDraft(state.draft.copyWith(template: template));
+    }
+    applyStyle(style);
+  }
+
   /// Switches one field on or off without touching the others.
   void setFieldShown(PersonalField field, bool shown) {
     final fields = {...state.draft.shownFields};

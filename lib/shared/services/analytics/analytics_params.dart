@@ -310,3 +310,26 @@ enum PlanProperty implements AnalyticsValue {
   @override
   String get wire => name;
 }
+
+/// The `goal` user property: the onboarding answer, same names as
+/// `OnboardingGoal`.
+enum GoalProperty implements AnalyticsValue {
+  firstJob,
+  betterJob,
+  jobAbroad,
+  exploring;
+
+  @override
+  String get wire => _snake(name);
+}
+
+/// The `market` user property: the onboarding answer, same names as
+/// `OnboardingMarket`.
+enum MarketProperty implements AnalyticsValue {
+  bangladesh,
+  gulf,
+  international;
+
+  @override
+  String get wire => _snake(name);
+}
