@@ -18,6 +18,7 @@ import 'package:careermatebd/features/cv_builder/presentation/screens/cv_declara
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_sections_screen.dart';
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_style_screen.dart';
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_template_screen.dart';
+import 'package:careermatebd/features/guidance/presentation/screens/how_to_use_screen.dart';
 import 'package:careermatebd/features/home/presentation/screens/home_screen.dart';
 import 'package:careermatebd/features/interview_prep/presentation/screens/interview_prep_screen.dart';
 import 'package:careermatebd/features/job_tracker/presentation/screens/job_application_details_screen.dart';
@@ -127,6 +128,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.introReplayPath,
         name: RouteNames.introReplay,
         builder: (context, state) => const OnboardingScreen(replay: true),
+      ),
+      GoRoute(
+        path: RouteNames.howToUsePath,
+        name: RouteNames.howToUse,
+        builder: (context, state) => const HowToUseScreen(),
       ),
       GoRoute(
         path: RouteNames.homePath,

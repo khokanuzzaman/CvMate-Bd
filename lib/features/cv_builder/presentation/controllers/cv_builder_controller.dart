@@ -21,6 +21,8 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_bui
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_controller.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final cvBuilderControllerProvider =
@@ -298,6 +300,9 @@ class CvBuilderController extends Notifier<CvBuilderState> {
   void selectTemplate(CvTemplate template) {
     _updateDraft(state.draft.copyWith(template: template));
     _log(AnalyticsEvent.templateSelected(template));
+    ref
+        .read(guidanceControllerProvider.notifier)
+        .markOnce(GuidanceFlag.templatePicked);
   }
 
   void addEducation(EducationInfo educationInfo) {

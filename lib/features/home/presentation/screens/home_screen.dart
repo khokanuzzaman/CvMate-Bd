@@ -17,6 +17,9 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
+import 'package:careermatebd/features/guidance/domain/getting_started.dart';
+import 'package:careermatebd/features/guidance/presentation/controllers/getting_started_provider.dart';
+import 'package:careermatebd/features/guidance/presentation/widgets/getting_started_card.dart';
 import 'package:careermatebd/features/home/presentation/controllers/home_greeting_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -71,6 +74,7 @@ class HomeScreen extends ConsumerWidget {
     final cvLibrary = ref.watch(cvLibraryControllerProvider);
     final user = ref.watch(currentAuthUserProvider);
     final avatarInitial = _initialFor(user?.email);
+    final gettingStarted = ref.watch(gettingStartedProvider);
 
     return Scaffold(
       body: SafeArea(
@@ -90,6 +94,14 @@ class HomeScreen extends ConsumerWidget {
                 initial: avatarInitial,
                 onProfileTap: () => context.push(RouteNames.profilePath),
               ),
+              if (gettingStarted != null) ...[
+                const SizedBox(height: AppSpacing.s20),
+                GettingStartedCard(
+                  state: gettingStarted,
+                  onItemTap: (item) => _openChecklistItem(context, ref, item),
+                  onDismiss: () => dismissGettingStarted(ref),
+                ),
+              ],
               const SizedBox(height: AppSpacing.s20),
               _HeroTailorCard(
                 onStart: () => context.push(RouteNames.tailoringPath),
@@ -154,8 +166,39 @@ class HomeScreen extends ConsumerWidget {
     context.push('${RouteNames.cvStylePath}?from=new');
   }
 
-  /// Loads the selected CV into the builder controller, then opens its preview.
-  Future<void> _openCv(BuildContext context, WidgetRef ref, String id) async {
+  /// A checklist item opens its screen on the most recently edited CV, or
+  /// starts a CV when there is none yet.
+  Future<void> _openChecklistItem(
+    BuildContext context,
+    WidgetRef ref,
+    ChecklistItem item,
+  ) {
+    final target = ref.read(checklistTargetCvProvider);
+    if (target == null || item == ChecklistItem.createCv) {
+      return _createCv(context, ref);
+    }
+    return _openCv(
+      context,
+      ref,
+      target.id,
+      route: switch (item) {
+        ChecklistItem.fillSections ||
+        ChecklistItem.createCv => RouteNames.cvBuilderPath,
+        ChecklistItem.tryAi => RouteNames.aiImprovePath,
+        ChecklistItem.pickTemplate => RouteNames.cvTemplatePath,
+        ChecklistItem.exportPdf => RouteNames.cvPreviewPath,
+      },
+    );
+  }
+
+  /// Loads the selected CV into the builder controller, then opens [route]
+  /// (its preview by default).
+  Future<void> _openCv(
+    BuildContext context,
+    WidgetRef ref,
+    String id, {
+    String route = RouteNames.cvPreviewPath,
+  }) async {
     final controller = ref.read(cvBuilderControllerProvider.notifier);
     await controller.loadDraft(id);
     final state = ref.read(cvBuilderControllerProvider);
@@ -171,7 +214,7 @@ class HomeScreen extends ConsumerWidget {
       return;
     }
 
-    context.push(RouteNames.cvPreviewPath);
+    context.push(route);
   }
 }
 

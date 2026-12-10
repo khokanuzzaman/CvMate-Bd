@@ -4,6 +4,7 @@ abstract final class RouteNames {
   static const String onboardingPersonalize = 'onboarding-personalize';
   static const String onboardingStart = 'onboarding-start';
   static const String introReplay = 'intro-replay';
+  static const String howToUse = 'how-to-use';
   static const String home = 'home';
   static const String settings = 'settings';
   static const String login = 'login';
@@ -36,6 +37,7 @@ abstract final class RouteNames {
 
   /// Profile > How to use CvMate > Replay intro: the welcome cards again.
   static const String introReplayPath = '/intro';
+  static const String howToUsePath = '/help';
   static const String homePath = '/home';
   static const String settingsPath = '/settings';
   static const String loginPath = '/login';

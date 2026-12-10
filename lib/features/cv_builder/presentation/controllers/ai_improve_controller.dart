@@ -658,6 +658,5 @@ class AiImproveController extends Notifier<AiImproveState> {
     ];
   }
 
-  List<String> _parseSkillOutput(String output) =>
-      SkillListText.parse(output);
+  List<String> _parseSkillOutput(String output) => SkillListText.parse(output);
 }

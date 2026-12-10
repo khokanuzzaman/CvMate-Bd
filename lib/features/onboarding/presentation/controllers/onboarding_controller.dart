@@ -9,6 +9,8 @@ import 'package:careermatebd/features/onboarding/presentation/controllers/first_
 import 'package:careermatebd/features/onboarding/presentation/controllers/onboarding_seen_controller.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_controller.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// How the user left onboarding.
@@ -68,6 +70,9 @@ class OnboardingController extends Notifier<OnboardingAnswers> {
       // Best-effort: the answers only tune defaults.
     }
     ref.read(firstSessionProvider.notifier).markFirst();
+    ref
+        .read(guidanceControllerProvider.notifier)
+        .markOnce(GuidanceFlag.checklistEligible);
     await ref.read(onboardingSeenControllerProvider.notifier).markSeen();
   }
 
