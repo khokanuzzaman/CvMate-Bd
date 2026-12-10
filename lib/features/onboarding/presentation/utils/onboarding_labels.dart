@@ -1,4 +1,5 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
+import 'package:careermatebd/features/cv_builder/presentation/utils/style_labels.dart';
 import 'package:careermatebd/features/onboarding/domain/entities/onboarding_answers.dart';
 import 'package:flutter/material.dart';
 
@@ -28,9 +29,7 @@ IconData marketIcon(OnboardingMarket market) => switch (market) {
   OnboardingMarket.international => Icons.public_rounded,
 };
 
-/// The CV style a market starts with: "Bangladeshi", "Gulf", "International".
-String marketStyleLabel(OnboardingMarket market) => switch (market) {
-  OnboardingMarket.bangladesh => AppStrings.onboardingStyleBangladeshi,
-  OnboardingMarket.gulf => AppStrings.onboardingStyleGulf,
-  OnboardingMarket.international => AppStrings.onboardingStyleInternational,
-};
+/// The CV style a market starts with, named as the builder names it
+/// ("South Asia", "Gulf", "International").
+String marketStyleLabel(OnboardingMarket market) =>
+    styleShortName(market.cvStyle);
