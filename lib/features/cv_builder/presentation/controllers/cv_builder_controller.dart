@@ -21,6 +21,8 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_bui
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_controller.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final cvBuilderControllerProvider =
@@ -77,6 +79,7 @@ class CvBuilderController extends Notifier<CvBuilderState> {
           .read(cvRepositoryProvider)
           .createEmptyCv(title: title);
       ref.invalidate(cvLibraryControllerProvider);
+      unawaited(_markFirstCv());
       _createdEventPending = true;
       _completedSteps.clear();
       state = state.copyWith(
@@ -96,6 +99,21 @@ class CvBuilderController extends Notifier<CvBuilderState> {
         isLoading: false,
         errorMessage: 'Could not create a new CV draft. Please try again.',
       );
+    }
+  }
+
+  /// `first_cv_created`, once, when the new CV is the only one on the device
+  /// (people who already had CVs before this version are not counted).
+  Future<void> _markFirstCv() async {
+    try {
+      final cvs = await ref.read(cvRepositoryProvider).getAllCvs();
+      if (cvs.length == 1) {
+        ref
+            .read(guidanceControllerProvider.notifier)
+            .markOnce(GuidanceFlag.firstCvCreated);
+      }
+    } catch (_) {
+      // Analytics only.
     }
   }
 
@@ -298,6 +316,9 @@ class CvBuilderController extends Notifier<CvBuilderState> {
   void selectTemplate(CvTemplate template) {
     _updateDraft(state.draft.copyWith(template: template));
     _log(AnalyticsEvent.templateSelected(template));
+    ref
+        .read(guidanceControllerProvider.notifier)
+        .markOnce(GuidanceFlag.templatePicked);
   }
 
   void addEducation(EducationInfo educationInfo) {
@@ -668,6 +689,16 @@ class CvBuilderController extends Notifier<CvBuilderState> {
       ),
     );
     _logCreatedIfPending();
+  }
+
+  /// The first CV from onboarding: the chosen market style and, when known,
+  /// its suggested template. Not a `template_selected`: the user did not pick
+  /// it.
+  void applyStarterPreset(CvStyle style, {CvTemplate? template}) {
+    if (template != null) {
+      _updateDraft(state.draft.copyWith(template: template));
+    }
+    applyStyle(style);
   }
 
   /// Switches one field on or off without touching the others.
