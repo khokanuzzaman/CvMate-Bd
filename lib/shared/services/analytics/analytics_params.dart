@@ -23,10 +23,11 @@ enum AuthMethod implements AnalyticsValue {
   String get wire => _snake(name);
 }
 
-/// What the user tapped on the onboarding screen.
-enum OnboardingChoice implements AnalyticsValue {
-  getStarted,
-  skip,
+/// How the user left onboarding: "Create my first CV", "Look around
+/// first", or Log in.
+enum OnboardingPath implements AnalyticsValue {
+  create,
+  explore,
   logIn;
 
   @override

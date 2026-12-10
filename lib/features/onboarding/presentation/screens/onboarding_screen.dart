@@ -57,7 +57,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     unawaited(
       ref
           .read(analyticsServiceProvider)
-          .log(AnalyticsEvent.onboardingStep(index + 1)),
+          .log(AnalyticsEvent.onboardingView(index + 1)),
     );
   }
 
@@ -79,7 +79,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
   }
 
-  void _skip() => _finish();
+  void _skip() {
+    if (!widget.replay) {
+      unawaited(
+        ref
+            .read(analyticsServiceProvider)
+            .log(AnalyticsEvent.onboardingSkip(_index + 1)),
+      );
+    }
+    _finish();
+  }
 
   void _finish() {
     if (widget.replay) {

@@ -30,7 +30,7 @@ class OnboardingPersonalizeScreen extends ConsumerWidget {
 
     return OnboardingScaffold(
       showBack: true,
-      onSkip: () => context.push(RouteNames.onboardingStartPath),
+      onSkip: () => _next(context, ref),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.s22,
@@ -83,10 +83,16 @@ class OnboardingPersonalizeScreen extends ConsumerWidget {
       footer: PrimaryButton(
         label: AppStrings.onboardingContinue,
         trailingIcon: Icons.arrow_forward_rounded,
-        onPressed: () => context.push(RouteNames.onboardingStartPath),
+        onPressed: () => _next(context, ref),
       ),
     );
   }
+}
+
+/// Skip and Continue both log the answers given so far, then go to Start.
+void _next(BuildContext context, WidgetRef ref) {
+  ref.read(onboardingControllerProvider.notifier).logAnswers();
+  context.push(RouteNames.onboardingStartPath);
 }
 
 /// Two tiles per row; one per row at large text sizes.

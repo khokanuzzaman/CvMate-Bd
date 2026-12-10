@@ -75,6 +75,7 @@ class HomeScreen extends ConsumerWidget {
     final user = ref.watch(currentAuthUserProvider);
     final avatarInitial = _initialFor(user?.email);
     final gettingStarted = ref.watch(gettingStartedProvider);
+    ref.watch(checklistItemLoggerProvider);
 
     return Scaffold(
       body: SafeArea(

@@ -21,6 +21,13 @@ enum GuidanceFlag {
   firstAiUsed,
   templatePicked,
   firstExport,
+
+  // A `checklist_item_done` already logged, one per checklist item.
+  loggedCreateCv,
+  loggedFillSections,
+  loggedTryAi,
+  loggedPickTemplate,
+  loggedExportPdf,
 }
 
 abstract class GuidanceStore {

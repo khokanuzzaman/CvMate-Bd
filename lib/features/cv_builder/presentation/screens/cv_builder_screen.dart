@@ -26,6 +26,7 @@ import 'package:careermatebd/features/cv_builder/presentation/widgets/training_s
 import 'package:careermatebd/features/auth/presentation/controllers/auth_session_provider.dart';
 import 'package:careermatebd/features/guidance/domain/account_prompt_rule.dart';
 import 'package:careermatebd/features/guidance/domain/builder_tips.dart';
+import 'package:careermatebd/features/guidance/presentation/controllers/builder_tips_controller.dart';
 import 'package:careermatebd/features/guidance/presentation/widgets/account_prompt_sheet.dart';
 import 'package:careermatebd/features/guidance/presentation/widgets/coach_mark.dart';
 import 'package:careermatebd/shared/services/guidance/guidance_controller.dart';
@@ -217,6 +218,7 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
               text: AppStrings.tipPreview,
               arrow: CoachArrow.upRight,
               onDismiss: () => _dismissTip(BuilderTip.preview),
+              onShown: () => _tipShown(BuilderTip.preview),
             ),
           ),
         BuilderSectionChips(
@@ -233,6 +235,7 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
               text: AppStrings.tipProgress(pages.length),
               arrow: CoachArrow.upLeft,
               onDismiss: () => _dismissTip(BuilderTip.progress),
+              onShown: () => _tipShown(BuilderTip.progress),
             ),
           ),
         const SizedBox(height: AppSpacing.s12),
@@ -265,9 +268,11 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
     child: child,
   );
 
-  void _dismissTip(BuilderTip tip) {
-    ref.read(guidanceControllerProvider.notifier).markOnce(tip.flag);
-  }
+  void _dismissTip(BuilderTip tip) =>
+      ref.read(builderTipsControllerProvider).dismissed(tip);
+
+  void _tipShown(BuilderTip tip) =>
+      ref.read(builderTipsControllerProvider).shown(tip);
 
   Widget _pageWidget(BuilderPageRef ref, BuilderTip? tip) {
     final customId = ref.customId;
@@ -299,6 +304,7 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
                   text: AppStrings.tipAiImprove,
                   arrow: CoachArrow.downRight,
                   onDismiss: () => _dismissTip(BuilderTip.aiImprove),
+                  onShown: () => _tipShown(BuilderTip.aiImprove),
                 ),
               )
             : null,
@@ -312,7 +318,7 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
     unawaited(_builder.flushAutosave());
     // A tip that was on screen has been seen; it does not follow the user.
     if (_visibleTip case final tip?) {
-      ref.read(guidanceControllerProvider.notifier).markOnce(tip.flag);
+      ref.read(builderTipsControllerProvider).seen(tip);
     }
     setState(() => _showValidationErrors = false);
     final customId = page.customId;
@@ -344,6 +350,9 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
         .read(guidanceControllerProvider.notifier)
         .markOnce(GuidanceFlag.accountPrompt);
     final accepted = await showAccountPromptSheet(context);
+    ref
+        .read(guidanceControllerProvider.notifier)
+        .recordAccountPromptAnswer(accepted: accepted);
     if (!mounted || !accepted) {
       return;
     }

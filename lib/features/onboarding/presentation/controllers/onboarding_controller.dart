@@ -46,6 +46,27 @@ class OnboardingController extends Notifier<OnboardingAnswers> {
 
   CvTemplate? get starterTemplate => state.market?.suggestedTemplate;
 
+  /// `onboarding_goal` / `onboarding_market` for the questions answered.
+  void logAnswers() {
+    final analytics = ref.read(analyticsServiceProvider);
+    if (state.goal case final goal?) {
+      unawaited(
+        analytics.log(
+          AnalyticsEvent.onboardingGoal(GoalProperty.values.byName(goal.name)),
+        ),
+      );
+    }
+    if (state.market case final market?) {
+      unawaited(
+        analytics.log(
+          AnalyticsEvent.onboardingMarket(
+            MarketProperty.values.byName(market.name),
+          ),
+        ),
+      );
+    }
+  }
+
   /// Ends onboarding. Never throws: storage and analytics are best-effort.
   Future<void> complete(OnboardingExit exit) async {
     final answers = state;
@@ -92,15 +113,15 @@ class OnboardingController extends Notifier<OnboardingAnswers> {
   }
 
   void _logComplete(OnboardingExit exit) {
-    final choice = switch (exit) {
-      OnboardingExit.createCv => OnboardingChoice.getStarted,
-      OnboardingExit.explore => OnboardingChoice.skip,
-      OnboardingExit.logIn => OnboardingChoice.logIn,
+    final path = switch (exit) {
+      OnboardingExit.createCv => OnboardingPath.create,
+      OnboardingExit.explore => OnboardingPath.explore,
+      OnboardingExit.logIn => OnboardingPath.logIn,
     };
     unawaited(
       ref
           .read(analyticsServiceProvider)
-          .log(AnalyticsEvent.onboardingComplete(choice)),
+          .log(AnalyticsEvent.onboardingComplete(path)),
     );
   }
 }
