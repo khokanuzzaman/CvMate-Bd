@@ -632,6 +632,16 @@ abstract final class AppStrings {
   // Opened from Profile, Restore, the AI quota or anywhere but an export.
   static const String paywallBodyNeutral =
       'Unlock unlimited exports and 100 AI actions a month.';
+  // Optional sheet after closing the paywall without buying.
+  static const String paywallExitTitle = 'Before you go: what held you back?';
+  static const String paywallExitBody =
+      'Tap one. It helps us make CvMate better.';
+  static const String paywallExitTooExpensive = 'Too expensive';
+  static const String paywallExitJustLooking = 'Just looking';
+  static const String paywallExitNeedLater = 'Need it later';
+  static const String paywallExitMissingFeature = 'Missing a feature';
+  static const String paywallExitNoteLabel = 'Anything to add? (optional)';
+  static const String paywallExitSkip = 'Skip';
   static const String paywallBenefitTailoring =
       '100 AI actions a month for tailoring & rewrites';
   static const String paywallBenefitTemplates =

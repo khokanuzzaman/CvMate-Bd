@@ -3,12 +3,15 @@ import 'dart:async';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
+import 'package:careermatebd/features/feedback/data/feedback_repository.dart';
+import 'package:careermatebd/features/subscription/data/paywall_exit_store.dart';
 import 'package:careermatebd/features/subscription/presentation/controllers/paywall_controller.dart';
 import 'package:careermatebd/shared/services/billing/billing_models.dart';
 import 'package:careermatebd/shared/services/billing/billing_service.dart';
 import 'package:careermatebd/shared/services/billing/fake_billing_service.dart';
 import 'package:careermatebd/shared/services/entitlement/ai_entitlement.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/core_flow_harness.dart';
@@ -21,6 +24,7 @@ Future<CoreFlowApp> _open(
   FakeBillingService? billing,
   FakeAiEntitlementController? entitlement,
   String? uid = 'u1',
+  List<Override> extra = const [],
 }) async {
   final app = await pumpCoreFlow(
     tester,
@@ -32,6 +36,7 @@ Future<CoreFlowApp> _open(
       ...fakeEntitlementOverrides(
         entitlement ?? FakeAiEntitlementController(freeEntitlement),
       ),
+      ...extra,
     ],
   );
   if (asRoot) {
@@ -41,6 +46,14 @@ Future<CoreFlowApp> _open(
   }
   await tester.pumpAndSettle();
   return app;
+}
+
+class _FakeFeedbackRepository implements FeedbackRepository {
+  final List<Map<String, Object>> sent = [];
+
+  @override
+  Future<void> send(FeedbackSubmission submission) async =>
+      sent.add(submission.toJson());
 }
 
 Finder _text(String text) => find.textContaining(text, findRichText: true);
@@ -263,5 +276,56 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(homePlaceholder), findsOneWidget);
+  });
+
+  testWidgets('closing without buying asks why once in 3 days: one tap '
+      'logs the reason, the optional note goes to feedback', (tester) async {
+    final store = MemoryPaywallExitStore();
+    final feedback = _FakeFeedbackRepository();
+    final extra = [
+      paywallExitStoreProvider.overrideWithValue(store),
+      feedbackRepositoryProvider.overrideWithValue(feedback),
+    ];
+    final app = await _open(tester, extra: extra);
+
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.paywallExitTitle), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Need a Gulf template');
+    await tester.tap(find.text(AppStrings.paywallExitMissingFeature));
+    await tester.pumpAndSettle();
+
+    expect(find.text(homePlaceholder), findsOneWidget);
+    expect(app.analytics.paramsFor('paywall_exit_reason').single, {
+      'reason': 'missing_feature',
+      'source': 'cv_preview',
+    });
+    expect(feedback.sent.single, {
+      'category': 'other',
+      'message':
+          'Paywall exit (missing_feature, cv_preview): '
+          'Need a Gulf template',
+      'allowReply': false,
+    });
+
+    // Within 3 days: Close just closes.
+    unawaited(app.router.push('${RouteNames.paywallPath}?source=profile'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.paywallExitTitle), findsNothing);
+    expect(find.text(homePlaceholder), findsOneWidget);
+
+    // 3 days later it may ask again; Skip answers nothing.
+    store.lastAsked = store.lastAsked!.subtract(const Duration(days: 3));
+    unawaited(app.router.push('${RouteNames.paywallPath}?source=profile'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.paywallExitSkip));
+    await tester.pumpAndSettle();
+    expect(find.text(homePlaceholder), findsOneWidget);
+    expect(app.analytics.paramsFor('paywall_exit_reason'), hasLength(1));
+    expect(feedback.sent, hasLength(1));
   });
 }

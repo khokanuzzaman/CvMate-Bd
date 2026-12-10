@@ -63,6 +63,9 @@ List<AnalyticsEvent> _everyEvent() => [
           gate: gate,
         ),
     ],
+  for (final reason in PaywallExitReason.values)
+    for (final source in PaywallSource.values)
+      AnalyticsEvent.paywallExitReason(reason, source),
   for (final trigger in ReviewTrigger.values)
     AnalyticsEvent.reviewPromptRequested(trigger),
   AnalyticsEvent.feedbackOpen,
