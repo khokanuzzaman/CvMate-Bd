@@ -624,14 +624,6 @@ abstract final class AppStrings {
 
   // Paywall
   static const String paywallClose = 'Close';
-  static const String paywallTitle = 'Unlock unlimited exports';
-  static const String paywallBodyPrefix = "You've used your ";
-  static const String paywallBodyEmphasis = 'free export';
-  static const String paywallBodySuffix =
-      '. Go Pro for unlimited tailored CVs — or pay once for just this one.';
-  // Opened from Profile, Restore, the AI quota or anywhere but an export.
-  static const String paywallBodyNeutral =
-      'Unlock unlimited exports and 100 AI actions a month.';
   // Optional sheet after closing the paywall without buying.
   static const String paywallExitTitle = 'Before you go: what held you back?';
   static const String paywallExitBody =
@@ -642,6 +634,14 @@ abstract final class AppStrings {
   static const String paywallExitMissingFeature = 'Missing a feature';
   static const String paywallExitNoteLabel = 'Anything to add? (optional)';
   static const String paywallExitSkip = 'Skip';
+  static const String paywallTitle = 'Unlock unlimited exports';
+  static const String paywallBodyPrefix = "You've used your ";
+  static const String paywallBodyEmphasis = 'free export';
+  static const String paywallBodySuffix =
+      '. Go Pro for unlimited tailored CVs — or pay once for just this one.';
+  // Opened from Profile, Restore, the AI quota or anywhere but an export.
+  static const String paywallBodyNeutral =
+      'Unlock unlimited exports and 100 AI actions a month.';
   static const String paywallBenefitTailoring =
       '100 AI actions a month for tailoring & rewrites';
   static const String paywallBenefitTemplates =
