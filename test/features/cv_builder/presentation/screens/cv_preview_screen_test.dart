@@ -16,6 +16,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/training_info.d
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/cv_pdf_pages_view.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_record.dart';
+import 'package:careermatebd/shared/services/entitlement/entitlement_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -278,11 +279,11 @@ void main() {
   });
 
   group('export gate', () {
-    testWidgets('after the free export is used, Export opens the paywall', (
+    testWidgets('after the free exports are used, Export opens the paywall', (
       tester,
     ) async {
       final store = FakeEntitlementStore(
-        const EntitlementRecord(freeExportsUsed: 1),
+        const EntitlementRecord(freeExportsUsed: kFreeExportLimit),
       );
       await pumpBuilderApp(
         tester,
@@ -491,13 +492,13 @@ void main() {
       expect(find.text(AppStrings.previewPrint), findsOneWidget);
     });
 
-    testWidgets('after the free export is used, Print opens the paywall', (
+    testWidgets('after the free exports are used, Print opens the paywall', (
       tester,
     ) async {
       final calls = <MethodCall>[];
       _mockPrintingPlugin(tester, calls);
       final store = FakeEntitlementStore(
-        const EntitlementRecord(freeExportsUsed: 1),
+        const EntitlementRecord(freeExportsUsed: kFreeExportLimit),
       );
       await pumpBuilderApp(
         tester,

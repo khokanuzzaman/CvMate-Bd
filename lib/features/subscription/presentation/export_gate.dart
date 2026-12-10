@@ -14,7 +14,7 @@ import 'package:go_router/go_router.dart';
 ///
 /// Every export point (CV preview, PDF preview, tailoring) calls this, so the
 /// rule lives in one place ([EntitlementService.checkExport]): Pro, or this
-/// CV unlocked, or the one free export; otherwise the paywall opens. When the
+/// CV unlocked, or the free exports; otherwise the paywall opens. When the
 /// paywall reports a purchase (it pops `true`), the gate is checked once more
 /// and the export continues without another tap. The free-export counter
 /// moves only after [export] succeeds.

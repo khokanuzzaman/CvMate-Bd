@@ -24,7 +24,7 @@ import 'package:printing/printing.dart';
 
 /// CV preview with the template picker and PDF export. The preview shows the
 /// exported PDF's own pages ([CvPdfPagesView]). Export still goes through
-/// [runGatedExport] (Pro, an unlocked CV or the one free export; otherwise the
+/// [runGatedExport] (Pro, an unlocked CV or the free exports; otherwise the
 /// paywall).
 class CvPreviewScreen extends ConsumerWidget {
   const CvPreviewScreen({super.key});
