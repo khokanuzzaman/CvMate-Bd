@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
@@ -7,6 +9,8 @@ import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/features/subscription/presentation/controllers/paywall_controller.dart';
+import 'package:careermatebd/features/subscription/presentation/controllers/paywall_exit_survey.dart';
+import 'package:careermatebd/features/subscription/presentation/widgets/paywall_exit_sheet.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_legal.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_plans.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
@@ -46,6 +50,25 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       // No rating request right after the paywall.
       ref.read(reviewPrompterProvider).recordSetback();
     });
+  }
+
+  Future<void> _closeWithoutPurchase() async {
+    final survey = ref.read(paywallExitSurveyProvider);
+    if (await survey.claimTurn() && mounted) {
+      final answer = await showPaywallExitSheet(context);
+      if (answer != null) {
+        unawaited(
+          survey.submit(
+            reason: answer.reason,
+            source: PaywallSource.parse(widget.source),
+            note: answer.note,
+          ),
+        );
+      }
+    }
+    if (mounted) {
+      _close();
+    }
   }
 
   void _close({bool purchased = false}) {
@@ -91,7 +114,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   AppSpacing.screen,
                   0,
                 ),
-                child: _CloseButton(onTap: state.isBusy ? null : _close),
+                child: _CloseButton(
+                  onTap: state.isBusy ? null : _closeWithoutPurchase,
+                ),
               ),
             ),
             Expanded(

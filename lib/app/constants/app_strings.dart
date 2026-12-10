@@ -672,6 +672,16 @@ abstract final class AppStrings {
 
   // Paywall
   static const String paywallClose = 'Close';
+  // Optional sheet after closing the paywall without buying.
+  static const String paywallExitTitle = 'Before you go: what held you back?';
+  static const String paywallExitBody =
+      'Tap one. It helps us make CvMate better.';
+  static const String paywallExitTooExpensive = 'Too expensive';
+  static const String paywallExitJustLooking = 'Just looking';
+  static const String paywallExitNeedLater = 'Need it later';
+  static const String paywallExitMissingFeature = 'Missing a feature';
+  static const String paywallExitNoteLabel = 'Anything to add? (optional)';
+  static const String paywallExitSkip = 'Skip';
   static const String paywallTitle = 'Unlock unlimited exports';
   static const String paywallBodyPrefix = "You've used your ";
   static const String paywallBodyEmphasis = 'free exports';

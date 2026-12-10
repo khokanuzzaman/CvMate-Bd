@@ -113,6 +113,14 @@ class AnalyticsEvent {
   factory AnalyticsEvent.paywallView(PaywallSource source) =>
       AnalyticsEvent._('paywall_view', {'source': source.wire});
 
+  factory AnalyticsEvent.paywallExitReason(
+    PaywallExitReason reason,
+    PaywallSource source,
+  ) => AnalyticsEvent._('paywall_exit_reason', {
+    'reason': reason.wire,
+    'source': source.wire,
+  });
+
   factory AnalyticsEvent.purchaseStart(PurchasePackage package) =>
       AnalyticsEvent._('purchase_start', {'package': package.wire});
 
@@ -226,6 +234,10 @@ abstract final class AnalyticsSchema {
     },
     'quota_exhausted': {'action': _wires(AiAction.values)},
     'paywall_view': {'source': _wires(PaywallSource.values)},
+    'paywall_exit_reason': {
+      'reason': _wires(PaywallExitReason.values),
+      'source': _wires(PaywallSource.values),
+    },
     'purchase_start': {'package': _wires(PurchasePackage.values)},
     'purchase_result': {
       'result': _wires(PurchaseResult.values),

@@ -86,6 +86,10 @@ Also check:
       your AI actions" and opens the paywall (source `ai_quota`).
 - [ ] The paywall shows store prices (not hard-coded), with no plan
       pre-selected.
+- [ ] Close the paywall without buying: a sheet asks "Before you go: what
+      held you back?" One tap on a reason closes it and the paywall
+      (`paywall_exit_reason` in DebugView); a note typed first appears in
+      `feedback:list`. Close the paywall again: no sheet for 3 days.
 - [ ] The paywall shows the trial wording on yearly, the auto-renew terms,
       Terms, Privacy and Restore.
 - [ ] Terms and Privacy open https://api.khokan.me/cvmate/terms and /privacy.

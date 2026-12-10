@@ -134,6 +134,7 @@ generated from the ATS check's AI sheet; the builder's are
 | Event | Params | Fires when | Question it answers |
 |---|---|---|---|
 | `paywall_view` | `source`: `cv_preview` \| `tailoring` \| `profile` \| `restore` \| `ai_quota` \| `other` | The paywall opens | Which moments lead people to the paywall? |
+| `paywall_exit_reason` | `reason`: `too_expensive` \| `just_looking` \| `need_later` \| `missing_feature`, `source`: as `paywall_view` | The user closes the paywall without buying and taps a reason in the optional sheet (shown at most once every 3 days; Skip or swipe sends nothing). An optional note goes to feedback (category `other`, "Paywall exit (reason, source): …"), never to analytics. | Why do people leave the paywall, and from where? |
 | `purchase_start` | `package`: `monthly` \| `yearly` \| `one_cv` | The buy button is tapped | Which plans do people try to buy? |
 | `purchase_result` | `result`: `success` \| `cancelled` \| `pending` \| `failed`, `package` | The store answers | Conversion rate per plan, and failure rate |
 | `restore_result` | `result`: `restored` \| `nothing_to_restore` \| `cancelled` \| `failed` | *Restore purchases* ends | Does restore work? |
