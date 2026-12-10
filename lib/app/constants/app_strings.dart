@@ -1072,7 +1072,7 @@ abstract final class AppStrings {
   static const String nextFeatureJobAlerts = 'Job alerts that match my CV';
   static const String nextFeatureMoreTemplates = 'More CV templates';
   static const String nextFeatureInterviewPractice =
-      'Mock interviews with feedback';
+      'Interview practice with feedback';
   static const String nextFeatureMoreLanguages = 'More languages';
   static const String nextFeatureNoteLabel = 'Something else? (optional)';
   static const String nextFeatureSkip = 'Skip';

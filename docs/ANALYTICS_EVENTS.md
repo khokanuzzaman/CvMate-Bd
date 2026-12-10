@@ -126,7 +126,6 @@ generated from the ATS check's AI sheet; the builder's are
 |---|---|---|---|
 | `review_prompt_requested` | `trigger`: `export` \| `tailoring` | CvMate asks iOS or Android for the rating sheet. The OS decides whether it actually appears, and does not tell us. | How often do we ask, and after which success? |
 | `feedback_open` | – | *Report a problem* opens | How many people look for help? |
-| `next_feature_vote` | `choice`: `job_alerts` \| `more_templates` \| `interview_practice` \| `more_languages` | The user taps a choice in the one-time "What should CvMate do next?" sheet on Home (due after the 3rd successful export or 7 days after first use; shown once ever, Skip sends nothing). An optional note goes to feedback (category `other`, "Next feature vote (choice): …"), never to analytics. | What should we build next? |
 | `feedback_sent` | `category`: `bug` \| `ai_result` \| `payment` \| `other`, `diagnostics`: `yes` \| `no` | Feedback is stored on the server | What do people report most? |
 
 ## Rating rules
@@ -144,6 +143,12 @@ generated from the ATS check's AI sheet; the builder's are
   review gating.
 
 *Settings > Rate CvMate* always opens the App Store page (id 6835302052).
+
+## Surveys
+
+| Event | Params | Fires when | Question it answers |
+|---|---|---|---|
+| `next_feature_vote` | `choice`: `job_alerts` \| `more_templates` \| `interview_practice` \| `more_languages` | The user taps a choice in the one-time "What should CvMate do next?" sheet on Home (due after the 3rd successful export or 7 days after first use; shown once ever, Skip sends nothing). An optional note goes to feedback (category `other`, "Next feature vote (choice): …"), never to analytics. | What should we build next? |
 
 ## Removed events
 
