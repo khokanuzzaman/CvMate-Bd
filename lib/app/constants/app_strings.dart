@@ -35,7 +35,7 @@ abstract final class AppStrings {
   static const String onboardingAiAfter = 'After, with AI';
   static const String onboardingAiBeforeText = 'Handled customer accounts.';
   static const String onboardingAiAfterText =
-      'Managed 40+ client accounts and cut reply time by 30%.';
+      'Managed customer accounts and resolved client requests on time.';
   static const String onboardingAiLanguages = 'English or Bangla';
   static const String onboardingExportPdf = 'PDF';
   static const String onboardingExportFile = 'My_CV.pdf';
@@ -56,9 +56,6 @@ abstract final class AppStrings {
   static const String onboardingMarketBangladesh = 'Bangladesh';
   static const String onboardingMarketGulf = 'Gulf';
   static const String onboardingMarketInternational = 'International';
-  static const String onboardingStyleBangladeshi = 'Bangladeshi';
-  static const String onboardingStyleGulf = 'Gulf';
-  static const String onboardingStyleInternational = 'International';
   static String onboardingMarketHint(String style, String template) =>
       'Your CV starts in $style style with the $template template.';
 
