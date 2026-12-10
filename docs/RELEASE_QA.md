@@ -148,6 +148,10 @@ Settings > **Report a problem / Send feedback**:
       iOS and device versions with the last event names. No CV text.
 - [ ] As a guest, the "reply to me" box is not offered.
 - [ ] The 6th message within an hour is refused politely.
+- [ ] After the **3rd** successful export, Home shows "What should CvMate do
+      next?" once. One tap closes it (`next_feature_vote` in DebugView); a
+      note typed first appears in `feedback:list`. It never shows again,
+      also not on day 7.
 
 ## 10. Analytics (Firebase DebugView, debug build with `ANALYTICS_DEBUG=true`)
 

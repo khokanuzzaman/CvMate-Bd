@@ -5,6 +5,7 @@ import 'package:careermatebd/shared/services/app_check/app_check_service.dart';
 import 'package:careermatebd/shared/services/crash/crash_reporter.dart';
 import 'package:careermatebd/shared/services/entitlement/ai_entitlement_repository.dart';
 import 'package:careermatebd/shared/services/review/review_prompt_store.dart';
+import 'package:careermatebd/shared/services/survey/next_feature_survey_store.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -30,6 +31,7 @@ Future<void> main() async {
     throw StateError(billingProblem);
   }
   await Hive.initFlutter();
+  await HiveNextFeatureSurveyStore.openBox();
   await HiveAiEntitlementCache.openBox();
   await HiveReviewPromptStore.openBox();
 

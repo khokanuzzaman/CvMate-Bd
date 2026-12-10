@@ -310,3 +310,14 @@ enum PlanProperty implements AnalyticsValue {
   @override
   String get wire => name;
 }
+
+/// The one-time "What should CvMate do next?" survey's choices.
+enum NextFeatureChoice implements AnalyticsValue {
+  jobAlerts,
+  moreTemplates,
+  interviewPractice,
+  moreLanguages;
+
+  @override
+  String get wire => _snake(name);
+}

@@ -1066,6 +1066,17 @@ abstract final class AppStrings {
   static const String pendingAiCopied = 'Copied';
   static const String pendingAiClose = 'Close';
 
+  // One-time survey on Home (after the 3rd export or day 7).
+  static const String nextFeatureTitle = 'What should CvMate do next?';
+  static const String nextFeatureBody = 'Tap one. We read every answer.';
+  static const String nextFeatureJobAlerts = 'Job alerts that match my CV';
+  static const String nextFeatureMoreTemplates = 'More CV templates';
+  static const String nextFeatureInterviewPractice =
+      'Mock interviews with feedback';
+  static const String nextFeatureMoreLanguages = 'More languages';
+  static const String nextFeatureNoteLabel = 'Something else? (optional)';
+  static const String nextFeatureSkip = 'Skip';
+
   // Privacy, rating and feedback (Settings)
   static const String privacySection = 'Privacy';
   static const String shareUsageAnalytics = 'Share usage analytics';
