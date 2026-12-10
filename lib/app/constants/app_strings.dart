@@ -44,7 +44,7 @@ abstract final class AppStrings {
   // Auth — register
   static const String registerHeadline = 'Start landing interviews';
   static const String registerSubtitle =
-      'Free to build. Your first export is on us.';
+      'Free to build. Your first 2 exports and 5 AI actions are on us.';
   static const String registerNameLabel = 'Full name';
   static const String registerNameHint = 'Your name';
   static const String registerPasswordHint = 'At least 8 characters';
@@ -626,7 +626,7 @@ abstract final class AppStrings {
   static const String paywallClose = 'Close';
   static const String paywallTitle = 'Unlock unlimited exports';
   static const String paywallBodyPrefix = "You've used your ";
-  static const String paywallBodyEmphasis = 'free export';
+  static const String paywallBodyEmphasis = 'free exports';
   static const String paywallBodySuffix =
       '. Go Pro for unlimited tailored CVs — or pay once for just this one.';
   // Opened from Profile, Restore, the AI quota or anywhere but an export.

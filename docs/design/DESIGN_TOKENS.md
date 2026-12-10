@@ -109,7 +109,7 @@ Home → CV Builder (Personal → Education → Experience → Skills → Projec
 Export when free quota used → Paywall.
 
 ## Principles baked into the design (keep in code)
-- **Fair export:** first clean export free; paywall is honest — no countdowns, no auto-renew traps.
+- **Fair export:** first two clean exports free; paywall is honest — no countdowns, no auto-renew traps.
 - **Templates are ATS-safe:** single-column reading order, selectable text, no critical info in images.
 - **Truthful AI:** tailoring/summary never invents experience; unknown metrics shown as `[add %]` placeholders.
 - **PPP pricing** shown in local currency on the paywall (BDT in the mock).
