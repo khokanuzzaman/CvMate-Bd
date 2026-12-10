@@ -88,8 +88,7 @@ _End _whereItEnded(WidgetTester tester) {
   if (find.text(AppStrings.deleteAccountPasswordTitle).evaluate().isNotEmpty) {
     return _End.passwordPrompt;
   }
-  if (signedOut &&
-      find.text(AppStrings.onboardingGetStarted).evaluate().isNotEmpty) {
+  if (signedOut && find.text(onboardingMarker).evaluate().isNotEmpty) {
     return _End.deletedOnboarding;
   }
   final onSettings = find.text(AppStrings.settings).evaluate().isNotEmpty;
@@ -106,7 +105,7 @@ _End _whereItEnded(WidgetTester tester) {
 
 String _visibleScreen() {
   for (final (label, text) in [
-    ('onboarding', AppStrings.onboardingGetStarted),
+    ('onboarding', onboardingMarker),
     ('login', AppStrings.loginTitle),
     ('settings', AppStrings.settings),
     ('home', 'Ready to apply?'),

@@ -11,7 +11,7 @@ const ExportSource _exportSource = ExportSource.tailoring;
 
 /// "Save & export": saves the tailored CV as a new copy (unless this exact
 /// result was already saved), then shares the PDF through the single export
-/// gate (Pro, an unlocked CV or the one free export; otherwise the paywall).
+/// gate (Pro, an unlocked CV or the free exports; otherwise the paywall).
 Future<void> saveAndExportTailored(WidgetRef ref, BuildContext context) async {
   final notifier = ref.read(tailoringControllerProvider.notifier);
 

@@ -23,10 +23,11 @@ enum AuthMethod implements AnalyticsValue {
   String get wire => _snake(name);
 }
 
-/// What the user tapped on the onboarding screen.
-enum OnboardingChoice implements AnalyticsValue {
-  getStarted,
-  skip,
+/// How the user left onboarding: "Create my first CV", "Look around
+/// first", or Log in.
+enum OnboardingPath implements AnalyticsValue {
+  create,
+  explore,
   logIn;
 
   @override
@@ -317,6 +318,29 @@ enum NextFeatureChoice implements AnalyticsValue {
   moreTemplates,
   interviewPractice,
   moreLanguages;
+
+  @override
+  String get wire => _snake(name);
+}
+
+/// The `goal` user property: the onboarding answer, same names as
+/// `OnboardingGoal`.
+enum GoalProperty implements AnalyticsValue {
+  firstJob,
+  betterJob,
+  jobAbroad,
+  exploring;
+
+  @override
+  String get wire => _snake(name);
+}
+
+/// The `market` user property: the onboarding answer, same names as
+/// `OnboardingMarket`.
+enum MarketProperty implements AnalyticsValue {
+  bangladesh,
+  gulf,
+  international;
 
   @override
   String get wire => _snake(name);

@@ -5,6 +5,8 @@ import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:careermatebd/shared/services/crash/crash_reporter.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_service.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_controller.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
 import 'package:careermatebd/shared/services/review/review_prompter.dart';
 import 'package:careermatebd/shared/services/survey/next_feature_survey_store.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +17,7 @@ import 'package:go_router/go_router.dart';
 ///
 /// Every export point (CV preview, PDF preview, tailoring) calls this, so the
 /// rule lives in one place ([EntitlementService.checkExport]): Pro, or this
-/// CV unlocked, or the one free export; otherwise the paywall opens. When the
+/// CV unlocked, or the free exports; otherwise the paywall opens. When the
 /// paywall reports a purchase (it pops `true`), the gate is checked once more
 /// and the export continues without another tap. The free-export counter
 /// moves only after [export] succeeds.
@@ -24,6 +26,11 @@ import 'package:go_router/go_router.dart';
 /// through. A success may ask for a rating (after a share, only at the next
 /// success: the share sheet may still be open); a failure is a setback and a
 /// non-fatal (code only).
+///
+/// The user's first successful export ever runs [onFirstExport] (the "Your
+/// CV is ready" sheet) when given. That export never asks for a rating
+/// right away: it waits for the next success moment, like a share, so the
+/// two sheets never meet.
 Future<void> runGatedExport({
   required WidgetRef ref,
   required BuildContext context,
@@ -31,6 +38,7 @@ Future<void> runGatedExport({
   required ExportFormat format,
   required String? cvId,
   required Future<void> Function() export,
+  Future<void> Function()? onFirstExport,
 }) async {
   final entitlements = ref.read(entitlementServiceProvider);
   final analytics = ref.read(analyticsServiceProvider);
@@ -94,10 +102,19 @@ Future<void> runGatedExport({
             ExportAccess.freeExport || ExportAccess.blocked => ExportGate.free,
           },
   );
+  final isFirstExport = ref
+      .read(guidanceControllerProvider.notifier)
+      .markOnce(GuidanceFlag.firstExport);
+  final showFirstExport = isFirstExport && onFirstExport != null;
   unawaited(
-    review.onExportSucceeded(openedShareSheet: format == ExportFormat.share),
+    review.onExportSucceeded(
+      openedShareSheet: format == ExportFormat.share || showFirstExport,
+    ),
   );
   unawaited(
     recordExportForNextFeatureSurvey(ref.read(nextFeatureSurveyStoreProvider)),
   );
+  if (showFirstExport && context.mounted) {
+    await onFirstExport();
+  }
 }

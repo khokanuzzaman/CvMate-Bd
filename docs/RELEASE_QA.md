@@ -82,7 +82,7 @@ Also check:
 
 ## 5. Quota and paywall
 
-- [ ] As a **free** user, use all 3 AI actions. The 4th shows "You've used all
+- [ ] As a **free** user, use all 5 AI actions. The 6th shows "You've used all
       your AI actions" and opens the paywall (source `ai_quota`).
 - [ ] The paywall shows store prices (not hard-coded), with no plan
       pre-selected.
@@ -115,8 +115,8 @@ Also check:
 
 ## 7. Export
 
-- [ ] **Free:** the first export (share and print) works. The second opens the
-      paywall.
+- [ ] **Free:** the first two exports (share and print) work. The third opens
+      the paywall.
 - [ ] **Pro:** unlimited exports, with no paywall.
 - [ ] **One CV:** the unlocked CV exports any number of times. Other CVs still
       hit the paywall.
@@ -255,7 +255,7 @@ v1 side of each instead.
 | UI in Bangla | The app's own text is English. There is no App language picker. The English / Bangla choice on AI screens (summary, cover letter, interview and so on) still works. | Move `AppStrings` to localization files, translate, and bring back the picker. |
 | Sync of cover letters, interview prep and the tracker | Only CVs are backed up to the account (`users/<uid>/cvs`). Cover letter drafts, interview sessions and job applications stay on the device and are lost with it. | Add Firestore collections next to `cvs`, with the same local-first mirror and the same rules. |
 | Tracker reminders | "Plan to follow up on" is a date the tracker shows; the app sends no notification. | Local notifications for follow-up and interview dates, with a permission prompt and a setting. |
-| Server-side export counter | The one free export is counted on the device (Hive), so clearing app data or reinstalling resets it. | Count exports on the server with the AI entitlement, so the free export is per account. |
+| Server-side export counter | The free exports are counted on the device (Hive), so clearing app data or reinstalling resets it. | Count exports on the server with the AI entitlement, so the free exports are per account. |
 | DOCX export | PDF only (share or print). | A DOCX export, in the same templates where practical. |
 | Android adaptive icon | Android uses the legacy square launcher icon (`mipmap/ic_launcher`) made from `assets/branding/app_icon_1024.png`. | An adaptive icon (separate foreground and background, safe zone) before the Android launch: add `adaptive_icon_*` to `flutter_launcher_icons.yaml`. |
 
