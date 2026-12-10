@@ -14,6 +14,7 @@ import 'package:careermatebd/features/tailoring/presentation/controllers/tailori
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_state.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:careermatebd/shared/services/ai/mock_ai_career_service.dart';
+import 'package:careermatebd/shared/services/review/review_prompter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final tailoringControllerProvider =
@@ -291,6 +292,7 @@ class TailoringController extends Notifier<TailoringState> {
         savedCvId: saved.id,
         clearFailure: true,
       );
+      unawaited(ref.read(reviewPrompterProvider).onAiResultApplied());
       return saved;
     } catch (_) {
       _fail('Could not save the tailored CV. Please try again.');
@@ -384,7 +386,8 @@ class TailoringController extends Notifier<TailoringState> {
         continue;
       }
       (rewritesByExperience[bullet.experienceId] ??= {})[bullet.original
-          .trim()] = suggested;
+              .trim()] =
+          suggested;
     }
 
     return [
