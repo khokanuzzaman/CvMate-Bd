@@ -18,13 +18,16 @@ import 'package:careermatebd/features/cv_builder/presentation/screens/cv_declara
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_sections_screen.dart';
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_style_screen.dart';
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_template_screen.dart';
+import 'package:careermatebd/features/guidance/presentation/screens/how_to_use_screen.dart';
 import 'package:careermatebd/features/home/presentation/screens/home_screen.dart';
 import 'package:careermatebd/features/interview_prep/presentation/screens/interview_prep_screen.dart';
 import 'package:careermatebd/features/job_tracker/presentation/screens/job_application_details_screen.dart';
 import 'package:careermatebd/features/job_tracker/presentation/screens/job_application_form_screen.dart';
 import 'package:careermatebd/features/job_tracker/presentation/screens/job_tracker_screen.dart';
 import 'package:careermatebd/features/onboarding/presentation/controllers/onboarding_seen_controller.dart';
+import 'package:careermatebd/features/onboarding/presentation/screens/onboarding_personalize_screen.dart';
 import 'package:careermatebd/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:careermatebd/features/onboarding/presentation/screens/onboarding_start_screen.dart';
 import 'package:careermatebd/features/profile/presentation/screens/profile_screen.dart';
 import 'package:careermatebd/features/settings/presentation/screens/settings_screen.dart';
 import 'package:careermatebd/features/splash/presentation/screens/splash_screen.dart';
@@ -75,7 +78,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final location = state.matchedLocation;
       final isSplashRoute = location == RouteNames.splashPath;
       final isPublicAuthRoute =
-          location == RouteNames.onboardingPath ||
+          location.startsWith(RouteNames.onboardingPath) ||
           location == RouteNames.loginPath ||
           location == RouteNames.registerPath ||
           location == RouteNames.forgotPasswordPath;
@@ -108,6 +111,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.onboardingPath,
         name: RouteNames.onboarding,
         builder: (context, state) => const OnboardingScreen(),
+        routes: [
+          GoRoute(
+            path: 'personalize',
+            name: RouteNames.onboardingPersonalize,
+            builder: (context, state) => const OnboardingPersonalizeScreen(),
+          ),
+          GoRoute(
+            path: 'start',
+            name: RouteNames.onboardingStart,
+            builder: (context, state) => const OnboardingStartScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: RouteNames.introReplayPath,
+        name: RouteNames.introReplay,
+        builder: (context, state) => const OnboardingScreen(replay: true),
+      ),
+      GoRoute(
+        path: RouteNames.howToUsePath,
+        name: RouteNames.howToUse,
+        builder: (context, state) => const HowToUseScreen(),
       ),
       GoRoute(
         path: RouteNames.homePath,
