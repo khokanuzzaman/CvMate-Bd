@@ -54,6 +54,10 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
   /// moves to another page.
   BuilderTip? _visibleTip;
 
+  /// While the guest account sheet is up, no coach mark shows: one overlay
+  /// at a time. The tip comes back (unconsumed) when the sheet closes.
+  bool _accountSheetOpen = false;
+
   // Kept so the draft can still be flushed from dispose().
   late final CvBuilderController _builder;
 
@@ -91,7 +95,7 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
     final pages = CvBuilderPages.forProfile(state.draft);
     final page = CvBuilderPages.current(state);
     final guidance = ref.watch(guidanceControllerProvider);
-    final tip = state.hasActiveDraft
+    final tip = state.hasActiveDraft && !_accountSheetOpen
         ? BuilderTip.active(
             available: guidance.available,
             done: guidance.done,
@@ -349,11 +353,16 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
     ref
         .read(guidanceControllerProvider.notifier)
         .markOnce(GuidanceFlag.accountPrompt);
+    setState(() => _accountSheetOpen = true);
     final accepted = await showAccountPromptSheet(context);
+    if (!mounted) {
+      return;
+    }
     ref
         .read(guidanceControllerProvider.notifier)
         .recordAccountPromptAnswer(accepted: accepted);
-    if (!mounted || !accepted) {
+    setState(() => _accountSheetOpen = false);
+    if (!accepted) {
       return;
     }
     await _builder.flushAutosave();

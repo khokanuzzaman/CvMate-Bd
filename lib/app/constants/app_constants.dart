@@ -11,9 +11,4 @@ abstract final class AppConstants {
   /// Above this text scale, side-by-side button pairs stack vertically and
   /// segmented controls wrap (see `AdaptiveButtonRow`, `SegmentedToggle`).
   static const double largeTextScaleFactor = 1.3;
-
-  /// Free AI actions, for display only (the account sheet). The AI server
-  /// decides the real number (`FREE_LIFETIME_AI_ACTIONS` in cvmate-api);
-  /// keep this in step with it. Free exports: `kFreeExportLimit`.
-  static const int freeAiActionsDisplay = 5;
 }

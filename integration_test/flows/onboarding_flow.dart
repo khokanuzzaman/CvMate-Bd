@@ -44,6 +44,11 @@ void registerOnboardingFlow() {
     await tapText(tester, AppStrings.onboardingContinue);
 
     await waitFor(tester, find.text(AppStrings.onboardingCreateFirstCv));
+    // The same style name the builder shows.
+    expect(
+      find.textContaining('${AppStrings.styleShortSouthAsia} style'),
+      findsOneWidget,
+    );
     await shot(tester, 'onboarding', 'start');
     await tapText(
       tester,
@@ -51,8 +56,12 @@ void registerOnboardingFlow() {
       settle: const Duration(seconds: 1),
     );
 
-    // Builder at Personal, Bangladeshi style, with the progress tip.
+    // Builder at Personal, in the style Start named, with the progress tip.
     await waitFor(tester, find.textContaining('Step 1 of 7'));
+    expect(
+      find.text('${AppStrings.styleShortSouthAsia} style'),
+      findsOneWidget,
+    );
     await waitFor(tester, find.textContaining('short steps, saved'));
     await shot(tester, 'onboarding', 'builder-progress-tip');
     await tapText(tester, AppStrings.tipGotIt);
@@ -74,6 +83,11 @@ void registerOnboardingFlow() {
 
     // A name and one section: the guest account sheet, once.
     await waitFor(tester, find.text(AppStrings.accountPromptTitle));
+    expect(
+      find.text(AppStrings.tipPreview),
+      findsNothing,
+      reason: 'one overlay at a time',
+    );
     await shot(tester, 'onboarding', 'account-sheet');
     await tapText(tester, AppStrings.accountPromptLater);
     await waitGone(tester, find.text(AppStrings.accountPromptTitle));
