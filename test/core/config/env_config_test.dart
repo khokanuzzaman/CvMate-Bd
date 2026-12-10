@@ -4,9 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('EnvConfig.mockAiActive', () {
-    test('a release build ignores USE_MOCK_AI=true; debug honours it', () {
-      expect(EnvConfig.mockAiActive(isRelease: true, flag: true), isFalse);
-      expect(EnvConfig.mockAiActive(isRelease: false, flag: true), isTrue);
+    test('release and profile ignore USE_MOCK_AI=true; debug honours it', () {
+      expect(EnvConfig.mockAiActive(isDebug: false, flag: true), isFalse);
+      expect(EnvConfig.mockAiActive(isDebug: true, flag: true), isTrue);
+      expect(EnvConfig.mockAiActive(isDebug: true, flag: false), isFalse);
     });
   });
 
