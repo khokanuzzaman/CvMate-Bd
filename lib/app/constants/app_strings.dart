@@ -11,16 +11,66 @@ abstract final class AppStrings {
   static const String brandName = 'CvMate';
   static const String splashTagline = 'Tailor. Apply. Get hired.';
 
-  // Onboarding
-  static const String onboardingHeadline =
-      'Tailor your CV to every job — and get past the ATS.';
-  static const String onboardingBody =
-      'Paste a job post, and CvMate rewrites your CV and cover letter to '
-      'match — truthfully, in your language, in about a minute.';
+  // Onboarding — welcome cards
   static const String onboardingSkip = 'Skip';
-  static const String onboardingGetStarted = 'Get started';
+  static const String onboardingContinue = 'Continue';
+  static const String onboardingDone = 'Done';
+  static const String onboardingBack = 'Back';
+  static String onboardingCardOf(int index, int count) =>
+      'Card $index of $count';
+  static const String onboardingBuildTitle =
+      'Build a professional CV in minutes';
+  static const String onboardingBuildBody =
+      'Short steps, saved as you go. No account needed.';
+  static const String onboardingAiTitle = 'AI tailors it to any job post';
+  static const String onboardingAiBody =
+      'Paste a job post and get sharper bullets that match it. '
+      'AI can write in English or Bangla.';
+  static const String onboardingExportTitle = 'Export a clean PDF and apply';
+  static const String onboardingExportBody =
+      'Pick a template, download your PDF and share it in seconds.';
   static const String onboardingAtsMatchLabel = 'ATS match';
   static const String onboardingAtsMatchValue = '92%';
+  static const String onboardingAiBefore = 'Before';
+  static const String onboardingAiAfter = 'After, with AI';
+  static const String onboardingAiBeforeText = 'Handled customer accounts.';
+  static const String onboardingAiAfterText =
+      'Managed 40+ client accounts and cut reply time by 30%.';
+  static const String onboardingAiLanguages = 'English or Bangla';
+  static const String onboardingExportPdf = 'PDF';
+  static const String onboardingExportFile = 'My_CV.pdf';
+  static const String onboardingExportReady = 'Ready to send';
+  static const String onboardingExportShare = 'Share';
+  static const String onboardingExportSave = 'Save';
+
+  // Onboarding — personalize
+  static const String onboardingPersonalizeTitle = 'Make CvMate yours';
+  static const String onboardingPersonalizeBody =
+      'Two quick questions, both optional.';
+  static const String onboardingGoalQuestion = 'What is your goal?';
+  static const String onboardingGoalFirstJob = 'First job';
+  static const String onboardingGoalBetterJob = 'Better job';
+  static const String onboardingGoalAbroad = 'Job abroad';
+  static const String onboardingGoalExploring = 'Just exploring';
+  static const String onboardingMarketQuestion = 'Where are you applying?';
+  static const String onboardingMarketBangladesh = 'Bangladesh';
+  static const String onboardingMarketGulf = 'Gulf';
+  static const String onboardingMarketInternational = 'International';
+  static const String onboardingStyleBangladeshi = 'Bangladeshi';
+  static const String onboardingStyleGulf = 'Gulf';
+  static const String onboardingStyleInternational = 'International';
+  static String onboardingMarketHint(String style, String template) =>
+      'Your CV starts in $style style with the $template template.';
+
+  // Onboarding — start
+  static const String onboardingStartTitle = "Let's start your first CV";
+  static const String onboardingStartBody =
+      'About 5 minutes. Everything saves as you go, and you can change it '
+      'later.';
+  static String onboardingStartStyle(String style, String template) =>
+      '$style style · $template template';
+  static const String onboardingCreateFirstCv = 'Create my first CV';
+  static const String onboardingLookAround = 'Look around first';
 
   // Auth — shared
   static const String authEmailLabel = 'Email';
@@ -71,6 +121,7 @@ abstract final class AppStrings {
 
   /// Home greeting in a new account's first session.
   static const String homeWelcomeEyebrowNew = 'Welcome';
+  static String homeWelcomeBackNamed(String name) => 'Welcome back, $name';
   static const String homeTitle = 'Ready to apply?';
 
   // Home — hero "Tailor to a Job" card
@@ -962,6 +1013,8 @@ abstract final class AppStrings {
   static const String profileLogIn = 'Log in';
   static const String profileCreateAccount = 'Create account';
   static String profileVersion(String version) => 'CvMate $version';
+  static const String profileHowToUse = 'How to use CvMate';
+  static const String profileReplayIntro = 'Replay intro';
   static const String guestBackupHint =
       'Your CVs are saved only on this device. Sign in to back them up.';
   static const String guestBackupSignIn = 'Sign in';

@@ -13,11 +13,11 @@ import 'package:careermatebd/core/widgets/cv_list_tile.dart';
 import 'package:careermatebd/core/widgets/quick_action_tile.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
 import 'package:careermatebd/features/auth/presentation/controllers/auth_session_provider.dart';
-import 'package:careermatebd/features/auth/presentation/controllers/new_account_session_provider.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
+import 'package:careermatebd/features/home/presentation/controllers/home_greeting_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -30,10 +30,11 @@ class HomeScreen extends ConsumerWidget {
 
   /// The six quick actions, in the grid order shown in the design.
   static const List<_QuickAction> _quickActions = [
+    // Starts a new CV straight away (style, then the builder).
     _QuickAction(
       label: AppStrings.actionCreateCv,
       icon: Icons.note_add_outlined,
-      routePath: RouteNames.cvListPath,
+      routePath: null,
     ),
     _QuickAction(
       label: AppStrings.actionAtsCheck,
@@ -69,7 +70,6 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cvLibrary = ref.watch(cvLibraryControllerProvider);
     final user = ref.watch(currentAuthUserProvider);
-    final isNewAccount = ref.watch(isNewAccountSessionProvider);
     final avatarInitial = _initialFor(user?.email);
 
     return Scaffold(
@@ -86,9 +86,7 @@ class HomeScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _HomeHeader(
-                greeting: isNewAccount
-                    ? AppStrings.homeWelcomeEyebrowNew
-                    : AppStrings.homeWelcomeEyebrow,
+                greeting: ref.watch(homeGreetingProvider),
                 initial: avatarInitial,
                 onProfileTap: () => context.push(RouteNames.profilePath),
               ),
@@ -99,7 +97,10 @@ class HomeScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.s22),
               const SectionLabel(AppStrings.homeQuickActions),
               const SizedBox(height: AppSpacing.s12),
-              const _QuickActionsGrid(actions: _quickActions),
+              _QuickActionsGrid(
+                actions: _quickActions,
+                onCreateCv: () => _createCv(context, ref),
+              ),
               const SizedBox(height: AppSpacing.s22),
               Row(
                 children: [
@@ -183,7 +184,9 @@ class _QuickAction {
 
   final String label;
   final IconData icon;
-  final String routePath;
+
+  /// Null for "Create CV", which starts a new CV instead of opening a route.
+  final String? routePath;
 }
 
 /// "WELCOME BACK" eyebrow + "Ready to apply?" title + profile avatar button.
@@ -332,9 +335,10 @@ class _HeroTailorCard extends StatelessWidget {
 
 /// Three-column grid of [QuickActionTile]s.
 class _QuickActionsGrid extends StatelessWidget {
-  const _QuickActionsGrid({required this.actions});
+  const _QuickActionsGrid({required this.actions, required this.onCreateCv});
 
   final List<_QuickAction> actions;
+  final VoidCallback onCreateCv;
 
   @override
   Widget build(BuildContext context) {
@@ -355,7 +359,10 @@ class _QuickActionsGrid extends StatelessWidget {
                 child: QuickActionTile(
                   icon: action.icon,
                   label: action.label,
-                  onTap: () => context.push(action.routePath),
+                  onTap: switch (action.routePath) {
+                    final path? => () => context.push(path),
+                    null => onCreateCv,
+                  },
                 ),
               ),
           ],

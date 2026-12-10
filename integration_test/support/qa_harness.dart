@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/app.dart';
 import 'package:careermatebd/app/router/app_router.dart';
 import 'package:careermatebd/features/cv_builder/data/datasources/cv_remote_data_source.dart';
@@ -419,6 +420,18 @@ Future<void> tapText(
   String text, {
   Duration settle = const Duration(milliseconds: 500),
 }) => tapOn(tester, find.text(text), settle: settle);
+
+/// The first welcome card's title: onboarding is on screen.
+const String onboardingMarker = AppStrings.onboardingBuildTitle;
+
+/// From the first welcome card to the Start screen, answering nothing.
+Future<void> skipToOnboardingStart(WidgetTester tester) async {
+  await waitFor(tester, find.text(onboardingMarker));
+  await tapText(tester, AppStrings.onboardingSkip);
+  await waitFor(tester, find.text(AppStrings.onboardingPersonalizeTitle));
+  await tapText(tester, AppStrings.onboardingSkip);
+  await waitFor(tester, find.text(AppStrings.onboardingCreateFirstCv));
+}
 
 /// The text field whose placeholder (while empty) or label is [hintOrLabel].
 Finder fieldByHint(String hint) => find.widgetWithText(TextField, hint);

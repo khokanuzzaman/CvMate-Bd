@@ -24,7 +24,9 @@ import 'package:careermatebd/features/job_tracker/presentation/screens/job_appli
 import 'package:careermatebd/features/job_tracker/presentation/screens/job_application_form_screen.dart';
 import 'package:careermatebd/features/job_tracker/presentation/screens/job_tracker_screen.dart';
 import 'package:careermatebd/features/onboarding/presentation/controllers/onboarding_seen_controller.dart';
+import 'package:careermatebd/features/onboarding/presentation/screens/onboarding_personalize_screen.dart';
 import 'package:careermatebd/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:careermatebd/features/onboarding/presentation/screens/onboarding_start_screen.dart';
 import 'package:careermatebd/features/profile/presentation/screens/profile_screen.dart';
 import 'package:careermatebd/features/settings/presentation/screens/settings_screen.dart';
 import 'package:careermatebd/features/splash/presentation/screens/splash_screen.dart';
@@ -75,7 +77,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final location = state.matchedLocation;
       final isSplashRoute = location == RouteNames.splashPath;
       final isPublicAuthRoute =
-          location == RouteNames.onboardingPath ||
+          location.startsWith(RouteNames.onboardingPath) ||
           location == RouteNames.loginPath ||
           location == RouteNames.registerPath ||
           location == RouteNames.forgotPasswordPath;
@@ -108,6 +110,23 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.onboardingPath,
         name: RouteNames.onboarding,
         builder: (context, state) => const OnboardingScreen(),
+        routes: [
+          GoRoute(
+            path: 'personalize',
+            name: RouteNames.onboardingPersonalize,
+            builder: (context, state) => const OnboardingPersonalizeScreen(),
+          ),
+          GoRoute(
+            path: 'start',
+            name: RouteNames.onboardingStart,
+            builder: (context, state) => const OnboardingStartScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: RouteNames.introReplayPath,
+        name: RouteNames.introReplay,
+        builder: (context, state) => const OnboardingScreen(replay: true),
       ),
       GoRoute(
         path: RouteNames.homePath,

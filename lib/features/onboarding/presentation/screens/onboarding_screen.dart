@@ -1,150 +1,148 @@
 import 'dart:async';
 
-import 'package:careermatebd/app/constants/app_constants.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
-import 'package:careermatebd/core/theme/app_spacing.dart';
-import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
-import 'package:careermatebd/core/widgets/brand_logo_tile.dart';
-import 'package:careermatebd/features/auth/presentation/widgets/auth_switch_link.dart';
-import 'package:careermatebd/features/onboarding/presentation/controllers/onboarding_seen_controller.dart';
+import 'package:careermatebd/core/widgets/pager_dots.dart';
+import 'package:careermatebd/core/theme/app_spacing.dart';
+import 'package:careermatebd/features/onboarding/presentation/widgets/onboarding_ai_illustration.dart';
+import 'package:careermatebd/features/onboarding/presentation/widgets/onboarding_card_page.dart';
 import 'package:careermatebd/features/onboarding/presentation/widgets/onboarding_cv_illustration.dart';
+import 'package:careermatebd/features/onboarding/presentation/widgets/onboarding_export_illustration.dart';
+import 'package:careermatebd/features/onboarding/presentation/widgets/onboarding_scaffold.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// First-run value prop: tailored-CV illustration, headline, and entry points.
-/// Leaving it (Get started / Skip / Log in) records that onboarding was seen so
-/// the router skips it on later launches.
-/// Logs `onboarding_step` once each time the onboarding screen is shown.
-final _onboardingViewedProvider = Provider.autoDispose<void>((ref) {
-  unawaited(
-    ref.read(analyticsServiceProvider).log(AnalyticsEvent.onboardingStep(1)),
-  );
-});
+/// First-run welcome: three short value cards (build, AI tailoring, export)
+/// with Skip, Continue and page dots. Continue on the last card, or Skip at
+/// any time, goes on to Personalize. With [replay] (Profile > Replay intro)
+/// the cards are shown again and the screen closes at the end.
+class OnboardingScreen extends ConsumerStatefulWidget {
+  const OnboardingScreen({super.key, this.replay = false});
 
-class OnboardingScreen extends ConsumerWidget {
-  const OnboardingScreen({super.key});
+  final bool replay;
+
+  static const int cardCount = 3;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(_onboardingViewedProvider);
-    final screenHeight = MediaQuery.sizeOf(context).height;
-    final illustrationHeight = (screenHeight * 0.42).clamp(240.0, 380.0);
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
+}
 
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppConstants.contentMaxWidth,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.s22,
-                  AppSpacing.s12,
-                  AppSpacing.s22,
-                  AppSpacing.s16,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      children: [
-                        const BrandLogoTile(size: 36),
-                        const SizedBox(width: AppSpacing.s12),
-                        Text(AppStrings.brandName, style: AppTextStyles.title),
-                        const Spacer(),
-                        TextButton(
-                          onPressed: () =>
-                              _enterApp(context, ref, OnboardingChoice.skip),
-                          style: TextButton.styleFrom(
-                            minimumSize: const Size(
-                              AppSpacing.minTouchTarget,
-                              AppSpacing.minTouchTarget,
-                            ),
-                            foregroundColor: AppColors.muted2,
-                          ),
-                          child: Text(
-                            AppStrings.onboardingSkip,
-                            style: AppTextStyles.body.copyWith(
-                              color: AppColors.muted2,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.s16),
-                    OnboardingCvIllustration(height: illustrationHeight),
-                    const SizedBox(height: AppSpacing.s22),
-                    Text(
-                      AppStrings.onboardingHeadline,
-                      style: AppTextStyles.h1,
-                    ),
-                    const SizedBox(height: AppSpacing.s14),
-                    Text(
-                      AppStrings.onboardingBody,
-                      style: AppTextStyles.body.copyWith(
-                        color: AppColors.muted,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.s22),
-                    PrimaryButton(
-                      label: AppStrings.onboardingGetStarted,
-                      trailingIcon: Icons.arrow_forward_rounded,
-                      onPressed: () =>
-                          _enterApp(context, ref, OnboardingChoice.getStarted),
-                    ),
-                    const SizedBox(height: AppSpacing.s6),
-                    AuthSwitchLink(
-                      prompt: AppStrings.authHaveAccount,
-                      actionLabel: AppStrings.authLogIn,
-                      onTap: () => _logIn(context, ref),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  final PageController _pages = PageController();
+  int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _logView(0);
+  }
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  bool get _isLast => _index == OnboardingScreen.cardCount - 1;
+
+  void _logView(int index) {
+    if (widget.replay) {
+      return;
+    }
+    unawaited(
+      ref
+          .read(analyticsServiceProvider)
+          .log(AnalyticsEvent.onboardingStep(index + 1)),
+    );
+  }
+
+  void _onPageChanged(int index) {
+    setState(() => _index = index);
+    _logView(index);
+  }
+
+  void _continue() {
+    if (_isLast) {
+      _finish();
+      return;
+    }
+    unawaited(
+      _pages.nextPage(
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
       ),
     );
   }
 
-  /// Get started / Skip: explore the app as a guest, like the previous
-  /// "Explore first" entry point.
-  Future<void> _enterApp(
-    BuildContext context,
-    WidgetRef ref,
-    OnboardingChoice choice,
-  ) async {
-    _logComplete(ref, choice);
-    await ref.read(onboardingSeenControllerProvider.notifier).markSeen();
-    if (!context.mounted) {
+  void _skip() => _finish();
+
+  void _finish() {
+    if (widget.replay) {
+      Navigator.of(context).maybePop();
       return;
     }
-    context.go(RouteNames.homePath);
+    context.push(RouteNames.onboardingPersonalizePath);
   }
 
-  Future<void> _logIn(BuildContext context, WidgetRef ref) async {
-    _logComplete(ref, OnboardingChoice.logIn);
-    await ref.read(onboardingSeenControllerProvider.notifier).markSeen();
-    if (!context.mounted) {
-      return;
-    }
-    context.push(RouteNames.loginPath);
+  @override
+  Widget build(BuildContext context) {
+    return OnboardingScaffold(
+      onSkip: _skip,
+      body: PageView(
+        controller: _pages,
+        onPageChanged: _onPageChanged,
+        children: [
+          OnboardingCardPage(
+            visual: (height) => OnboardingCvIllustration(height: height),
+            title: AppStrings.onboardingBuildTitle,
+            body: AppStrings.onboardingBuildBody,
+          ),
+          OnboardingCardPage(
+            visual: (height) => OnboardingAiIllustration(height: height),
+            title: AppStrings.onboardingAiTitle,
+            body: AppStrings.onboardingAiBody,
+          ),
+          OnboardingCardPage(
+            visual: (height) => OnboardingExportIllustration(height: height),
+            title: AppStrings.onboardingExportTitle,
+            body: AppStrings.onboardingExportBody,
+          ),
+        ],
+      ),
+      footer: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            label: AppStrings.onboardingCardOf(
+              _index + 1,
+              OnboardingScreen.cardCount,
+            ),
+            child: Center(
+              child: PagerDots(
+                count: OnboardingScreen.cardCount,
+                index: _index,
+                activeColor: AppColors.primary,
+                inactiveColor: AppColors.lineStrong,
+                activeWidth: 22,
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s16),
+          PrimaryButton(
+            label: widget.replay && _isLast
+                ? AppStrings.onboardingDone
+                : AppStrings.onboardingContinue,
+            trailingIcon: Icons.arrow_forward_rounded,
+            onPressed: _continue,
+          ),
+        ],
+      ),
+    );
   }
-
-  void _logComplete(WidgetRef ref, OnboardingChoice choice) => unawaited(
-    ref
-        .read(analyticsServiceProvider)
-        .log(AnalyticsEvent.onboardingComplete(choice)),
-  );
 }
