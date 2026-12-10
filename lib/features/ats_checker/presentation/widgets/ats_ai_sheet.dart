@@ -8,6 +8,7 @@ import 'package:careermatebd/core/widgets/app_chip.dart';
 import 'package:careermatebd/core/widgets/app_text_field.dart';
 import 'package:careermatebd/features/ats_checker/presentation/controllers/ats_ai_target.dart';
 import 'package:careermatebd/features/ats_checker/presentation/controllers/ats_checker_controller.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -123,6 +124,7 @@ class _AtsAiSheetState extends ConsumerState<_AtsAiSheet> {
                 state.errorMessage!,
                 style: AppTextStyles.bodySm.copyWith(color: AppColors.danger),
               ),
+              const AiFailureFeedbackLink(),
             ],
             if (state.hasAiSuggestion) ...[
               const SizedBox(height: AppSpacing.s16),

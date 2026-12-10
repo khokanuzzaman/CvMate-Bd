@@ -13,6 +13,7 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/ai_imp
 import 'package:careermatebd/features/cv_builder/presentation/controllers/ai_improve_state.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/ai_improve_type.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -209,9 +210,11 @@ class _AiImproveScreenState extends ConsumerState<AiImproveScreen> {
                       .generateSuggestion(),
                 ),
               const SizedBox(height: 20),
-              if (state.errorMessage != null)
+              if (state.errorMessage != null) ...[
                 _InlineErrorCard(message: state.errorMessage!),
-              if (state.errorMessage != null) const SizedBox(height: 20),
+                const AiFailureFeedbackLink(),
+                const SizedBox(height: 20),
+              ],
               if (state.isGenerating)
                 const CustomCard(
                   child: CustomLoadingView(
@@ -693,8 +696,7 @@ class _InputCard extends StatelessWidget {
 
   String _fieldHelperText(AiImproveType type) {
     return switch (type) {
-      AiImproveType.skillsSuggestion =>
-        AppStrings.aiImproveSkillsContextHelper,
+      AiImproveType.skillsSuggestion => AppStrings.aiImproveSkillsContextHelper,
       _ => 'You can edit this input before generating.',
     };
   }

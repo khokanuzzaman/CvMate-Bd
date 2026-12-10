@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:careermatebd/core/errors/failure.dart';
 import 'package:careermatebd/shared/services/ai/ai_server_client.dart';
+import 'package:careermatebd/shared/services/ai/last_ai_failure.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:careermatebd/shared/services/crash/crash_reporter.dart';
@@ -13,6 +14,7 @@ final aiTelemetryProvider = Provider<AiTelemetry>((ref) {
     analytics: ref.watch(analyticsServiceProvider),
     crash: ref.watch(crashReporterProvider),
     review: ref.watch(reviewPrompterProvider),
+    lastFailure: ref.watch(lastAiFailureProvider.notifier),
   );
 });
 
@@ -25,11 +27,13 @@ class AiTelemetry {
     required this.analytics,
     required this.crash,
     required this.review,
+    required this.lastFailure,
   });
 
   final AnalyticsService analytics;
   final CrashReporter crash;
   final ReviewPrompter review;
+  final LastAiFailureController lastFailure;
 
   /// Codes that are normal states, not failures worth a crash report.
   static const Set<String> _expected = {
@@ -41,6 +45,7 @@ class AiTelemetry {
   };
 
   void started(AiAction action) {
+    lastFailure.clear();
     unawaited(analytics.log(AnalyticsEvent.aiActionStart(action)));
   }
 
@@ -61,6 +66,7 @@ class AiTelemetry {
     }
     final code = failure.code ?? AiFailureCodes.failed;
     if (!_expected.contains(code)) {
+      lastFailure.report(AiFailureReport(action: action, code: code));
       unawaited(crash.recordNonFatal(CrashArea.ai, code));
     }
   }

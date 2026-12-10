@@ -3,6 +3,8 @@ import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/widgets/custom_empty_state.dart';
 import 'package:careermatebd/core/widgets/custom_loading_view.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
+import 'package:careermatebd/shared/services/ai/last_ai_failure.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_flow_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_state.dart';
@@ -73,9 +75,21 @@ class _TailoringScreenState extends ConsumerState<TailoringScreen> {
     ref.listen<TailoringState>(tailoringControllerProvider, (previous, next) {
       final message = next.failure?.message;
       if (message != null && message != previous?.failure?.message) {
+        final aiFailure = ref.read(lastAiFailureProvider);
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(message)));
+          ..showSnackBar(
+            SnackBar(
+              content: Text(message),
+              action: aiFailure != null && aiFailure.code == next.failure?.code
+                  ? SnackBarAction(
+                      label: AppStrings.aiFailureTellUsShort,
+                      onPressed: () =>
+                          openAiFailureFeedback(context, aiFailure),
+                    )
+                  : null,
+            ),
+          );
       }
     });
 

@@ -5,24 +5,56 @@ import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/custom_app_bar.dart';
 import 'package:careermatebd/features/feedback/data/feedback_repository.dart';
 import 'package:careermatebd/features/feedback/presentation/controllers/feedback_controller.dart';
+import 'package:careermatebd/features/feedback/presentation/feedback_prefill.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// Settings > Report a problem / Send feedback.
-class FeedbackScreen extends ConsumerWidget {
-  const FeedbackScreen({super.key});
+/// Settings > Report a problem / Send feedback. [prefill] when opened from
+/// a specific place (e.g. "Something went wrong? Tell us" after an AI error).
+class FeedbackScreen extends ConsumerStatefulWidget {
+  const FeedbackScreen({super.key, this.prefill});
+
+  final FeedbackPrefill? prefill;
 
   static String categoryLabel(FeedbackCategory category) => switch (category) {
     FeedbackCategory.bug => AppStrings.feedbackCategoryBug,
     FeedbackCategory.aiResult => AppStrings.feedbackCategoryAi,
     FeedbackCategory.payment => AppStrings.feedbackCategoryPayment,
+    FeedbackCategory.featureIdea => AppStrings.feedbackCategoryFeatureIdea,
     FeedbackCategory.other => AppStrings.feedbackCategoryOther,
   };
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FeedbackScreen> createState() => _FeedbackScreenState();
+}
+
+class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
+  late final TextEditingController _message = TextEditingController(
+    text: widget.prefill?.message ?? '',
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.prefill case final prefill?) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          ref.read(feedbackControllerProvider.notifier).applyPrefill(prefill);
+        }
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _message.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final state = ref.watch(feedbackControllerProvider);
 
     return Scaffold(
@@ -37,7 +69,7 @@ class FeedbackScreen extends ConsumerWidget {
               ),
               child: state.phase == FeedbackPhase.sent
                   ? const _Thanks()
-                  : _Form(state: state),
+                  : _Form(state: state, message: _message),
             ),
           ),
         ),
@@ -47,9 +79,10 @@ class FeedbackScreen extends ConsumerWidget {
 }
 
 class _Form extends ConsumerWidget {
-  const _Form({required this.state});
+  const _Form({required this.state, required this.message});
 
   final FeedbackState state;
+  final TextEditingController message;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -81,6 +114,7 @@ class _Form extends ConsumerWidget {
         ),
         const SizedBox(height: 20),
         TextField(
+          controller: message,
           enabled: !sending,
           minLines: 5,
           maxLines: 10,
