@@ -41,7 +41,7 @@ Future<void> _reportAiOutcome(
 void registerStressFlow() {
   qaTest('text scale is clamped at 1.5x app-wide', (tester) async {
     await launchApp(tester);
-    await waitFor(tester, find.text(AppStrings.onboardingGetStarted));
+    await waitFor(tester, find.text(onboardingMarker));
     final context = tester.element(find.byType(Scaffold).first);
     final scaledTen = MediaQuery.textScalerOf(context).scale(10);
     final expected = 10 * (qaTextScale > 1.5 ? 1.5 : qaTextScale);

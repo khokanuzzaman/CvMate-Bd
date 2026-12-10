@@ -44,7 +44,7 @@ the server, not in Firestore.
 `GET /v1/me/entitlement` →
 `{plan, proExpiresAt, actionsLeft, resetsAt, cvExportUnlocks, unlockedCvIds}`
 (epoch ms; `resetsAt` is null on the free plan). The server is the **only**
-source of truth for Pro: the app has no local Pro flag. Free: 3 AI actions in
+source of truth for Pro: the app has no local Pro flag. Free: 5 AI actions in
 total. Pro: 100 per calendar month (UTC). Bonus credits (5 per one-CV
 purchase) are used last. `aiEntitlementProvider` shows the cached value
 (Hive, per uid) first, then refreshes on start, on app resume, after every

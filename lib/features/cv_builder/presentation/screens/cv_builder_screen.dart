@@ -23,6 +23,14 @@ import 'package:careermatebd/features/cv_builder/presentation/widgets/projects_s
 import 'package:careermatebd/features/cv_builder/presentation/widgets/skills_step.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/summary_objective_step.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/training_step.dart';
+import 'package:careermatebd/features/auth/presentation/controllers/auth_session_provider.dart';
+import 'package:careermatebd/features/guidance/domain/account_prompt_rule.dart';
+import 'package:careermatebd/features/guidance/domain/builder_tips.dart';
+import 'package:careermatebd/features/guidance/presentation/controllers/builder_tips_controller.dart';
+import 'package:careermatebd/features/guidance/presentation/widgets/account_prompt_sheet.dart';
+import 'package:careermatebd/features/guidance/presentation/widgets/coach_mark.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_controller.dart';
+import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -41,6 +49,14 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
     with WidgetsBindingObserver {
   bool _allowPop = false;
   bool _showValidationErrors = false;
+
+  /// The coach mark on screen in the last build, marked seen when the user
+  /// moves to another page.
+  BuilderTip? _visibleTip;
+
+  /// While the guest account sheet is up, no coach mark shows: one overlay
+  /// at a time. The tip comes back (unconsumed) when the sheet closes.
+  bool _accountSheetOpen = false;
 
   // Kept so the draft can still be flushed from dispose().
   late final CvBuilderController _builder;
@@ -78,6 +94,17 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
     final refreshEpoch = ref.watch(cvBuilderRefreshProvider);
     final pages = CvBuilderPages.forProfile(state.draft);
     final page = CvBuilderPages.current(state);
+    final guidance = ref.watch(guidanceControllerProvider);
+    final tip = state.hasActiveDraft && !_accountSheetOpen
+        ? BuilderTip.active(
+            available: guidance.available,
+            done: guidance.done,
+            onSummary: page.page == CvBuilderPage.summary,
+            pageIndex: CvBuilderPages.indexOf(pages, page),
+            isLastPage: CvBuilderPages.isLast(pages, page),
+          )
+        : null;
+    _visibleTip = tip;
 
     // Surface autosave failures (the status card that used to show them is
     // gone from the design).
@@ -116,7 +143,7 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
           // The footer lives in `bottomNavigationBar`, so validation snackbars
           // are laid out above Back / Continue instead of covering them.
           bottom: false,
-          child: _buildBody(state, pages, page, refreshEpoch),
+          child: _buildBody(state, pages, page, refreshEpoch, tip),
         ),
         bottomNavigationBar: state.hasActiveDraft
             ? SafeArea(
@@ -145,6 +172,7 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
     List<BuilderPageRef> pages,
     BuilderPageRef page,
     int refreshEpoch,
+    BuilderTip? tip,
   ) {
     if (state.isLoading && !state.hasActiveDraft) {
       return const CustomLoadingView(message: AppStrings.builderPreparing);
@@ -188,6 +216,15 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
             onTrailingTap: state.isLoading ? null : _openPreview,
           ),
         ),
+        if (tip == BuilderTip.preview)
+          _tipPadding(
+            CoachMark(
+              text: AppStrings.tipPreview,
+              arrow: CoachArrow.upRight,
+              onDismiss: () => _dismissTip(BuilderTip.preview),
+              onShown: () => _tipShown(BuilderTip.preview),
+            ),
+          ),
         BuilderSectionChips(
           profile: state.draft,
           pages: pages,
@@ -196,6 +233,15 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
         ),
         const SizedBox(height: AppSpacing.s4),
         BuilderProgressHeader(profile: state.draft, pages: pages, page: page),
+        if (tip == BuilderTip.progress)
+          _tipPadding(
+            CoachMark(
+              text: AppStrings.tipProgress(pages.length),
+              arrow: CoachArrow.upLeft,
+              onDismiss: () => _dismissTip(BuilderTip.progress),
+              onShown: () => _tipShown(BuilderTip.progress),
+            ),
+          ),
         const SizedBox(height: AppSpacing.s12),
         Expanded(
           child: SingleChildScrollView(
@@ -209,14 +255,30 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
               AppSpacing.screen,
               AppSpacing.s16,
             ),
-            child: _pageWidget(page),
+            child: _pageWidget(page, tip),
           ),
         ),
       ],
     );
   }
 
-  Widget _pageWidget(BuilderPageRef ref) {
+  Widget _tipPadding(Widget child) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.screen,
+      AppSpacing.s4,
+      AppSpacing.screen,
+      0,
+    ),
+    child: child,
+  );
+
+  void _dismissTip(BuilderTip tip) =>
+      ref.read(builderTipsControllerProvider).dismissed(tip);
+
+  void _tipShown(BuilderTip tip) =>
+      ref.read(builderTipsControllerProvider).shown(tip);
+
+  Widget _pageWidget(BuilderPageRef ref, BuilderTip? tip) {
     final customId = ref.customId;
     if (customId != null) {
       return CustomSectionStep(sectionId: customId);
@@ -239,6 +301,17 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
       CvBuilderPage.training => const TrainingStep(),
       CvBuilderPage.summary => SummaryObjectiveStep(
         showValidationErrors: _showValidationErrors,
+        aiTip: tip == BuilderTip.aiImprove
+            ? Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.s4),
+                child: CoachMark(
+                  text: AppStrings.tipAiImprove,
+                  arrow: CoachArrow.downRight,
+                  onDismiss: () => _dismissTip(BuilderTip.aiImprove),
+                  onShown: () => _tipShown(BuilderTip.aiImprove),
+                ),
+              )
+            : null,
       ),
     };
   }
@@ -247,6 +320,10 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
     // Save whatever was edited on the page being left (no-op if nothing is
     // pending) instead of waiting for the autosave timer.
     unawaited(_builder.flushAutosave());
+    // A tip that was on screen has been seen; it does not follow the user.
+    if (_visibleTip case final tip?) {
+      ref.read(builderTipsControllerProvider).seen(tip);
+    }
     setState(() => _showValidationErrors = false);
     final customId = page.customId;
     if (customId != null) {
@@ -254,6 +331,45 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
     } else {
       _builder.goToStep(page.page!.entryStep.index);
     }
+    unawaited(_maybeOfferAccount());
+  }
+
+  /// Guests only, once: after the CV has a name and one filled section.
+  Future<void> _maybeOfferAccount() async {
+    final guidance = ref.read(guidanceControllerProvider);
+    if (!guidance.available || guidance.has(GuidanceFlag.accountPrompt)) {
+      return;
+    }
+    final user = ref.read(currentAuthUserProvider);
+    final offer = shouldOfferAccount(
+      available: guidance.available,
+      done: guidance.done,
+      isGuest: user == null || user.isAnonymous,
+      cv: ref.read(cvBuilderControllerProvider).draft,
+    );
+    if (!offer) {
+      return;
+    }
+    ref
+        .read(guidanceControllerProvider.notifier)
+        .markOnce(GuidanceFlag.accountPrompt);
+    setState(() => _accountSheetOpen = true);
+    final accepted = await showAccountPromptSheet(context);
+    if (!mounted) {
+      return;
+    }
+    ref
+        .read(guidanceControllerProvider.notifier)
+        .recordAccountPromptAnswer(accepted: accepted);
+    setState(() => _accountSheetOpen = false);
+    if (!accepted) {
+      return;
+    }
+    await _builder.flushAutosave();
+    if (!mounted) {
+      return;
+    }
+    context.push(RouteNames.registerPath);
   }
 
   void _back(List<BuilderPageRef> pages, BuilderPageRef page) {

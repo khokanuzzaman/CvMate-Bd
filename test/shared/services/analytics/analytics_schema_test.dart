@@ -1,6 +1,8 @@
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_step.dart';
+import 'package:careermatebd/features/guidance/domain/builder_tips.dart';
+import 'package:careermatebd/features/guidance/domain/getting_started.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_route_observer.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
@@ -12,9 +14,28 @@ import '../../../helpers/core_flow_harness.dart';
 /// Every event the app can build, with every value of every parameter.
 List<AnalyticsEvent> _everyEvent() => [
   AnalyticsEvent.appOpen,
-  for (var step = 1; step <= 3; step++) AnalyticsEvent.onboardingStep(step),
-  for (final choice in OnboardingChoice.values)
-    AnalyticsEvent.onboardingComplete(choice),
+  for (var card = 1; card <= 3; card++) ...[
+    AnalyticsEvent.onboardingView(card),
+    AnalyticsEvent.onboardingSkip(card),
+  ],
+  for (final goal in GoalProperty.values) AnalyticsEvent.onboardingGoal(goal),
+  for (final market in MarketProperty.values)
+    AnalyticsEvent.onboardingMarket(market),
+  for (final path in OnboardingPath.values)
+    AnalyticsEvent.onboardingComplete(path),
+  for (final tip in BuilderTip.values) ...[
+    AnalyticsEvent.tipShown(tip),
+    AnalyticsEvent.tipDismissed(tip),
+  ],
+  AnalyticsEvent.accountPromptShown,
+  AnalyticsEvent.accountPromptAccepted,
+  AnalyticsEvent.accountPromptLater,
+  for (final item in ChecklistItem.values)
+    AnalyticsEvent.checklistItemDone(item),
+  AnalyticsEvent.checklistDismissed,
+  AnalyticsEvent.firstCvCreated,
+  AnalyticsEvent.firstAiUsed,
+  AnalyticsEvent.firstExport,
   for (final method in AuthMethod.values) ...[
     AnalyticsEvent.signUp(method),
     AnalyticsEvent.login(method),
@@ -99,7 +120,7 @@ void main() {
     });
     const extraParam = AnalyticsEvent.raw('logout', {'email': 'a@b.c'});
     const unknown = AnalyticsEvent.raw('cv_text', {});
-    const outOfRange = AnalyticsEvent.raw('onboarding_step', {'step': 99});
+    const outOfRange = AnalyticsEvent.raw('onboarding_view', {'card': 99});
 
     for (final event in [freeText, extraParam, unknown, outOfRange]) {
       expect(AnalyticsSchema.violations(event), isNotEmpty, reason: '$event');
