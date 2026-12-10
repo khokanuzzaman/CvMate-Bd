@@ -79,6 +79,7 @@ class CvBuilderController extends Notifier<CvBuilderState> {
           .read(cvRepositoryProvider)
           .createEmptyCv(title: title);
       ref.invalidate(cvLibraryControllerProvider);
+      unawaited(_markFirstCv());
       _createdEventPending = true;
       _completedSteps.clear();
       state = state.copyWith(
@@ -98,6 +99,21 @@ class CvBuilderController extends Notifier<CvBuilderState> {
         isLoading: false,
         errorMessage: 'Could not create a new CV draft. Please try again.',
       );
+    }
+  }
+
+  /// `first_cv_created`, once, when the new CV is the only one on the device
+  /// (people who already had CVs before this version are not counted).
+  Future<void> _markFirstCv() async {
+    try {
+      final cvs = await ref.read(cvRepositoryProvider).getAllCvs();
+      if (cvs.length == 1) {
+        ref
+            .read(guidanceControllerProvider.notifier)
+            .markOnce(GuidanceFlag.firstCvCreated);
+      }
+    } catch (_) {
+      // Analytics only.
     }
   }
 
