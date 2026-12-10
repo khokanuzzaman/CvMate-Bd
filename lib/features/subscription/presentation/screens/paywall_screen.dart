@@ -107,9 +107,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   children: [
                     _Header(
                       compact: compact,
-                      fromExportGate: PaywallSource.parse(
-                        widget.source,
-                      ).isExportGate,
+                      source: PaywallSource.parse(widget.source),
                     ),
                     _Benefits(compact: compact),
                     PaywallPlans(
@@ -177,12 +175,13 @@ class _CloseButton extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.compact, required this.fromExportGate});
+  const _Header({required this.compact, required this.source});
 
   final bool compact;
 
-  /// "You've used your free export" is only true when an export was blocked.
-  final bool fromExportGate;
+  /// Picks the copy: "You've used your free export" only when an export was
+  /// blocked, the AI-actions copy only when the AI quota ran out.
+  final PaywallSource source;
 
   @override
   Widget build(BuildContext context) {
@@ -211,12 +210,14 @@ class _Header extends StatelessWidget {
         ),
         SizedBox(height: compact ? AppSpacing.s10 : AppSpacing.s20),
         Text(
-          AppStrings.paywallTitle,
+          source == PaywallSource.aiQuota
+              ? AppStrings.paywallTitleAiQuota
+              : AppStrings.paywallTitle,
           textAlign: TextAlign.center,
           style: compact ? AppTextStyles.h2 : AppTextStyles.h1,
         ),
         SizedBox(height: compact ? AppSpacing.s8 : AppSpacing.s12),
-        if (fromExportGate)
+        if (source.isExportGate)
           Text.rich(
             TextSpan(
               style: body,
@@ -236,7 +237,9 @@ class _Header extends StatelessWidget {
           )
         else
           Text(
-            AppStrings.paywallBodyNeutral,
+            source == PaywallSource.aiQuota
+                ? AppStrings.paywallBodyAiQuota
+                : AppStrings.paywallBodyNeutral,
             textAlign: TextAlign.center,
             style: body,
           ),

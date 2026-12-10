@@ -677,9 +677,13 @@ abstract final class AppStrings {
   static const String paywallBodyEmphasis = 'free exports';
   static const String paywallBodySuffix =
       '. Go Pro for unlimited tailored CVs — or pay once for just this one.';
-  // Opened from Profile, Restore, the AI quota or anywhere but an export.
+  // Opened from Profile, Restore or anywhere but an export or the AI quota.
   static const String paywallBodyNeutral =
       'Unlock unlimited exports and 100 AI actions a month.';
+  // Opened because the free AI actions ran out.
+  static const String paywallTitleAiQuota = "You've used your free AI actions";
+  static const String paywallBodyAiQuota =
+      'Go Pro for 100 AI actions a month and unlimited exports.';
   static const String paywallBenefitTailoring =
       '100 AI actions a month for tailoring & rewrites';
   static const String paywallBenefitTemplates =
