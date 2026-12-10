@@ -127,6 +127,11 @@ Also check:
 - [ ] The PDF opens in Files and Mail with the correct layout and page breaks,
       and Bangla text is correct.
 
+- [ ] After the **3rd** successful export, Home shows "What should CvMate do
+      next?" once. One tap closes it (`next_feature_vote` in DebugView); a
+      note typed first appears in `feedback:list`. It never shows again,
+      also not on day 7.
+
 ## 8. Ratings prompt rules
 
 - [ ] **First launch:** after two successful exports, no rating prompt.

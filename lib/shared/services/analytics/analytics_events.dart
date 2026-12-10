@@ -161,6 +161,9 @@ class AnalyticsEvent {
 
   static const feedbackOpen = AnalyticsEvent._('feedback_open');
 
+  factory AnalyticsEvent.nextFeatureVote(NextFeatureChoice choice) =>
+      AnalyticsEvent._('next_feature_vote', {'choice': choice.wire});
+
   factory AnalyticsEvent.feedbackSent(
     FeedbackCategory category, {
     required bool diagnostics,
@@ -256,6 +259,7 @@ abstract final class AnalyticsSchema {
     },
     'review_prompt_requested': {'trigger': _wires(ReviewTrigger.values)},
     'feedback_open': {},
+    'next_feature_vote': {'choice': _wires(NextFeatureChoice.values)},
     'feedback_sent': {
       'category': _wires(FeedbackCategory.values),
       'diagnostics': _wires(YesNo.values),

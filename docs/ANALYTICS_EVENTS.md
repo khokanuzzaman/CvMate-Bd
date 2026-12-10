@@ -175,6 +175,12 @@ generated from the ATS check's AI sheet; the builder's are
 
 *Settings > Rate CvMate* always opens the App Store page (id 6835302052).
 
+## Surveys
+
+| Event | Params | Fires when | Question it answers |
+|---|---|---|---|
+| `next_feature_vote` | `choice`: `job_alerts` \| `more_templates` \| `interview_practice` \| `more_languages` | The user taps a choice in the one-time "What should CvMate do next?" sheet on Home (due after the 3rd successful export or 7 days after first use; shown once ever, Skip sends nothing). An optional note goes to feedback (category `other`, "Next feature vote (choice): …"), never to analytics. | What should we build next? |
+
 ## Removed events
 
 These were renamed or folded into the events above before launch:

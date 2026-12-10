@@ -8,6 +8,7 @@ import 'package:careermatebd/shared/services/entitlement/entitlement_service.dar
 import 'package:careermatebd/shared/services/guidance/guidance_controller.dart';
 import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
 import 'package:careermatebd/shared/services/review/review_prompter.dart';
+import 'package:careermatebd/shared/services/survey/next_feature_survey_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -109,6 +110,9 @@ Future<void> runGatedExport({
     review.onExportSucceeded(
       openedShareSheet: format == ExportFormat.share || showFirstExport,
     ),
+  );
+  unawaited(
+    recordExportForNextFeatureSurvey(ref.read(nextFeatureSurveyStoreProvider)),
   );
   if (showFirstExport && context.mounted) {
     await onFirstExport();
