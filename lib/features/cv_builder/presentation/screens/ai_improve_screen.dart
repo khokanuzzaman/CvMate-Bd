@@ -693,7 +693,8 @@ class _InputCard extends StatelessWidget {
 
   String _fieldHelperText(AiImproveType type) {
     return switch (type) {
-      AiImproveType.skillsSuggestion => AppStrings.aiImproveSkillsContextHelper,
+      AiImproveType.skillsSuggestion =>
+        AppStrings.aiImproveSkillsContextHelper,
       _ => 'You can edit this input before generating.',
     };
   }

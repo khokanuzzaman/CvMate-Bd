@@ -43,7 +43,8 @@ extension CvBuilderStepX on CvBuilderStep {
     CvBuilderStep.languages =>
       'Mention Bangla, English, or other working languages clearly.',
     CvBuilderStep.template => 'Choose a clean CV layout before final review.',
-    CvBuilderStep.preview => 'Review the full CV, then download it as a PDF.',
+    CvBuilderStep.preview =>
+      'Review the full CV, then download it as a PDF.',
   };
 
   bool get isPreview => this == CvBuilderStep.preview;
