@@ -148,6 +148,14 @@ Settings > **Report a problem / Send feedback**:
       iOS and device versions with the last event names. No CV text.
 - [ ] As a guest, the "reply to me" box is not offered.
 - [ ] The 6th message within an hour is refused politely.
+- [ ] **Feature idea** is one of the categories (needs cvmate-api with the
+      `feature_idea` category, cvmate-api#21).
+- [ ] After an AI failure (e.g. airplane mode is *not* enough: it is
+      "offline"; use a server error), the error shows **Something went
+      wrong? Tell us** (a **Tell us** button on the Tailor snackbar). It
+      opens the form on *AI result* with "AI action: … / Error code: …"
+      filled in, and no CV or job text. The link is gone after the next AI
+      action starts.
 
 ## 10. Analytics (Firebase DebugView, debug build with `ANALYTICS_DEBUG=true`)
 

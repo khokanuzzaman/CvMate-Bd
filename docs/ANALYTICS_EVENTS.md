@@ -151,7 +151,7 @@ generated from the ATS check's AI sheet; the builder's are
 |---|---|---|---|
 | `review_prompt_requested` | `trigger`: `export` \| `ai_applied` | CvMate asks iOS or Android for the rating sheet. The OS decides whether it actually appears, and does not tell us. | How often do we ask, and after which success? |
 | `feedback_open` | – | *Report a problem* opens | How many people look for help? |
-| `feedback_sent` | `category`: `bug` \| `ai_result` \| `payment` \| `other`, `diagnostics`: `yes` \| `no` | Feedback is stored on the server | What do people report most? |
+| `feedback_sent` | `category`: `bug` \| `ai_result` \| `payment` \| `feature_idea` \| `other`, `diagnostics`: `yes` \| `no` | Feedback is stored on the server | What do people report most? |
 
 ## Rating rules
 

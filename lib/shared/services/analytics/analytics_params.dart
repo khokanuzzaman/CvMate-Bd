@@ -267,6 +267,7 @@ enum FeedbackCategory implements AnalyticsValue {
   bug,
   aiResult,
   payment,
+  featureIdea,
   other;
 
   @override

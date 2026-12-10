@@ -1209,6 +1209,7 @@ abstract final class AppStrings {
   static const String feedbackCategoryBug = 'Bug';
   static const String feedbackCategoryAi = 'AI result';
   static const String feedbackCategoryPayment = 'Payment';
+  static const String feedbackCategoryFeatureIdea = 'Feature idea';
   static const String feedbackCategoryOther = 'Other';
   static const String feedbackMessageLabel = 'Your message';
   static const String feedbackMessageHint =
@@ -1228,4 +1229,9 @@ abstract final class AppStrings {
   static const String feedbackThanksBody =
       'Your message reached us. It helps make CvMate better.';
   static const String feedbackDone = 'Done';
+  // Under an AI error; opens the form with the action and error code.
+  static const String aiFailureTellUs = 'Something went wrong? Tell us';
+  static const String aiFailureTellUsShort = 'Tell us';
+  static String feedbackAiFailurePrefill(String action, String code) =>
+      'AI action: $action\nError code: $code\n\nWhat happened: ';
 }
