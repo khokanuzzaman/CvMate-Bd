@@ -17,6 +17,7 @@ import 'package:careermatebd/features/cv_builder/presentation/widgets/preview_wa
 import 'package:careermatebd/features/subscription/presentation/export_gate.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_service.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
+import 'package:careermatebd/features/guidance/presentation/widgets/first_export_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,7 +25,7 @@ import 'package:printing/printing.dart';
 
 /// CV preview with the template picker and PDF export. The preview shows the
 /// exported PDF's own pages ([CvPdfPagesView]). Export still goes through
-/// [runGatedExport] (Pro, an unlocked CV or the one free export; otherwise the
+/// [runGatedExport] (Pro, an unlocked CV or the free exports; otherwise the
 /// paywall).
 class CvPreviewScreen extends ConsumerWidget {
   const CvPreviewScreen({super.key});
@@ -198,6 +199,22 @@ class CvPreviewScreen extends ConsumerWidget {
         _ExportKind.print => ExportFormat.print,
       },
       cvId: profile.id,
+      onFirstExport: () async {
+        final choice = await showFirstExportSheet(context);
+        if (!context.mounted) {
+          return;
+        }
+        switch (choice) {
+          // The PDF just exported, shared again: not a new export.
+          case FirstExportChoice.share:
+            final bytes = await pdfService.generateCvPdf(profile: profile);
+            await Printing.sharePdf(bytes: bytes, filename: fileName);
+          case FirstExportChoice.tailor:
+            context.push(RouteNames.tailoringPath);
+          case null:
+            break;
+        }
+      },
       export: () async {
         switch (kind) {
           case _ExportKind.share:

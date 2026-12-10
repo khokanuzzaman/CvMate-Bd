@@ -50,7 +50,7 @@ void main() {
 
     await tester.pump(AppConstants.splashDuration);
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.onboardingHeadline), findsOneWidget);
+    expect(find.text(AppStrings.onboardingBuildTitle), findsOneWidget);
     _expectDarkIcons('onboarding (no app bar)');
 
     final container = ProviderScope.containerOf(
