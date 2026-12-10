@@ -86,6 +86,10 @@ Also check:
       your AI actions" and opens the paywall (source `ai_quota`).
 - [ ] The paywall shows store prices (not hard-coded), with no plan
       pre-selected.
+- [ ] Close the paywall without buying: a sheet asks "Before you go: what
+      held you back?" One tap on a reason closes it and the paywall
+      (`paywall_exit_reason` in DebugView); a note typed first appears in
+      `feedback:list`. Close the paywall again: no sheet for 3 days.
 - [ ] The paywall shows the trial wording on yearly, the auto-renew terms,
       Terms, Privacy and Restore.
 - [ ] Terms and Privacy open https://api.khokan.me/cvmate/terms and /privacy.
@@ -130,14 +134,14 @@ Also check:
 
 ## 8. Ratings prompt rules
 
-- [ ] **First launch:** after a successful export, no rating prompt.
-- [ ] **Second launch or later:** after a successful export, the iOS rating
+- [ ] **First launch:** after two successful exports, no rating prompt.
+- [ ] **Second launch or later:** the 1st export never asks; after the 2nd
+      successful export (or applying an AI result), the iOS rating
       sheet may appear. In TestFlight it never appears, so check that
       `review_prompt_requested` shows in DebugView instead.
-- [ ] There is no prompt within 10 minutes of an AI error, a failed export or
-      the paywall.
-- [ ] There is no prompt after the 1st tailoring; the 2nd successful tailoring
-      may ask.
+- [ ] There is no prompt for the rest of a launch that had an AI error or a
+      failed export, and none within 10 minutes of the paywall.
+- [ ] Saving a tailored copy or applying an AI suggestion may ask.
 - [ ] There is never a "Do you like CvMate?" question before the system sheet.
 - [ ] Settings > **Rate CvMate** opens the App Store page.
 
@@ -153,6 +157,14 @@ Settings > **Report a problem / Send feedback**:
       iOS and device versions with the last event names. No CV text.
 - [ ] As a guest, the "reply to me" box is not offered.
 - [ ] The 6th message within an hour is refused politely.
+- [ ] **Feature idea** is one of the categories (needs cvmate-api with the
+      `feature_idea` category, cvmate-api#21).
+- [ ] After an AI failure (e.g. airplane mode is *not* enough: it is
+      "offline"; use a server error), the error shows **Something went
+      wrong? Tell us** (a **Tell us** button on the Tailor snackbar). It
+      opens the form on *AI result* with "AI action: … / Error code: …"
+      filled in, and no CV or job text. The link is gone after the next AI
+      action starts.
 
 ## 10. Analytics (Firebase DebugView, debug build with `ANALYTICS_DEBUG=true`)
 

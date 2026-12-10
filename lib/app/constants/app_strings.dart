@@ -672,14 +672,28 @@ abstract final class AppStrings {
 
   // Paywall
   static const String paywallClose = 'Close';
+  // Optional sheet after closing the paywall without buying.
+  static const String paywallExitTitle = 'Before you go: what held you back?';
+  static const String paywallExitBody =
+      'Tap one. It helps us make CvMate better.';
+  static const String paywallExitTooExpensive = 'Too expensive';
+  static const String paywallExitJustLooking = 'Just looking';
+  static const String paywallExitNeedLater = 'Need it later';
+  static const String paywallExitMissingFeature = 'Missing a feature';
+  static const String paywallExitNoteLabel = 'Anything to add? (optional)';
+  static const String paywallExitSkip = 'Skip';
   static const String paywallTitle = 'Unlock unlimited exports';
   static const String paywallBodyPrefix = "You've used your ";
   static const String paywallBodyEmphasis = 'free exports';
   static const String paywallBodySuffix =
       '. Go Pro for unlimited tailored CVs — or pay once for just this one.';
-  // Opened from Profile, Restore, the AI quota or anywhere but an export.
+  // Opened from Profile, Restore or anywhere but an export or the AI quota.
   static const String paywallBodyNeutral =
       'Unlock unlimited exports and 100 AI actions a month.';
+  // Opened because the free AI actions ran out.
+  static const String paywallTitleAiQuota = "You've used your free AI actions";
+  static const String paywallBodyAiQuota =
+      'Go Pro for 100 AI actions a month and unlimited exports.';
   static const String paywallBenefitTailoring =
       '100 AI actions a month for tailoring & rewrites';
   static const String paywallBenefitTemplates =
@@ -722,6 +736,9 @@ abstract final class AppStrings {
       'automatically.';
   static const String paywallRestoredNothing =
       'No active subscription was found for this store account.';
+  static const String paywallRestoreActivationSlow =
+      'We found your plan. Activating it can take a minute — your plan '
+      'updates automatically.';
   static const String paywallProActive =
       "You're Pro. Thanks for supporting "
       'CvMate!';
@@ -1041,7 +1058,8 @@ abstract final class AppStrings {
 
   static const String logOutTitle = 'Log out';
   static const String logOutBody =
-      'Log out now? Your local CVs and drafts will remain on this device.';
+      'Log out now? Your CVs stay on this device but are hidden until you '
+      'log in again.';
   static const String logOutCancel = 'Cancel';
   static const String legalClose = 'Close';
   static const String privacyPolicyTitle = 'Privacy Policy';
@@ -1077,8 +1095,8 @@ abstract final class AppStrings {
       'Need help? Use "Report a problem / Send feedback" below. We read every '
       'message, and if you allow it we reply to your sign-in email.';
   static const String settingsLogOutBody =
-      'Log out of CvMate now? Your local CVs and drafts will stay on this '
-      'device.';
+      'Log out of CvMate now? Your CVs stay on this device but are hidden '
+      'until you log in again.';
   static const String settingsGuestModeBody =
       'You are using CvMate without an account. Your data stays on this '
       'device.';
@@ -1126,6 +1144,12 @@ abstract final class AppStrings {
   static const String nextFeatureMoreLanguages = 'More languages';
   static const String nextFeatureNoteLabel = 'Something else? (optional)';
   static const String nextFeatureSkip = 'Skip';
+
+  // AI request whose answer was lost after it may have reached the server
+  static const String aiResultUnconfirmed =
+      'Your connection dropped before the result arrived. If it was '
+      "created, you'll get it without a second charge: try again, or "
+      'reopen the app.';
 
   // Builder coach marks (one-time tips)
   static String tipProgress(int steps) =>
@@ -1206,6 +1230,7 @@ abstract final class AppStrings {
   static const String feedbackCategoryBug = 'Bug';
   static const String feedbackCategoryAi = 'AI result';
   static const String feedbackCategoryPayment = 'Payment';
+  static const String feedbackCategoryFeatureIdea = 'Feature idea';
   static const String feedbackCategoryOther = 'Other';
   static const String feedbackMessageLabel = 'Your message';
   static const String feedbackMessageHint =
@@ -1225,4 +1250,9 @@ abstract final class AppStrings {
   static const String feedbackThanksBody =
       'Your message reached us. It helps make CvMate better.';
   static const String feedbackDone = 'Done';
+  // Under an AI error; opens the form with the action and error code.
+  static const String aiFailureTellUs = 'Something went wrong? Tell us';
+  static const String aiFailureTellUsShort = 'Tell us';
+  static String feedbackAiFailurePrefill(String action, String code) =>
+      'AI action: $action\nError code: $code\n\nWhat happened: ';
 }

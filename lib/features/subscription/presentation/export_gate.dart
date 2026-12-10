@@ -76,7 +76,7 @@ Future<void> runGatedExport({
     await export();
   } catch (error) {
     logResult(ExportResult.failed);
-    review.recordSetback();
+    review.recordError();
     unawaited(
       ref
           .read(crashReporterProvider)

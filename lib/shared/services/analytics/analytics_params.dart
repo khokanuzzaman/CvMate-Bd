@@ -182,6 +182,17 @@ enum PaywallSource implements AnalyticsValue {
   String get wire => _snake(name);
 }
 
+/// Why the paywall was closed without a purchase (the optional sheet).
+enum PaywallExitReason implements AnalyticsValue {
+  tooExpensive,
+  justLooking,
+  needLater,
+  missingFeature;
+
+  @override
+  String get wire => _snake(name);
+}
+
 /// What the user is buying.
 enum PurchasePackage implements AnalyticsValue {
   monthly,
@@ -256,7 +267,7 @@ enum ExportResult implements AnalyticsValue {
 /// The success moment that asked iOS for a rating.
 enum ReviewTrigger implements AnalyticsValue {
   export,
-  tailoring;
+  aiApplied;
 
   @override
   String get wire => _snake(name);
@@ -267,6 +278,7 @@ enum FeedbackCategory implements AnalyticsValue {
   bug,
   aiResult,
   payment,
+  featureIdea,
   other;
 
   @override

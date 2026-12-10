@@ -14,6 +14,7 @@ import 'package:careermatebd/features/cover_letter/domain/entities/cover_letter_
 import 'package:careermatebd/features/cover_letter/presentation/controllers/cover_letter_state.dart';
 import 'package:careermatebd/features/cover_letter/presentation/controllers/cover_letter_tone_options.dart';
 import 'package:careermatebd/features/cover_letter/presentation/widgets/cover_letter_drafts.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:flutter/material.dart';
 
@@ -168,6 +169,7 @@ class CoverLetterSetupView extends StatelessWidget {
                     if (state.errorMessage != null) ...[
                       const SizedBox(height: AppSpacing.s16),
                       _ErrorCard(message: state.errorMessage!),
+                      const AiFailureFeedbackLink(),
                     ],
                   ],
                 ),

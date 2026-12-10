@@ -7,7 +7,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 class ReviewPromptRecord {
   const ReviewPromptRecord({
     this.launches = 0,
-    this.successfulTailorings = 0,
+    this.successfulExports = 0,
     this.lastRequestedAt,
   });
 
@@ -15,8 +15,8 @@ class ReviewPromptRecord {
     final last = map['lastRequestedAt'];
     return ReviewPromptRecord(
       launches: map['launches'] is int ? map['launches'] as int : 0,
-      successfulTailorings: map['successfulTailorings'] is int
-          ? map['successfulTailorings'] as int
+      successfulExports: map['successfulExports'] is int
+          ? map['successfulExports'] as int
           : 0,
       lastRequestedAt: last is int
           ? DateTime.fromMillisecondsSinceEpoch(last)
@@ -26,24 +26,26 @@ class ReviewPromptRecord {
 
   /// App launches so far, this one included.
   final int launches;
-  final int successfulTailorings;
+
+  /// Successful exports (share or print), any plan.
+  final int successfulExports;
   final DateTime? lastRequestedAt;
 
   ReviewPromptRecord copyWith({
     int? launches,
-    int? successfulTailorings,
+    int? successfulExports,
     DateTime? lastRequestedAt,
   }) {
     return ReviewPromptRecord(
       launches: launches ?? this.launches,
-      successfulTailorings: successfulTailorings ?? this.successfulTailorings,
+      successfulExports: successfulExports ?? this.successfulExports,
       lastRequestedAt: lastRequestedAt ?? this.lastRequestedAt,
     );
   }
 
   Map<String, dynamic> toMap() => {
     'launches': launches,
-    'successfulTailorings': successfulTailorings,
+    'successfulExports': successfulExports,
     'lastRequestedAt': ?lastRequestedAt?.millisecondsSinceEpoch,
   };
 }

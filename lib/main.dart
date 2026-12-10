@@ -1,5 +1,6 @@
 import 'package:careermatebd/app/app.dart';
 import 'package:careermatebd/core/config/env_config.dart';
+import 'package:careermatebd/features/subscription/data/paywall_exit_store.dart';
 import 'package:careermatebd/firebase_options.dart';
 import 'package:careermatebd/shared/services/app_check/app_check_service.dart';
 import 'package:careermatebd/shared/services/crash/crash_reporter.dart';
@@ -35,6 +36,7 @@ Future<void> main() async {
   await HiveNextFeatureSurveyStore.openBox();
   await HiveAiEntitlementCache.openBox();
   await HiveReviewPromptStore.openBox();
+  await HivePaywallExitStore.openBox();
   await HiveGuidanceStore.openBox();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

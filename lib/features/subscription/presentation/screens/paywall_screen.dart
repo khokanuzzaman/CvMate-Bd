@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
@@ -7,6 +9,8 @@ import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/features/subscription/presentation/controllers/paywall_controller.dart';
+import 'package:careermatebd/features/subscription/presentation/controllers/paywall_exit_survey.dart';
+import 'package:careermatebd/features/subscription/presentation/widgets/paywall_exit_sheet.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_legal.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_plans.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
@@ -46,6 +50,25 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       // No rating request right after the paywall.
       ref.read(reviewPrompterProvider).recordSetback();
     });
+  }
+
+  Future<void> _closeWithoutPurchase() async {
+    final survey = ref.read(paywallExitSurveyProvider);
+    if (await survey.claimTurn() && mounted) {
+      final answer = await showPaywallExitSheet(context);
+      if (answer != null) {
+        unawaited(
+          survey.submit(
+            reason: answer.reason,
+            source: PaywallSource.parse(widget.source),
+            note: answer.note,
+          ),
+        );
+      }
+    }
+    if (mounted) {
+      _close();
+    }
   }
 
   void _close({bool purchased = false}) {
@@ -91,7 +114,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   AppSpacing.screen,
                   0,
                 ),
-                child: _CloseButton(onTap: state.isBusy ? null : _close),
+                child: _CloseButton(
+                  onTap: state.isBusy ? null : _closeWithoutPurchase,
+                ),
               ),
             ),
             Expanded(
@@ -107,9 +132,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   children: [
                     _Header(
                       compact: compact,
-                      fromExportGate: PaywallSource.parse(
-                        widget.source,
-                      ).isExportGate,
+                      source: PaywallSource.parse(widget.source),
                     ),
                     _Benefits(compact: compact),
                     PaywallPlans(
@@ -177,12 +200,13 @@ class _CloseButton extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.compact, required this.fromExportGate});
+  const _Header({required this.compact, required this.source});
 
   final bool compact;
 
-  /// "You've used your free export" is only true when an export was blocked.
-  final bool fromExportGate;
+  /// Picks the copy: "You've used your free export" only when an export was
+  /// blocked, the AI-actions copy only when the AI quota ran out.
+  final PaywallSource source;
 
   @override
   Widget build(BuildContext context) {
@@ -211,12 +235,14 @@ class _Header extends StatelessWidget {
         ),
         SizedBox(height: compact ? AppSpacing.s10 : AppSpacing.s20),
         Text(
-          AppStrings.paywallTitle,
+          source == PaywallSource.aiQuota
+              ? AppStrings.paywallTitleAiQuota
+              : AppStrings.paywallTitle,
           textAlign: TextAlign.center,
           style: compact ? AppTextStyles.h2 : AppTextStyles.h1,
         ),
         SizedBox(height: compact ? AppSpacing.s8 : AppSpacing.s12),
-        if (fromExportGate)
+        if (source.isExportGate)
           Text.rich(
             TextSpan(
               style: body,
@@ -236,7 +262,9 @@ class _Header extends StatelessWidget {
           )
         else
           Text(
-            AppStrings.paywallBodyNeutral,
+            source == PaywallSource.aiQuota
+                ? AppStrings.paywallBodyAiQuota
+                : AppStrings.paywallBodyNeutral,
             textAlign: TextAlign.center,
             style: body,
           ),
