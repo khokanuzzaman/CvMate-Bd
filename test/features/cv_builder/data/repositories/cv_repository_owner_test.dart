@@ -89,6 +89,27 @@ void main() {
     expect(await visibleIds(), isEmpty);
     expect(remote.store['account-b'] ?? const {}, isNot(contains('g1')));
   });
+
+  test('after an account switch the pull reads only the new account and '
+      'never shows or uploads the previous account CVs', () async {
+    remote.store['account-a'] = {'a1': CvProfileDto(_cv('a1'))};
+    remote.store['account-b'] = {'b1': CvProfileDto(_cv('b1'))};
+
+    auth.uid = 'account-a';
+    await repo.pullAndReconcile();
+    expect(await visibleIds(), ['a1']);
+
+    auth.uid = null; // log out
+    auth.uid = 'account-b';
+    remote.reads.clear();
+    await repo.pullAndReconcile();
+    await _flushMirror();
+
+    expect(remote.reads, ['account-b']);
+    expect(await visibleIds(), ['b1']);
+    expect(remote.store['account-b']!.keys, ['b1']);
+    expect(remote.store['account-a']!.keys, ['a1']);
+  });
 }
 
 class _SwitchableAuth implements AuthRepository {
@@ -101,12 +122,12 @@ class _SwitchableAuth implements AuthRepository {
   }
 
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      super.noSuchMethod(invocation);
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class _FakeRemote implements CvRemoteDataSource {
   final Map<String, Map<String, CvProfileDto>> store = {};
+  final List<String> reads = [];
 
   @override
   Future<void> upsert(String uid, CvProfileDto dto) async {
@@ -114,10 +135,11 @@ class _FakeRemote implements CvRemoteDataSource {
   }
 
   @override
-  Future<List<CvProfileDto>> fetchAll(String uid) async =>
-      store[uid]?.values.toList() ?? const [];
+  Future<List<CvProfileDto>> fetchAll(String uid) async {
+    reads.add(uid);
+    return store[uid]?.values.toList() ?? const [];
+  }
 
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      super.noSuchMethod(invocation);
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
