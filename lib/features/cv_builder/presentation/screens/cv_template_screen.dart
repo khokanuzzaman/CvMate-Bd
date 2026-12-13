@@ -8,7 +8,7 @@ import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
-import 'package:careermatebd/features/cv_builder/presentation/widgets/template_wireframe.dart';
+import 'package:careermatebd/features/cv_builder/presentation/widgets/template_thumbnail.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -145,7 +145,7 @@ class _TemplateCard extends StatelessWidget {
                   children: [
                     Stack(
                       children: [
-                        TemplateWireframe(template: template),
+                        TemplateThumbnail(template: template),
                         if (selected)
                           const Positioned(
                             top: AppSpacing.s8,

@@ -82,6 +82,9 @@ flutter:
   uses-material-design: true
   assets:
     - .env
+    # Template picker thumbnails, drawn from the real PDF builder
+    # (test/qa/template_thumbnails_test.dart).
+    - assets/templates/
 
   # Noto Sans Bengali (SIL OFL, see assets/fonts/README.md): fallback for ৳ and
   # Bangla text, used via AppTextStyles.bengaliFallback.

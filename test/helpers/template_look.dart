@@ -220,7 +220,12 @@ TemplateLook lookOf(Uint8List png, {required double pageWidthPt}) {
 /// preview shows it on its white sheet. (The iOS renderer leaves the paper
 /// transparent; poppler and Quick Look paint it white.)
 img.Image decodePage(Uint8List png) {
-  final page = img.decodePng(png)!;
+  var page = img.decodePng(png)!;
+  // A greyscale PNG (the template thumbnails) reads 0 for green and blue, so
+  // its luminance would be far too dark: spread the grey over RGB.
+  if (page.numChannels < 3 && !page.hasPalette) {
+    page = page.convert(numChannels: page.hasAlpha ? 4 : 3);
+  }
   if (!page.hasAlpha) {
     return page;
   }
