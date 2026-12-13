@@ -290,6 +290,14 @@ void main() {
         const CvTemplateScreen(),
         container: container,
       );
+      // Let the thumbnails (bundled PNGs) decode, which is real async work.
+      await tester.runAsync(() async {
+        final context = tester.element(find.byType(CvTemplateScreen));
+        for (final image in tester.widgetList<Image>(find.byType(Image))) {
+          await precacheImage(image.image, context);
+        }
+      });
+      await tester.pumpAndSettle();
       await expectCaptured(tester, key, '15_template_picker');
     });
   });
