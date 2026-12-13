@@ -1,7 +1,7 @@
 import 'package:careermatebd/app/constants/app_links.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Asks before deleting. With an account it says that a subscription must

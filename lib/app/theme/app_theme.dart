@@ -1,6 +1,6 @@
 import 'package:careermatebd/app/theme/app_colors.dart';
 import 'package:careermatebd/app/theme/app_text_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AppTheme {
   static ThemeData get lightTheme {

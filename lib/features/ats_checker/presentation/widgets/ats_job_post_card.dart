@@ -7,7 +7,7 @@ import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/core/widgets/app_text_field.dart';
 import 'package:careermatebd/features/ats_checker/presentation/controllers/ats_checker_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows which job post the ATS check matches against (and where it came
 /// from), with Change / Clear, or an "Add job post" action when there is

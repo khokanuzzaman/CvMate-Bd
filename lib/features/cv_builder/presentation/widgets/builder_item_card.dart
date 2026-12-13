@@ -3,7 +3,7 @@ import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Card for one repeatable entry (degree, role, project …): an uppercase title
 /// such as "DEGREE 1", a remove button, and the entry's fields.

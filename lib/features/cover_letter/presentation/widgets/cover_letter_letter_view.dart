@@ -17,7 +17,7 @@ import 'package:careermatebd/features/cover_letter/presentation/controllers/cove
 import 'package:careermatebd/features/cover_letter/presentation/widgets/cover_letter_paper.dart';
 import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The cover-letter design: aligned-to chip, tone control, the letter as paper,
 /// and Regenerate / Export.

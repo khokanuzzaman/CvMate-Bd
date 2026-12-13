@@ -5,7 +5,7 @@ import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/features/auth/domain/entities/auth_user.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Avatar, name, email and the plan badge. [isPro] is null while the plan is
 /// still loading, in which case no badge is shown rather than a wrong one.

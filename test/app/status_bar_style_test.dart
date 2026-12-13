@@ -6,7 +6,7 @@ import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/features/auth/data/repositories/firebase_auth_repository_impl.dart';
 import 'package:careermatebd/features/onboarding/data/repositories/onboarding_repository_impl.dart';
 import 'package:careermatebd/features/settings/data/repositories/settings_repository_impl.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -17,7 +17,7 @@ import 'package:careermatebd/features/cover_letter/presentation/controllers/cove
 import 'package:careermatebd/features/cover_letter/presentation/widgets/cover_letter_drafts.dart';
 import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Value of the "no CV" entry in the CV dropdown.
 const String manualCvSelectionValue = '__manual_cv__';

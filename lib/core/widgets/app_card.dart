@@ -2,7 +2,7 @@ import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_shadows.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Surface card — `surface` bg, 1px `line` border, radius 18–20, optional soft
 /// shadow. (DESIGN_TOKENS.md → AppCard)

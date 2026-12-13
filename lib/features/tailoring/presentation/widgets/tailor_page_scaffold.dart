@@ -6,7 +6,7 @@ import 'package:careermatebd/core/widgets/keyboard_aware_footer.dart';
 import 'package:careermatebd/core/widgets/overflow_menu_button.dart';
 import 'package:careermatebd/core/widgets/progress_bar.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_flow_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shared chrome of the three tailoring pages: top bar with the "Step n/3"
 /// pill, the segmented progress steps, a scrolling body and a pinned footer.

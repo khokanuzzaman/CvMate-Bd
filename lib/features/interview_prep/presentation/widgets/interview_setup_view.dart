@@ -16,7 +16,7 @@ import 'package:careermatebd/features/interview_prep/presentation/controllers/in
 import 'package:careermatebd/features/interview_prep/presentation/utils/interview_quick_prompts.dart';
 import 'package:careermatebd/features/tailoring/presentation/widgets/cv_picker.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Before any questions exist: pick the CV and role, choose the interview type,

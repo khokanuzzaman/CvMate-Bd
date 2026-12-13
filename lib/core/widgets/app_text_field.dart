@@ -1,6 +1,6 @@
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Labeled single-line input. Field styling (fill, border, radius 12,
 /// placeholder) comes from the theme's `inputDecorationTheme`.

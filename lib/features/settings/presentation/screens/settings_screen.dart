@@ -19,7 +19,7 @@ import 'package:careermatebd/features/settings/presentation/controllers/app_pref
 import 'package:careermatebd/features/settings/presentation/controllers/settings_overview_controller.dart';
 import 'package:careermatebd/features/settings/presentation/widgets/clear_data_dialog.dart';
 import 'package:careermatebd/shared/services/review/review_prompter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

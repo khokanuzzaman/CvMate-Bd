@@ -1,5 +1,5 @@
 import 'package:careermatebd/core/theme/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// CvMate logo mark — rounded square with the crosshair glyph. Defaults to the
 /// small indigo tile used beside the wordmark; the splash uses a large white

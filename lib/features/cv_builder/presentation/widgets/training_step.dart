@@ -5,7 +5,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/training_info.d
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/builder_add_button.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/builder_item_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Training / certifications. Not in the design, so it follows the same

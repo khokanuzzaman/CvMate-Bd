@@ -8,7 +8,7 @@ import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
 import 'package:careermatebd/features/profile/presentation/widgets/settings_group.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 /// Profile > How to use CvMate: six short cards (each opens its feature),

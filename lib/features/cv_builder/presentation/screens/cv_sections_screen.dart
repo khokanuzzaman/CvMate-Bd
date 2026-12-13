@@ -15,7 +15,7 @@ import 'package:careermatebd/features/cv_builder/presentation/utils/section_cont
 import 'package:careermatebd/features/cv_builder/presentation/utils/section_titles.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/builder_add_button.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/section_sheets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

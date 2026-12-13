@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/theme/cv_mate_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

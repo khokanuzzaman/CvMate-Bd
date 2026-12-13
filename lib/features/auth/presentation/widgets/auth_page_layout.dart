@@ -1,6 +1,6 @@
 import 'package:careermatebd/app/constants/app_constants.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shared scaffold for login / register: scrollable [child] content on the soft
 /// indigo ground, with an optional [footer] pinned to the bottom edge on tall

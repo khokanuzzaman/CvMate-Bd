@@ -1,7 +1,7 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Hides the keyboard by clearing the focused field, if any.
 void dismissKeyboard() => FocusManager.instance.primaryFocus?.unfocus();

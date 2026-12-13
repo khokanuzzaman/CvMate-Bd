@@ -4,7 +4,7 @@ import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_shadows.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Value-prop hero: a tilted skeleton CV card with an amber "ATS match" badge
 /// overlapping its edge. Decorative only, so it is hidden from semantics.

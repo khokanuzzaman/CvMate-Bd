@@ -1,6 +1,6 @@
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_radii.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Continuous progress bar — track `lineStrong`, fill `primary` (or `success`
 /// at 100%), full radius. (DESIGN_TOKENS.md → ProgressBar)

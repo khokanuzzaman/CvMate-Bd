@@ -38,7 +38,7 @@ import 'package:careermatebd/features/feedback/presentation/screens/feedback_scr
 import 'package:careermatebd/shared/services/analytics/analytics_route_observer.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

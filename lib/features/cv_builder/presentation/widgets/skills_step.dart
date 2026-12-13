@@ -10,7 +10,7 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_bui
 import 'package:careermatebd/features/cv_builder/presentation/utils/suggested_skills.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/ai_action_pill.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/skill_chips.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Skills section: add input, removable skill chips and suggested skills.

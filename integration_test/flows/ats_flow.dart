@@ -2,7 +2,7 @@ import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/features/ats_checker/presentation/controllers/ats_checker_controller.dart';
 import 'package:careermatebd/features/ats_checker/presentation/utils/ats_fix_target.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_flow.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test/helpers/clipboard_mock.dart';

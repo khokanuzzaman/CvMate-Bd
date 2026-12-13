@@ -10,7 +10,7 @@ import 'package:careermatebd/core/widgets/section_label.dart';
 import 'package:careermatebd/features/cover_letter/domain/entities/cover_letter_draft.dart';
 import 'package:careermatebd/features/cover_letter/domain/entities/cover_letter_output_type.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// "Recent drafts": saved cover letters that can be reopened or deleted.
 class CoverLetterDrafts extends StatelessWidget {

@@ -5,7 +5,7 @@ import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/features/guidance/domain/getting_started.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 String checklistLabel(ChecklistItem item) => switch (item) {
   ChecklistItem.createCv => AppStrings.checklistCreateCv,

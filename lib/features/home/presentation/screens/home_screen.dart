@@ -22,7 +22,7 @@ import 'package:careermatebd/features/guidance/domain/getting_started.dart';
 import 'package:careermatebd/features/guidance/presentation/controllers/getting_started_provider.dart';
 import 'package:careermatebd/features/guidance/presentation/widgets/getting_started_card.dart';
 import 'package:careermatebd/features/home/presentation/controllers/home_greeting_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

@@ -4,7 +4,7 @@ import 'package:careermatebd/features/feedback/presentation/controllers/next_fea
 import 'package:careermatebd/features/feedback/presentation/widgets/next_feature_survey_sheet.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:careermatebd/shared/services/survey/next_feature_survey_store.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -7,7 +7,7 @@ import 'package:careermatebd/features/cv_builder/data/repositories/cv_repository
 import 'package:careermatebd/features/job_tracker/data/repositories/job_application_repository_impl.dart';
 import 'package:careermatebd/features/job_tracker/domain/entities/job_application_status.dart';
 import 'package:careermatebd/features/job_tracker/presentation/screens/job_application_details_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/clipboard_mock.dart';

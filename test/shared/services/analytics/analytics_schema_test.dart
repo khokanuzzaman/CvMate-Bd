@@ -6,7 +6,7 @@ import 'package:careermatebd/features/guidance/domain/getting_started.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_route_observer.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/core_flow_harness.dart';

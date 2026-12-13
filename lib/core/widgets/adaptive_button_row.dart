@@ -1,6 +1,6 @@
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/widgets/text_scale_clamp.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A secondary + primary button pair. Side by side normally (secondary left,
 /// primary right); stacked vertically — primary on top — once the system text

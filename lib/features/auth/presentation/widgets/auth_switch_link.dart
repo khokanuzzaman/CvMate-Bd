@@ -1,7 +1,7 @@
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// "New here? **Create account**" — muted prompt followed by a bold `primary`
 /// link, with a 48dp tap target. Shared by login, register, and onboarding.

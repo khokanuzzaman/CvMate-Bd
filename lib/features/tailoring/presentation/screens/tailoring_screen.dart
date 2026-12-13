@@ -11,7 +11,7 @@ import 'package:careermatebd/features/tailoring/presentation/controllers/tailori
 import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_match_page.dart';
 import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_paste_page.dart';
 import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_result_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

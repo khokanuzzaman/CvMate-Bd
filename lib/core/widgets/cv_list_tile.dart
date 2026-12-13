@@ -3,7 +3,7 @@ import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Saved-CV row — icon square + title + subtitle + chevron.
 /// (DESIGN_TOKENS.md → CvListTile / "YOUR CVS" list)

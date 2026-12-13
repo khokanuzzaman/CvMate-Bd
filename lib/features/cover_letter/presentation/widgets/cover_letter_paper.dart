@@ -7,7 +7,7 @@ import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/core/widgets/app_text_field.dart';
 import 'package:careermatebd/core/widgets/custom_loading_view.dart';
 import 'package:careermatebd/core/widgets/placeholder_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The letter as a sheet of paper: read-only text with an Edit pill, or — while
 /// editing — the subject (if any) and body as plain text fields.

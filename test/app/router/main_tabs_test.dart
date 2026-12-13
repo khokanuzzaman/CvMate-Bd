@@ -1,7 +1,7 @@
 import 'package:careermatebd/app/router/main_tabs.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/widgets/bottom_nav_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/routed_screen_harness.dart';
@@ -82,5 +82,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('tab-screen'), findsOneWidget, reason: label);
     }
+  });
+
+  // Regression: go_router 17 looked for the legacy flutter/material.dart
+  // MaterialApp, missed material_ui's, and built NoTransitionPages (no slide
+  // animation, no iOS swipe-back).
+  testWidgets('routes are built as Material pages', (tester) async {
+    await _openOn(tester, MainTabs.tracker);
+
+    final route = ModalRoute.of(tester.element(find.text('tab-screen')))!;
+
+    expect(route.settings, isA<MaterialPage<void>>());
   });
 }

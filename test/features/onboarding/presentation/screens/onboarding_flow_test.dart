@@ -11,7 +11,7 @@ import 'package:careermatebd/features/onboarding/domain/entities/onboarding_answ
 import 'package:careermatebd/features/settings/data/repositories/settings_repository_impl.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:careermatebd/shared/services/analytics/telemetry_bootstrap.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';

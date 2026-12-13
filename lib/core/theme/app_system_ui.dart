@@ -1,5 +1,5 @@
 import 'package:careermatebd/core/theme/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 /// Status bar and navigation bar styles. Every screen is light except the

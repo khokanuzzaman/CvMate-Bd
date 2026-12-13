@@ -15,7 +15,7 @@ import 'package:careermatebd/features/auth/presentation/widgets/auth_page_layout
 import 'package:careermatebd/features/auth/presentation/widgets/auth_switch_link.dart';
 import 'package:careermatebd/features/auth/presentation/widgets/password_strength_meter.dart';
 import 'package:careermatebd/features/profile/presentation/widgets/profile_dialogs.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

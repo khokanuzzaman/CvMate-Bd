@@ -7,7 +7,7 @@ import 'package:careermatebd/core/widgets/custom_error_view.dart';
 import 'package:careermatebd/core/widgets/custom_loading_view.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_plan_card.dart';
 import 'package:careermatebd/shared/services/billing/billing_models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// "7-day free trial" for [trial].

@@ -4,7 +4,7 @@ import 'package:careermatebd/features/auth/data/repositories/firebase_auth_repos
 import 'package:careermatebd/features/auth/presentation/controllers/new_account_session_provider.dart';
 import 'package:careermatebd/features/cv_builder/data/repositories/cv_repository_impl.dart';
 import 'package:careermatebd/features/home/presentation/screens/home_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/fake_auth_repository.dart';

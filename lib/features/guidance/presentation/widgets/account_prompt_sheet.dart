@@ -5,7 +5,7 @@ import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/shared/services/entitlement/free_tier.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The soft guest sheet: back up the CV and use AI with a free account.
 /// Returns true for "Create account", false for "Later" or a swipe away.

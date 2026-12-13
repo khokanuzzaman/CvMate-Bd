@@ -1,6 +1,6 @@
 import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Page / progress indicator dots. The dot at [index] uses [activeColor] and,
 /// when [activeWidth] is set, stretches into a pill (onboarding); on the splash

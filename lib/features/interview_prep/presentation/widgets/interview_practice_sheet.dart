@@ -7,7 +7,7 @@ import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_text_field.dart';
 import 'package:careermatebd/features/interview_prep/domain/entities/interview_prep_question.dart';
 import 'package:careermatebd/features/interview_prep/presentation/controllers/interview_prep_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Opens the practice sheet for [questionId]: why it matters, the answer tip

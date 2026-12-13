@@ -5,7 +5,7 @@ import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/features/profile/presentation/widgets/profile_dialogs.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The one-time AI consent sheet. Resolves to true only on "Allow AI";
 /// dismissing it counts as "Not now".

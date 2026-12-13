@@ -2,7 +2,7 @@ import 'package:careermatebd/app/constants/app_links.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/shared/services/links/url_opener.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/auth_screen_harness.dart';

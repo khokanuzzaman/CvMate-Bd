@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_preview_pages_provider.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/cv_pdf_pages_view.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_rasterizer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;

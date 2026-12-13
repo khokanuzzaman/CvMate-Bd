@@ -5,7 +5,7 @@ import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/features/subscription/presentation/controllers/paywall_controller.dart';
 import 'package:careermatebd/shared/services/billing/billing_service.dart';
 import 'package:careermatebd/shared/services/billing/fake_billing_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/core_flow_harness.dart';

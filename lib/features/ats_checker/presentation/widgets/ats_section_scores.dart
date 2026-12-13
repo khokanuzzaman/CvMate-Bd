@@ -4,7 +4,7 @@ import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/features/ats_checker/domain/entities/ats_check_category.dart';
 import 'package:careermatebd/features/ats_checker/presentation/utils/ats_score_band.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The rule engine's per-section scores as small tiles — only the scores it
 /// really reports (Job Match is excluded: it needs a job post and lives in the

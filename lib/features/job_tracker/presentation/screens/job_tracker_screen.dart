@@ -16,7 +16,7 @@ import 'package:careermatebd/features/job_tracker/presentation/controllers/job_t
 import 'package:careermatebd/features/job_tracker/presentation/widgets/job_application_card.dart';
 import 'package:careermatebd/features/job_tracker/presentation/widgets/job_filter_chips.dart';
 import 'package:careermatebd/features/job_tracker/presentation/widgets/job_stat_tiles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

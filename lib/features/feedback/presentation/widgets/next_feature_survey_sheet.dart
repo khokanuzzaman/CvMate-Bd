@@ -8,7 +8,7 @@ import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/features/feedback/presentation/controllers/next_feature_survey.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 typedef NextFeatureAnswer = ({NextFeatureChoice choice, String note});

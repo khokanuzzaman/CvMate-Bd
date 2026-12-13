@@ -1,7 +1,7 @@
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The top of page 1 of a template's real PDF, shown in the template picker.
 ///

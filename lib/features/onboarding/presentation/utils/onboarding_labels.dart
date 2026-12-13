@@ -1,7 +1,7 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/features/cv_builder/presentation/utils/style_labels.dart';
 import 'package:careermatebd/features/onboarding/domain/entities/onboarding_answers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 String goalLabel(OnboardingGoal goal) => switch (goal) {
   OnboardingGoal.firstJob => AppStrings.onboardingGoalFirstJob,
