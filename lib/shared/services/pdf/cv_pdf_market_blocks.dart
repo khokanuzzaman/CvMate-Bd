@@ -1,18 +1,26 @@
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
+import 'package:careermatebd/shared/services/pdf/cv_pdf_text.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 /// What every template needs besides the CV itself: a fallback font for
-/// scripts Helvetica cannot draw (Bangla) and the date printed on the
-/// declaration when the user left it as "date of export".
+/// scripts Helvetica cannot draw (Bangla), the [CvPdfText] that draws (and
+/// shapes) the CV's text, and the date printed on the declaration when the
+/// user left it as "date of export".
 class CvPdfContext {
-  const CvPdfContext({this.fallbackFonts = const [], DateTime? exportDate})
-    : _exportDate = exportDate;
+  const CvPdfContext({
+    this.fallbackFonts = const [],
+    CvPdfText? text,
+    DateTime? exportDate,
+  }) : _text = text,
+       _exportDate = exportDate;
 
   final List<pw.Font> fallbackFonts;
+  final CvPdfText? _text;
   final DateTime? _exportDate;
 
+  CvPdfText get text => _text ?? CvPdfText.plain;
   DateTime get exportDate => _exportDate ?? DateTime.now();
 }
 
@@ -64,6 +72,7 @@ abstract final class CvPdfMarketBlocks {
   static List<pw.Widget> details(
     CvProfile profile, {
     required pw.Widget Function(String title) sectionTitleBuilder,
+    required CvPdfText text,
   }) {
     final entries = profile.details.entries(profile.shownFields, _labelOf);
     if (entries.isEmpty) {
@@ -77,11 +86,14 @@ abstract final class CvPdfMarketBlocks {
           child: pw.RichText(
             text: pw.TextSpan(
               children: [
-                pw.TextSpan(
-                  text: '${entry.label}: ',
-                  style: pw.TextStyle(font: pw.Font.helveticaBold()),
+                text.span(
+                  '${entry.label}: ',
+                  style: pw.TextStyle(
+                    font: pw.Font.helveticaBold(),
+                    fontSize: 10,
+                  ),
                 ),
-                pw.TextSpan(text: entry.value),
+                text.span(entry.value, style: const pw.TextStyle(fontSize: 10)),
               ],
               style: const pw.TextStyle(fontSize: 10),
             ),
@@ -100,6 +112,7 @@ abstract final class CvPdfMarketBlocks {
       return const [];
     }
 
+    final text = context.text;
     final declaration = profile.declaration;
     final place = declaration.place.trim();
     final date = declaration.date.trim().isEmpty
@@ -109,7 +122,7 @@ abstract final class CvPdfMarketBlocks {
     return [
       pw.SizedBox(height: 18),
       if (showDeclaration)
-        pw.Text(
+        text(
           declaration.effectiveText,
           style: const pw.TextStyle(fontSize: 10, lineSpacing: 2),
         ),
@@ -123,11 +136,11 @@ abstract final class CvPdfMarketBlocks {
             children: [
               if (showDeclaration) ...[
                 if (place.isNotEmpty)
-                  pw.Text(
+                  text(
                     'Place: $place',
                     style: const pw.TextStyle(fontSize: 10),
                   ),
-                pw.Text('Date: $date', style: const pw.TextStyle(fontSize: 10)),
+                text('Date: $date', style: const pw.TextStyle(fontSize: 10)),
               ],
             ],
           ),
@@ -145,7 +158,7 @@ abstract final class CvPdfMarketBlocks {
                 ),
                 pw.Container(width: 120, height: 0.6, color: PdfColors.grey700),
                 pw.SizedBox(height: 3),
-                pw.Text(
+                text(
                   profile.displayName,
                   style: const pw.TextStyle(fontSize: 9),
                 ),
