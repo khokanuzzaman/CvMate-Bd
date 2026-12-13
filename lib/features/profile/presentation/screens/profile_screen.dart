@@ -72,40 +72,34 @@ class ProfileScreen extends ConsumerWidget {
                 // Restore lives on the paywall (with the store terms).
                 SettingsRow(
                   label: AppStrings.paywallRestore,
+                  trailing: SettingsRow.chevron,
                   onTap: () =>
                       context.push('${RouteNames.paywallPath}?source=restore'),
                 ),
                 SettingsRow(
                   label: AppStrings.privacyPolicyTitle,
-                  trailing: const Icon(
-                    Icons.open_in_new_rounded,
-                    color: AppColors.muted2,
-                  ),
+                  trailing: SettingsRow.external,
                   onTap: () => openPrivacyPolicy(context, ref),
                 ),
                 SettingsRow(
                   label: AppStrings.termsTitle,
-                  trailing: const Icon(
-                    Icons.open_in_new_rounded,
-                    color: AppColors.muted2,
-                  ),
+                  trailing: SettingsRow.external,
                   onTap: () => openTermsOfUse(context, ref),
                 ),
                 SettingsRow(
                   label: AppStrings.profileMoreSettings,
-                  trailing: const Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppColors.muted2,
-                  ),
+                  trailing: SettingsRow.chevron,
                   onTap: () => context.push(RouteNames.settingsPath),
                 ),
                 if (user == null) ...[
                   SettingsRow(
                     label: AppStrings.profileLogIn,
+                    trailing: SettingsRow.chevron,
                     onTap: () => context.push(RouteNames.loginPath),
                   ),
                   SettingsRow(
                     label: AppStrings.profileCreateAccount,
+                    trailing: SettingsRow.chevron,
                     onTap: () => context.push(RouteNames.registerPath),
                   ),
                 ] else
@@ -124,10 +118,7 @@ class ProfileScreen extends ConsumerWidget {
               children: [
                 SettingsRow(
                   label: AppStrings.howToTitle,
-                  trailing: const Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppColors.muted2,
-                  ),
+                  trailing: SettingsRow.chevron,
                   onTap: () => context.push(RouteNames.howToUsePath),
                 ),
               ],

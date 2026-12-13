@@ -1,6 +1,7 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/features/auth/data/repositories/firebase_auth_repository_impl.dart';
+import 'package:careermatebd/features/profile/presentation/widgets/settings_group.dart';
 import 'package:careermatebd/features/settings/data/repositories/settings_repository_impl.dart';
 import 'package:careermatebd/features/settings/presentation/controllers/settings_overview_controller.dart';
 import 'package:careermatebd/features/settings/presentation/screens/settings_screen.dart';
@@ -55,11 +56,11 @@ void main() {
     tester,
   ) async {
     final (_, settings) = await _open(tester, signedIn: false);
-    final aiSwitch = find.widgetWithText(
-      SwitchListTile,
-      AppStrings.aiFeaturesSetting,
+    final aiSwitch = find.descendant(
+      of: find.widgetWithText(SettingsRow, AppStrings.aiFeaturesSetting),
+      matching: find.byType(Switch),
     );
-    expect(tester.widget<SwitchListTile>(aiSwitch).value, isFalse);
+    expect(tester.widget<Switch>(aiSwitch).value, isFalse);
 
     await _tap(tester, aiSwitch);
     expect(settings.preferences.aiConsent, isTrue);
@@ -81,5 +82,48 @@ void main() {
     expect(find.text('Login'), findsNothing);
     await _tap(tester, find.text('Reset password'));
     expect(auth.resetEmails, ['a@b.c']);
+  });
+
+  testWidgets('every section and row is on the screen', (tester) async {
+    await _open(tester, signedIn: true);
+
+    for (final text in [
+      AppStrings.profileAccount,
+      AppStrings.settingsSignedIn,
+      AppStrings.settingsResetPassword,
+      AppStrings.settingsLogout,
+      AppStrings.deleteAccount,
+      AppStrings.settingsSectionAi,
+      AppStrings.aiFeaturesSetting,
+      AppStrings.privacySection,
+      AppStrings.shareUsageAnalytics,
+      // Data rows: clear_data_test.dart (needs the CV repositories).
+      AppStrings.settingsSectionData,
+      AppStrings.settingsSectionAbout,
+      AppStrings.settingsVersion,
+      AppStrings.settingsSectionLegal,
+      AppStrings.privacyPolicyTitle,
+      AppStrings.termsTitle,
+      AppStrings.settingsAiDisclaimer,
+      AppStrings.settingsAtsDisclaimer,
+      AppStrings.settingsSectionSupport,
+      AppStrings.settingsSupportContact,
+      AppStrings.feedbackEntry,
+      AppStrings.rateCvMate,
+    ]) {
+      expect(
+        find.text(text).evaluate().isNotEmpty ||
+            find.text(text.toUpperCase()).evaluate().isNotEmpty,
+        isTrue,
+        reason: text,
+      );
+    }
+    // Every row is a SettingsRow; no ListTiles or button rows are left.
+    expect(find.byType(ListTile), findsNothing);
+    expect(find.byType(SwitchListTile), findsNothing);
+    expect(
+      find.widgetWithText(SettingsRow, AppStrings.deleteAccount),
+      findsOneWidget,
+    );
   });
 }

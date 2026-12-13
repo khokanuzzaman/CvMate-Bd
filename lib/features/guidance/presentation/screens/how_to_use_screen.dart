@@ -94,18 +94,12 @@ class HowToUseScreen extends StatelessWidget {
                     children: [
                       SettingsRow(
                         label: AppStrings.profileReplayIntro,
-                        trailing: const Icon(
-                          Icons.chevron_right_rounded,
-                          color: AppColors.muted2,
-                        ),
+                        trailing: SettingsRow.chevron,
                         onTap: () => context.push(RouteNames.introReplayPath),
                       ),
                       SettingsRow(
                         label: AppStrings.howToSendFeedback,
-                        trailing: const Icon(
-                          Icons.chevron_right_rounded,
-                          color: AppColors.muted2,
-                        ),
+                        trailing: SettingsRow.chevron,
                         onTap: () => context.push(RouteNames.feedbackPath),
                       ),
                     ],

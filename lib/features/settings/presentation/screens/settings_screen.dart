@@ -1,12 +1,11 @@
 import 'package:careermatebd/app/constants/app_constants.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
-import 'package:careermatebd/core/config/dev_labels.dart';
-import 'package:careermatebd/core/config/env_config.dart';
+import 'package:careermatebd/core/theme/app_colors.dart';
+import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/widgets/custom_app_bar.dart';
-import 'package:careermatebd/core/widgets/custom_button.dart';
-import 'package:careermatebd/core/widgets/custom_card.dart';
 import 'package:careermatebd/core/widgets/custom_error_view.dart';
+import 'package:careermatebd/core/widgets/section_label.dart';
 import 'package:careermatebd/features/account_deletion/data/account_deletion_service.dart';
 import 'package:careermatebd/features/account_deletion/presentation/controllers/account_deletion_controller.dart';
 import 'package:careermatebd/features/account_deletion/presentation/widgets/delete_account_dialogs.dart';
@@ -15,9 +14,10 @@ import 'package:careermatebd/features/auth/presentation/controllers/forgot_passw
 import 'package:careermatebd/features/auth/presentation/controllers/logout_controller.dart';
 import 'package:careermatebd/features/cv_builder/data/cv_cloud_sync.dart';
 import 'package:careermatebd/features/profile/presentation/widgets/profile_dialogs.dart';
-import 'package:careermatebd/features/settings/presentation/controllers/app_preferences_controller.dart';
+import 'package:careermatebd/features/profile/presentation/widgets/settings_group.dart';
 import 'package:careermatebd/features/settings/presentation/controllers/settings_overview_controller.dart';
 import 'package:careermatebd/features/settings/presentation/widgets/clear_data_dialog.dart';
+import 'package:careermatebd/features/settings/presentation/widgets/settings_sections.dart';
 import 'package:careermatebd/shared/services/review/review_prompter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -37,142 +37,150 @@ class SettingsScreen extends ConsumerWidget {
     final forgotPasswordState = ref.watch(forgotPasswordControllerProvider);
     final deletionState = ref.watch(accountDeletionControllerProvider);
 
+    final versionLabel =
+        overview.asData?.value.versionLabel ??
+        AppStrings.settingsUnknownVersion;
+
     return Scaffold(
+      backgroundColor: AppColors.bg,
       appBar: const CustomAppBar(title: AppStrings.settings),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppConstants.defaultPadding),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppConstants.contentMaxWidth,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _SectionTitle(title: 'Account'),
-                  _AccountSection(
-                    userEmail: user?.email,
-                    isLoggedOut: user == null,
-                    isResettingPassword: forgotPasswordState.isLoading,
-                    isLoggingOut: logoutState.isLoading,
-                    onLogin: () => context.push(RouteNames.loginPath),
-                    onRegister: () => context.push(RouteNames.registerPath),
-                    onResetPassword: user == null
-                        ? null
-                        : () => _handleResetPassword(context, ref, user.email),
-                    onLogout: user == null
-                        ? null
-                        : () => _confirmLogout(context, ref),
-                  ),
-                  if (logoutState.errorMessage != null) ...[
-                    const SizedBox(height: 12),
-                    _InlineMessage(
-                      message: logoutState.errorMessage!,
-                      isError: true,
-                    ),
-                  ],
-                  if (forgotPasswordState.errorMessage != null) ...[
-                    const SizedBox(height: 12),
-                    _InlineMessage(
-                      message: forgotPasswordState.errorMessage!,
-                      isError: true,
-                    ),
-                  ],
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      style: TextButton.styleFrom(
-                        foregroundColor: Theme.of(context).colorScheme.error,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.screen,
+            AppSpacing.s16,
+            AppSpacing.screen,
+            AppSpacing.s22,
+          ),
+          children: [
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppConstants.contentMaxWidth,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ..._section(
+                      AppStrings.profileAccount,
+                      SettingsAccountGroup(
+                        userEmail: user?.email,
+                        isResettingPassword: forgotPasswordState.isLoading,
+                        isLoggingOut: logoutState.isLoading,
+                        isDeleting: deletionState.isDeleting,
+                        onLogin: () => context.push(RouteNames.loginPath),
+                        onRegister: () => context.push(RouteNames.registerPath),
+                        onResetPassword: () => _handleResetPassword(
+                          context,
+                          ref,
+                          user?.email ?? '',
+                        ),
+                        onLogout: () => _confirmLogout(context, ref),
+                        onDelete: () => _deleteAccount(context, ref),
                       ),
-                      onPressed: deletionState.isDeleting
-                          ? null
-                          : () => _deleteAccount(context, ref),
-                      icon: const Icon(Icons.delete_forever_outlined),
-                      label: Text(
-                        deletionState.isDeleting
-                            ? AppStrings.deleteAccountDeleting
-                            : AppStrings.deleteAccount,
+                      first: true,
+                    ),
+                    for (final error in [
+                      logoutState.errorMessage,
+                      forgotPasswordState.errorMessage,
+                      deletionState.errorMessage,
+                    ])
+                      if (error != null) ...[
+                        const SizedBox(height: AppSpacing.s12),
+                        _InlineMessage(message: error, isError: true),
+                      ],
+                    ..._section(
+                      AppStrings.settingsSectionAi,
+                      const SettingsAiGroup(),
+                    ),
+                    ..._section(
+                      AppStrings.privacySection,
+                      const SettingsPrivacyGroup(),
+                    ),
+                    ..._section(
+                      AppStrings.settingsSectionData,
+                      overview.when(
+                        loading: () => const SettingsGroup(
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                vertical: AppSpacing.s20,
+                              ),
+                              child: LinearProgressIndicator(minHeight: 8),
+                            ),
+                          ],
+                        ),
+                        error: (error, stackTrace) => CustomErrorView(
+                          title: AppStrings.settingsSummaryError,
+                          message: AppStrings.settingsSummaryErrorBody,
+                          onRetry: () => ref
+                              .read(settingsOverviewControllerProvider.notifier)
+                              .reload(),
+                        ),
+                        data: (data) => SettingsDataGroup(
+                          overview: data,
+                          onClearData: data.isClearingLocalData
+                              ? null
+                              : () => _confirmClearData(context, ref),
+                        ),
                       ),
                     ),
-                  ),
-                  if (deletionState.errorMessage != null) ...[
-                    const SizedBox(height: 8),
-                    _InlineMessage(
-                      message: deletionState.errorMessage!,
-                      isError: true,
+                    ..._section(
+                      AppStrings.settingsSectionAbout,
+                      SettingsAboutGroup(versionLabel: versionLabel),
+                    ),
+                    ..._section(
+                      AppStrings.settingsSectionLegal,
+                      SettingsLegalGroup(
+                        onOpenPrivacy: () => openPrivacyPolicy(context, ref),
+                        onOpenTerms: () => openTermsOfUse(context, ref),
+                        onOpenAiDisclaimer: () => _showInfoDialog(
+                          context,
+                          title: AppStrings.settingsAiDisclaimerTitle,
+                          body: AppStrings.settingsAiDisclaimerBody,
+                        ),
+                        onOpenAtsDisclaimer: () => _showInfoDialog(
+                          context,
+                          title: AppStrings.settingsAtsDisclaimerTitle,
+                          body: AppStrings.settingsAtsDisclaimerBody,
+                        ),
+                      ),
+                    ),
+                    ..._section(
+                      AppStrings.settingsSectionSupport,
+                      SettingsSupportGroup(
+                        onSupport: () => _showInfoDialog(
+                          context,
+                          title: AppStrings.supportTitle,
+                          body: AppStrings.supportBody,
+                        ),
+                        onFeedback: () => context.push(RouteNames.feedbackPath),
+                        onRate: () => _rateApp(context, ref),
+                      ),
                     ),
                   ],
-                  const SizedBox(height: 24),
-                  _SectionTitle(title: 'AI Settings'),
-                  _AiSettingsSection(),
-                  const SizedBox(height: 24),
-                  _SectionTitle(title: AppStrings.privacySection),
-                  _PrivacySection(),
-                  const SizedBox(height: 24),
-                  _SectionTitle(title: 'Data Management'),
-                  overview.when(
-                    loading: () => const CustomCard(
-                      child: LinearProgressIndicator(minHeight: 8),
-                    ),
-                    error: (error, stackTrace) => CustomErrorView(
-                      title: 'Could not load local data summary',
-                      message: 'Something went wrong. Please try again.',
-                      onRetry: () => ref
-                          .read(settingsOverviewControllerProvider.notifier)
-                          .reload(),
-                    ),
-                    data: (data) => _DataManagementSection(
-                      overview: data,
-                      onClearData: data.isClearingLocalData
-                          ? null
-                          : () => _confirmClearData(context, ref),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  _SectionTitle(title: 'About App'),
-                  _AboutSection(
-                    versionLabel:
-                        overview.asData?.value.versionLabel ??
-                        'Unknown version',
-                  ),
-                  const SizedBox(height: 24),
-                  _SectionTitle(title: 'Legal / Safety'),
-                  _LegalSection(
-                    onOpenPrivacy: () => openPrivacyPolicy(context, ref),
-                    onOpenTerms: () => openTermsOfUse(context, ref),
-                    onOpenAiDisclaimer: () => _showInfoDialog(
-                      context,
-                      title: 'AI Disclaimer',
-                      body:
-                          'AI suggestions may contain mistakes.\n\nReview everything before sending.\n\nDo not add false skills, false experience, or fake achievements.',
-                    ),
-                    onOpenAtsDisclaimer: () => _showInfoDialog(
-                      context,
-                      title: 'ATS Disclaimer',
-                      body:
-                          'ATS-friendly suggestions may improve readability and keyword coverage, but they do not guarantee job selection, shortlist, or interview success.',
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  _SectionTitle(title: 'Support / Feedback'),
-                  _SupportSection(
-                    onSupport: () => _showInfoDialog(
-                      context,
-                      title: AppStrings.supportTitle,
-                      body: AppStrings.supportBody,
-                    ),
-                    onFeedback: () => context.push(RouteNames.feedbackPath),
-                    onRate: () => _rateApp(context, ref),
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );
+  }
+
+  /// A section as on Profile: label, s8, the group; s20 above all but the
+  /// first.
+  static List<Widget> _section(
+    String title,
+    Widget group, {
+    bool first = false,
+  }) {
+    return [
+      if (!first) const SizedBox(height: AppSpacing.s20),
+      SectionLabel(title),
+      const SizedBox(height: AppSpacing.s8),
+      group,
+    ];
   }
 
   /// Confirm → delete (asking for the password if the server wants a recent
@@ -245,16 +253,16 @@ class SettingsScreen extends ConsumerWidget {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Logout'),
+          title: const Text(AppStrings.settingsLogout),
           content: const Text(AppStrings.settingsLogOutBody),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Cancel'),
+              child: const Text(AppStrings.logOutCancel),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Logout'),
+              child: const Text(AppStrings.settingsLogout),
             ),
           ],
         );
@@ -272,8 +280,8 @@ class SettingsScreen extends ConsumerWidget {
 
     final state = ref.read(logoutControllerProvider);
     final message = success
-        ? (state.successMessage ?? 'Logged out successfully.')
-        : (state.errorMessage ?? 'Could not log out right now.');
+        ? (state.successMessage ?? AppStrings.settingsLoggedOut)
+        : (state.errorMessage ?? AppStrings.settingsLogoutFailed);
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text(message)));
@@ -297,8 +305,8 @@ class SettingsScreen extends ConsumerWidget {
 
     final state = ref.read(forgotPasswordControllerProvider);
     final message = success
-        ? (state.successMessage ?? 'Password reset email sent.')
-        : (state.errorMessage ?? 'Could not send a reset email right now.');
+        ? (state.successMessage ?? AppStrings.settingsResetSent)
+        : (state.errorMessage ?? AppStrings.settingsResetFailed);
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text(message)));
@@ -340,380 +348,11 @@ class SettingsScreen extends ConsumerWidget {
           actions: [
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('Close'),
+              child: const Text(AppStrings.legalClose),
             ),
           ],
         );
       },
-    );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Text(title, style: Theme.of(context).textTheme.titleLarge),
-    );
-  }
-}
-
-class _AccountSection extends StatelessWidget {
-  const _AccountSection({
-    required this.userEmail,
-    required this.isLoggedOut,
-    required this.isResettingPassword,
-    required this.isLoggingOut,
-    required this.onLogin,
-    required this.onRegister,
-    required this.onResetPassword,
-    required this.onLogout,
-  });
-
-  final String? userEmail;
-  final bool isLoggedOut;
-  final bool isResettingPassword;
-  final bool isLoggingOut;
-  final VoidCallback onLogin;
-  final VoidCallback onRegister;
-  final VoidCallback? onResetPassword;
-  final VoidCallback? onLogout;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.person_outline_rounded),
-            title: Text(isLoggedOut ? 'Guest / local mode' : 'Signed in'),
-            subtitle: Text(
-              isLoggedOut ? AppStrings.settingsGuestModeBody : userEmail ?? '',
-            ),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              if (isLoggedOut) ...[
-                CustomButton.secondary(
-                  label: 'Login',
-                  onPressed: onLogin,
-                  icon: Icons.login_rounded,
-                  isExpanded: false,
-                ),
-                CustomButton.secondary(
-                  label: 'Register',
-                  onPressed: onRegister,
-                  icon: Icons.app_registration_rounded,
-                  isExpanded: false,
-                ),
-              ] else ...[
-                CustomButton.secondary(
-                  label: isResettingPassword
-                      ? 'Sending reset...'
-                      : 'Reset password',
-                  onPressed: isResettingPassword ? null : onResetPassword,
-                  icon: Icons.lock_reset_rounded,
-                  isExpanded: false,
-                ),
-                CustomButton.secondary(
-                  label: isLoggingOut ? 'Logging out...' : 'Logout',
-                  onPressed: isLoggingOut ? null : onLogout,
-                  icon: Icons.logout_rounded,
-                  isExpanded: false,
-                ),
-              ],
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AiSettingsSection extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final aiConsent =
-        ref.watch(appPreferencesControllerProvider).asData?.value.aiConsent ??
-        false;
-
-    return CustomCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            secondary: const Icon(Icons.auto_awesome_outlined),
-            title: const Text(AppStrings.aiFeaturesSetting),
-            subtitle: Text(
-              aiConsent
-                  ? AppStrings.aiFeaturesOnNote
-                  : AppStrings.aiFeaturesOffNote,
-            ),
-            value: aiConsent,
-            onChanged: (enabled) async {
-              final message = await ref
-                  .read(appPreferencesControllerProvider.notifier)
-                  .updateAiConsent(enabled: enabled);
-              if (!context.mounted || message == null) {
-                return;
-              }
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(message)));
-            },
-          ),
-          if (EnvConfig.isMockAiActive)
-            const ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.science_outlined),
-              title: Text(DevLabels.mockAiTitle),
-              subtitle: Text(DevLabels.mockAiSubtitle),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DataManagementSection extends StatelessWidget {
-  const _DataManagementSection({
-    required this.overview,
-    required this.onClearData,
-  });
-
-  final SettingsOverviewState overview;
-  final VoidCallback? onClearData;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              _SummaryChip(label: 'Saved CVs', value: overview.cvCount),
-              _SummaryChip(
-                label: 'Cover letters',
-                value: overview.coverLetterCount,
-              ),
-              _SummaryChip(
-                label: 'Job applications',
-                value: overview.jobApplicationCount,
-              ),
-              _SummaryChip(
-                label: 'Interview sessions',
-                value: overview.interviewPrepSessionCount,
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'Clear all local data removes saved CVs, cover letter drafts, job applications, and interview prep sessions from this device.',
-          ),
-          const SizedBox(height: 16),
-          CustomButton.secondary(
-            label: overview.isClearingLocalData
-                ? 'Clearing data...'
-                : 'Clear all local data',
-            onPressed: onClearData,
-            icon: Icons.delete_sweep_outlined,
-            isExpanded: false,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SummaryChip extends StatelessWidget {
-  const _SummaryChip({required this.label, required this.value});
-
-  final String label;
-  final int value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Chip(label: Text('$label: $value'));
-  }
-}
-
-class _AboutSection extends StatelessWidget {
-  const _AboutSection({required this.versionLabel});
-
-  final String versionLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomCard(child: _AboutContent(versionLabel: versionLabel));
-  }
-}
-
-class _AboutContent extends StatelessWidget {
-  const _AboutContent({required this.versionLabel});
-
-  final String versionLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          AppStrings.brandName,
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-        const SizedBox(height: 8),
-        const Text(AppStrings.aboutTagline),
-        const SizedBox(height: 8),
-        Text(AppStrings.aboutVersion(versionLabel)),
-        const SizedBox(height: 12),
-        const Text(AppStrings.aboutBody),
-      ],
-    );
-  }
-}
-
-class _LegalSection extends StatelessWidget {
-  const _LegalSection({
-    required this.onOpenPrivacy,
-    required this.onOpenTerms,
-    required this.onOpenAiDisclaimer,
-    required this.onOpenAtsDisclaimer,
-  });
-
-  final VoidCallback onOpenPrivacy;
-  final VoidCallback onOpenTerms;
-  final VoidCallback onOpenAiDisclaimer;
-  final VoidCallback onOpenAtsDisclaimer;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.privacy_tip_outlined),
-            title: const Text('Privacy Policy'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: onOpenPrivacy,
-          ),
-          const Divider(height: 1),
-          ListTile(
-            leading: const Icon(Icons.gavel_outlined),
-            title: const Text('Terms'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: onOpenTerms,
-          ),
-          const Divider(height: 1),
-          ListTile(
-            leading: const Icon(Icons.warning_amber_rounded),
-            title: const Text('AI disclaimer'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: onOpenAiDisclaimer,
-          ),
-          const Divider(height: 1),
-          ListTile(
-            leading: const Icon(Icons.fact_check_outlined),
-            title: const Text('ATS disclaimer'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: onOpenAtsDisclaimer,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SupportSection extends StatelessWidget {
-  const _SupportSection({
-    required this.onSupport,
-    required this.onFeedback,
-    required this.onRate,
-  });
-
-  final VoidCallback onSupport;
-  final VoidCallback onFeedback;
-  final VoidCallback onRate;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.support_agent_outlined),
-            title: const Text('Support / contact'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: onSupport,
-          ),
-          const Divider(height: 1),
-          ListTile(
-            leading: const Icon(Icons.bug_report_outlined),
-            title: const Text(AppStrings.feedbackEntry),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: onFeedback,
-          ),
-          const Divider(height: 1),
-          ListTile(
-            leading: const Icon(Icons.star_outline_rounded),
-            title: const Text(AppStrings.rateCvMate),
-            trailing: const Icon(Icons.open_in_new_rounded),
-            onTap: onRate,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Settings > Privacy > Share usage analytics. Takes effect at once: the
-/// telemetry bootstrap listens to the preference.
-class _PrivacySection extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final share =
-        ref
-            .watch(appPreferencesControllerProvider)
-            .asData
-            ?.value
-            .shareUsageAnalytics ??
-        true;
-
-    return CustomCard(
-      child: SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        secondary: const Icon(Icons.insights_outlined),
-        title: const Text(AppStrings.shareUsageAnalytics),
-        subtitle: const Text(AppStrings.shareUsageAnalyticsNote),
-        value: share,
-        onChanged: (enabled) async {
-          final message = await ref
-              .read(appPreferencesControllerProvider.notifier)
-              .updateShareUsageAnalytics(enabled: enabled);
-          if (!context.mounted || message == null) {
-            return;
-          }
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(message)));
-        },
-      ),
     );
   }
 }
