@@ -6,6 +6,7 @@ import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
 import 'package:careermatebd/core/widgets/custom_error_view.dart';
 import 'package:careermatebd/core/widgets/custom_loading_view.dart';
+import 'package:careermatebd/core/widgets/keyboard_aware_footer.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/builder_pages.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_flow.dart';
@@ -146,20 +147,13 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
           child: _buildBody(state, pages, page, refreshEpoch, tip),
         ),
         bottomNavigationBar: state.hasActiveDraft
-            ? SafeArea(
-                // A min-size Column: the slot's loose constraints would
-                // otherwise stretch the buttons to the full screen height.
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    BuilderFooter(
-                      primaryLabel: CvBuilderPages.isLast(pages, page)
-                          ? AppStrings.builderPreviewCv
-                          : AppStrings.builderContinue,
-                      onBack: () => _back(pages, page),
-                      onPrimary: () => _continue(pages, page),
-                    ),
-                  ],
+            ? KeyboardAwareFooter(
+                child: BuilderFooter(
+                  primaryLabel: CvBuilderPages.isLast(pages, page)
+                      ? AppStrings.builderPreviewCv
+                      : AppStrings.builderContinue,
+                  onBack: () => _back(pages, page),
+                  onPrimary: () => _continue(pages, page),
                 ),
               )
             : null,
