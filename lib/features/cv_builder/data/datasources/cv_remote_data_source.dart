@@ -25,6 +25,11 @@ class CvRemoteDataSource {
   final FirebaseFirestore _firestore;
 
   CollectionReference<Map<String, dynamic>> _cvCollection(String uid) {
+    // An empty uid would point at another path (or Firestore's auto-id doc):
+    // fail loudly rather than read or write CVs that are not this user's.
+    if (uid.trim().isEmpty) {
+      throw ArgumentError.value(uid, 'uid', 'must be the signed-in user uid');
+    }
     return _firestore.collection('users').doc(uid).collection('cvs');
   }
 
