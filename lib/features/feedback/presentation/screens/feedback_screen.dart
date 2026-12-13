@@ -6,7 +6,7 @@ import 'package:careermatebd/core/widgets/custom_app_bar.dart';
 import 'package:careermatebd/features/feedback/data/feedback_repository.dart';
 import 'package:careermatebd/features/feedback/presentation/controllers/feedback_controller.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

@@ -1,5 +1,5 @@
 import 'package:careermatebd/app/theme/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AppTextStyles {
   static TextTheme textTheme(ColorScheme colorScheme) {

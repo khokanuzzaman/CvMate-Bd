@@ -10,7 +10,7 @@ import 'package:careermatebd/features/tailoring/presentation/controllers/tailori
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_stage.dart';
 import 'package:careermatebd/features/tailoring/presentation/widgets/cv_picker.dart';
 import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_page_scaffold.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Step 1/3 — pick the CV, paste the job post, optionally name the role and

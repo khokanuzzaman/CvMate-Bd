@@ -9,7 +9,7 @@ import 'package:careermatebd/features/job_tracker/domain/entities/job_applicatio
 import 'package:careermatebd/features/job_tracker/domain/entities/job_source.dart';
 import 'package:careermatebd/features/job_tracker/presentation/controllers/job_application_form_controller.dart';
 import 'package:careermatebd/features/job_tracker/presentation/screens/job_application_form_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/core_flow_harness.dart';

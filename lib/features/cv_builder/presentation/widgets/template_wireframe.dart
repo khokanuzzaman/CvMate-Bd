@@ -2,7 +2,7 @@ import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A tiny skeleton drawing of a CV template, shown in the template picker.
 class TemplateWireframe extends StatelessWidget {

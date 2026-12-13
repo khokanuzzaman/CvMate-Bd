@@ -2,7 +2,7 @@ import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/widgets/progress_bar.dart';
 import 'package:careermatebd/features/auth/domain/password_strength.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 3-segment strength meter under the register password field. Filled segments
 /// are `danger` while weak and `success` once the password is acceptable.

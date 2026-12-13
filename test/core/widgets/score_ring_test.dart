@@ -1,6 +1,6 @@
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/widgets/score_ring.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Future<void> _pump(WidgetTester tester, ScoreRing ring) {

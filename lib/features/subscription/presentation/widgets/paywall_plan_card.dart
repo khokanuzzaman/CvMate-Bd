@@ -3,7 +3,7 @@ import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_shadows.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A subscription option (Monthly / Yearly) the user can pick. [selected]
 /// gives it the primary outline; [badge] is the small amber tag on its top

@@ -1,7 +1,7 @@
 import 'package:careermatebd/app/router/main_tabs.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/widgets/bottom_nav_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/routed_screen_harness.dart';

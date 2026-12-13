@@ -1,5 +1,5 @@
 import 'package:careermatebd/core/widgets/custom_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomErrorView extends StatelessWidget {
   const CustomErrorView({

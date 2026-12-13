@@ -4,7 +4,7 @@ import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/builder_pages.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Horizontally scrollable section chips; the current page is a filled
 /// `primary` pill and is scrolled into view when it changes. Each chip has a

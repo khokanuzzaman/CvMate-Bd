@@ -6,7 +6,7 @@ import 'package:careermatebd/core/widgets/custom_error_view.dart';
 import 'package:careermatebd/core/widgets/custom_loading_view.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_preview_pages_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The CV preview: the pages of the exported PDF, one sheet under another.

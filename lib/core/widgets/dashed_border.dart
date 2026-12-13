@@ -1,7 +1,7 @@
 import 'dart:ui' show PathMetric;
 
 import 'package:careermatebd/core/theme/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Draws a dashed outline around [child] — a rounded rectangle by default or a
 /// circle when [circle] is true. Used for "add another" actions, suggested

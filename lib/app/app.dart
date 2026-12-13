@@ -11,7 +11,7 @@ import 'package:careermatebd/features/settings/presentation/controllers/app_pref
 import 'package:careermatebd/shared/services/analytics/telemetry_bootstrap.dart';
 import 'package:careermatebd/shared/services/billing/billing_identity_sync.dart';
 import 'package:careermatebd/shared/services/entitlement/ai_entitlement_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

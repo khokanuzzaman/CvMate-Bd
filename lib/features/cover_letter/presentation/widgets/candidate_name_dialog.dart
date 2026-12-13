@@ -1,7 +1,7 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/widgets/app_text_field.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Asks for the user's full name when the CV has none, so the letter can be
 /// signed with it. Returns the trimmed name, or null when cancelled.

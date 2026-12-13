@@ -16,7 +16,7 @@ import 'package:careermatebd/features/interview_prep/presentation/screens/interv
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:careermatebd/shared/services/ai/mock_ai_career_service.dart'
     show aiCareerServiceProvider;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/clipboard_mock.dart';

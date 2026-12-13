@@ -4,7 +4,7 @@ import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The HIGH / MED / LOW pill beside an ATS issue.
 class AtsSeverityChip extends StatelessWidget {

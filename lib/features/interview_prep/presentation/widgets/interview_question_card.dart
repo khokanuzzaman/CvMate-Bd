@@ -7,7 +7,7 @@ import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/features/interview_prep/domain/entities/interview_prep_question.dart';
 import 'package:careermatebd/features/interview_prep/domain/entities/interview_question_category.dart';
 import 'package:careermatebd/features/interview_prep/presentation/utils/star_answer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One interview question. Collapsed it is a single tappable row; expanded it
 /// shows the suggested answer (STAR labels in bold when the answer has them)

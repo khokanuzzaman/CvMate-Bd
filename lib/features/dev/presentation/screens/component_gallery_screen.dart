@@ -13,7 +13,7 @@ import 'package:careermatebd/core/widgets/progress_bar.dart';
 import 'package:careermatebd/core/widgets/quick_action_tile.dart';
 import 'package:careermatebd/core/widgets/score_ring.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// DEV-ONLY component gallery to eyeball tokens + widgets against
 /// `doc/design/*.png`. Registered only behind a debug route; not in prod nav.

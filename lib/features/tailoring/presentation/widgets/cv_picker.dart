@@ -6,7 +6,7 @@ import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// "Which CV?" card: the selected CV and its template, with a chevron. Tapping
 /// opens [showCvPickerSheet]; [onTap] is null while a step is running.

@@ -7,7 +7,7 @@ import 'package:careermatebd/features/interview_prep/domain/entities/interview_p
 import 'package:careermatebd/features/interview_prep/domain/entities/interview_question_category.dart';
 import 'package:careermatebd/features/interview_prep/presentation/widgets/interview_context_chip.dart';
 import 'package:careermatebd/features/interview_prep/presentation/widgets/interview_question_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The generated set: context chip, category filters and the question cards.
 /// Which filter and which card are open is local UI state.

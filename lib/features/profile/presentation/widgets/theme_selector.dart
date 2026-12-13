@@ -3,7 +3,7 @@ import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Light / Dark / Auto. Only Light is wired today (the app has no dark tokens
 /// yet), so Dark and Auto are shown disabled and the row says they are coming.

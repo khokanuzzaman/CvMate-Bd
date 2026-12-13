@@ -7,7 +7,7 @@ import 'package:careermatebd/features/profile/presentation/widgets/profile_dialo
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_plans.dart';
 import 'package:careermatebd/shared/services/billing/billing_models.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Under the plans: the status line, the terms of the selected option (the

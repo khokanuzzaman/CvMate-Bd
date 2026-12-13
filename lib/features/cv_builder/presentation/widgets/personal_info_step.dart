@@ -12,7 +12,7 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_bui
 import 'package:careermatebd/features/cv_builder/presentation/utils/style_labels.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/personal_details_card.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/photo_block.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

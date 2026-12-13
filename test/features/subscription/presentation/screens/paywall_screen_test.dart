@@ -8,7 +8,7 @@ import 'package:careermatebd/shared/services/billing/billing_models.dart';
 import 'package:careermatebd/shared/services/billing/billing_service.dart';
 import 'package:careermatebd/shared/services/billing/fake_billing_service.dart';
 import 'package:careermatebd/shared/services/entitlement/ai_entitlement.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/core_flow_harness.dart';

@@ -9,7 +9,7 @@ import 'package:careermatebd/features/auth/presentation/controllers/auth_session
 import 'package:careermatebd/shared/services/ai/ai_server_client.dart';
 import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/qa_harness.dart';

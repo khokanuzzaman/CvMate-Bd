@@ -10,7 +10,7 @@ import 'package:careermatebd/core/widgets/app_text_field.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/language_info.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Languages section: name + proficiency rows, with an add / edit sheet.

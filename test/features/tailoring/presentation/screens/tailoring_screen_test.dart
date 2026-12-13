@@ -10,7 +10,7 @@ import 'package:careermatebd/features/cover_letter/presentation/controllers/cove
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_flow_controller.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_record.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/builder_harness.dart';

@@ -1,6 +1,6 @@
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_radii.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Text that renders `[bracketed]` placeholders (e.g. `[add %]`,
 /// `[Your name]`) emphasised, so the user can see what still needs their input.

@@ -2,7 +2,7 @@ import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/widgets/brand_logo_tile.dart';
 import 'package:careermatebd/core/widgets/pager_dots.dart';
 import 'package:careermatebd/core/widgets/social_auth_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _wrap(Widget child) {

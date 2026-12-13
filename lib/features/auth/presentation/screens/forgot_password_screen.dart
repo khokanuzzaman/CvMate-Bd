@@ -6,7 +6,7 @@ import 'package:careermatebd/core/widgets/custom_button.dart';
 import 'package:careermatebd/core/widgets/custom_card.dart';
 import 'package:careermatebd/core/widgets/custom_text_field.dart';
 import 'package:careermatebd/features/auth/presentation/controllers/forgot_password_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

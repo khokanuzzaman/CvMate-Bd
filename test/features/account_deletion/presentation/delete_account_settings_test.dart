@@ -9,7 +9,7 @@ import 'package:careermatebd/features/settings/presentation/controllers/settings
 import 'package:careermatebd/features/settings/presentation/screens/settings_screen.dart';
 import 'package:careermatebd/shared/services/ai/ai_server_client.dart';
 import 'package:careermatebd/shared/services/billing/fake_billing_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 

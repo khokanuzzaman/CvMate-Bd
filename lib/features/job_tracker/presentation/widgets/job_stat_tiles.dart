@@ -4,7 +4,7 @@ import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/features/job_tracker/presentation/controllers/job_tracker_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Four counts across the top: Applied, Interview, Offer, Closed.
 class JobStatTiles extends StatelessWidget {

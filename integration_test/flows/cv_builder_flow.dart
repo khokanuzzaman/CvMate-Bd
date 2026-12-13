@@ -5,7 +5,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dar
 import 'package:careermatebd/features/subscription/presentation/screens/paywall_screen.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_plan_card.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test/helpers/printing_mock.dart';

@@ -1,6 +1,6 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/features/interview_prep/presentation/controllers/interview_prep_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test/helpers/clipboard_mock.dart';

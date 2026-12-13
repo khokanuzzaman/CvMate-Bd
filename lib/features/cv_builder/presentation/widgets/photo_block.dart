@@ -10,7 +10,7 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_bui
 import 'package:careermatebd/features/cv_builder/presentation/screens/photo_crop_screen.dart';
 import 'package:careermatebd/shared/services/image/image_processing.dart';
 import 'package:careermatebd/shared/services/image/photo_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Passport-style photo: take or pick one, fit it into a 35x45 frame, keep it

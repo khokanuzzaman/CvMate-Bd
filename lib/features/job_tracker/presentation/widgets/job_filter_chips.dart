@@ -2,7 +2,7 @@ import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/widgets/app_chip.dart';
 import 'package:careermatebd/features/job_tracker/domain/entities/job_application_status.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// "All" plus one chip per status; the row scrolls sideways.
 class JobFilterChips extends StatelessWidget {

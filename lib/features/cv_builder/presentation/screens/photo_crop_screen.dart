@@ -8,7 +8,7 @@ import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
 import 'package:careermatebd/shared/services/image/image_processing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Fits the picked photo into a 35x45 passport frame (drag to move, pinch to
 /// zoom) and pops with the cropped JPEG, or null when cancelled.

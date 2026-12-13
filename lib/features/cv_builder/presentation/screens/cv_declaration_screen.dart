@@ -18,7 +18,7 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_bui
 import 'package:careermatebd/features/cv_builder/presentation/widgets/signature_pad.dart';
 import 'package:careermatebd/shared/services/image/image_processing.dart';
 import 'package:careermatebd/shared/services/image/photo_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 enum _SignatureMode { draw, upload }

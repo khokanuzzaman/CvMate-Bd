@@ -1,5 +1,5 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What the user chose in the "Clear all local data" dialog.
 class ClearDataChoice {

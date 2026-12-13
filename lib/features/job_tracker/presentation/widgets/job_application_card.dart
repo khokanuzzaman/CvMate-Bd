@@ -10,7 +10,7 @@ import 'package:careermatebd/features/job_tracker/domain/entities/job_applicatio
 import 'package:careermatebd/features/job_tracker/domain/entities/job_source.dart';
 import 'package:careermatebd/features/job_tracker/presentation/utils/job_next_action_text.dart';
 import 'package:careermatebd/features/job_tracker/presentation/widgets/job_status_chip.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One application: initial tile, role, "Company · via Source", status pill and
 /// — when there is something to do — a next-action strip. Tapping the card opens

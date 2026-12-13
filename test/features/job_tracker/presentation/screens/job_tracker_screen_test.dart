@@ -11,7 +11,7 @@ import 'package:careermatebd/features/job_tracker/presentation/controllers/job_t
 import 'package:careermatebd/features/job_tracker/presentation/screens/job_tracker_screen.dart';
 import 'package:careermatebd/features/job_tracker/presentation/widgets/job_filter_chips.dart';
 import 'package:careermatebd/features/job_tracker/presentation/widgets/job_stat_tiles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/fake_job_application_repository.dart';

@@ -6,7 +6,7 @@ import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/features/ats_checker/domain/entities/ats_check_issue.dart';
 import 'package:careermatebd/features/ats_checker/presentation/widgets/ats_severity_chip.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One card of issues, most severe first, each with its pill and a "Fix" button
 /// that opens the builder step where the problem can be resolved.

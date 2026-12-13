@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// CvMate light-theme color tokens — the single source of truth for color.
 ///

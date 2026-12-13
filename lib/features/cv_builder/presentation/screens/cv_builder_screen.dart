@@ -23,7 +23,7 @@ import 'package:careermatebd/features/cv_builder/presentation/widgets/projects_s
 import 'package:careermatebd/features/cv_builder/presentation/widgets/skills_step.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/summary_objective_step.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/training_step.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 

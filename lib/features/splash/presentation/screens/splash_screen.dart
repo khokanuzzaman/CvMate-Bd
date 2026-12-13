@@ -5,7 +5,7 @@ import 'package:careermatebd/core/theme/app_system_ui.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/brand_logo_tile.dart';
 import 'package:careermatebd/core/widgets/pager_dots.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 /// Indigo brand splash: logo tile, wordmark, tagline, and progress dots. The

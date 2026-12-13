@@ -1,5 +1,5 @@
 import 'package:careermatebd/core/widgets/bottom_nav_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The bar's fixed content height; the widget adds a 1px top hairline border.

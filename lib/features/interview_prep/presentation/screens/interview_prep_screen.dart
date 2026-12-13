@@ -14,7 +14,7 @@ import 'package:careermatebd/features/interview_prep/presentation/widgets/interv
 import 'package:careermatebd/features/interview_prep/presentation/widgets/interview_questions_view.dart';
 import 'package:careermatebd/features/interview_prep/presentation/widgets/interview_setup_view.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
