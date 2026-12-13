@@ -9,6 +9,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_preview_pages_provider.dart';
+import 'package:careermatebd/shared/services/pdf/cv_pdf_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -46,6 +47,11 @@ void main() {
     WidgetTester tester,
     CvProfile profile,
   ) async {
+    // Bangla words are drawn by the engine (real async work the fake clock
+    // never waits for), so draw them first; the preview then finds them cached.
+    await tester.runAsync(
+      () => const CvPdfService().generateCvPdf(profile: profile),
+    );
     final container = await pumpBuilderApp(
       tester,
       repository: FakeCvRepository([profile]),

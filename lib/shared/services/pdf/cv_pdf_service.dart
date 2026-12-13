@@ -4,8 +4,11 @@ import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
+import 'package:careermatebd/shared/services/pdf/bangla_word_rasterizer.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_market_blocks.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_template_builders.dart';
+import 'package:careermatebd/shared/services/pdf/cv_pdf_text.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/pdf.dart';
@@ -25,6 +28,10 @@ final cvPdfServiceProvider = Provider<CvPdfService>((ref) {
 class CvPdfService {
   const CvPdfService();
 
+  /// Bangla words drawn so far, shared by every export so the preview does
+  /// not redraw them on each change.
+  static final BanglaWordRasterizer _bangla = BanglaWordRasterizer();
+
   /// [compress] exists so tests can read the page text straight out of the
   /// bytes; the app always leaves it on.
   Future<Uint8List> generateCvPdf({
@@ -33,29 +40,56 @@ class CvPdfService {
     bool compress = true,
     DateTime? exportDate,
   }) async {
-    final document = pw.Document(
-      compress: compress,
-      title: profile.displayTitle,
-      author: AppStrings.brandName,
-      creator: AppStrings.brandName,
-      subject: 'ATS-friendly CV export',
-    );
+    final fonts = await _banglaFonts();
 
-    // Every CvTemplate maps to a dedicated builder; the exhaustive switch means
-    // a new enum value cannot silently fall back to another template.
-    final extras = CvPdfContext(
-      fallbackFonts: await _fallbackFonts(),
-      exportDate: exportDate,
-    );
-    document.addPage(
-      _buildPage(
-        profile: profile,
-        // The CV's own paper size, unless a caller asks for a specific one.
-        pageFormat: pageFormat ?? pageFormatFor(profile.paperSize),
-        extras: extras,
-      ),
-    );
+    pw.Document build(CvPdfText text) {
+      final document = pw.Document(
+        compress: compress,
+        title: profile.displayTitle,
+        author: AppStrings.brandName,
+        creator: AppStrings.brandName,
+        subject: 'ATS-friendly CV export',
+      );
+      final extras = CvPdfContext(
+        fallbackFonts: [?fonts?.regular],
+        text: text,
+        exportDate: exportDate,
+      );
+      document.addPage(
+        _buildPage(
+          profile: profile,
+          // The CV's own paper size, unless a caller asks for a specific one.
+          pageFormat: pageFormat ?? pageFormatFor(profile.paperSize),
+          extras: extras,
+        ),
+      );
+      return document;
+    }
 
+    if (fonts == null) {
+      return build(CvPdfText.plain).save();
+    }
+    CvPdfText shaped() =>
+        CvPdfText(rasterizer: _bangla, textLayerFont: fonts.regular);
+
+    var text = shaped();
+    var document = build(text);
+    // A CV without Bangla (or whose words are all drawn already) is done in
+    // one pass. Otherwise draw the new words and lay the CV out again.
+    if (text.missing.isNotEmpty) {
+      try {
+        await _bangla.rasterize(
+          text.missing,
+          regular: fonts.regularData,
+          bold: fonts.boldData,
+        );
+        text = shaped();
+        document = build(text);
+      } catch (error, stack) {
+        // Keep the export working: the Bangla prints unshaped, as before.
+        debugPrint('Bangla shaping failed: $error\n$stack');
+      }
+    }
     return document.save();
   }
 
@@ -64,14 +98,17 @@ class CvPdfService {
 
   /// Noto Sans Bengali, bundled with the app. Without it (a test without
   /// assets) the PDF still renders, just without Bangla glyphs.
-  Future<List<pw.Font>> _fallbackFonts() async {
+  Future<_BanglaFonts?> _banglaFonts() async {
     try {
-      final data = await rootBundle.load(
+      final regular = await rootBundle.load(
         'assets/fonts/NotoSansBengali-Regular.ttf',
       );
-      return [pw.Font.ttf(data)];
+      final bold = await rootBundle.load(
+        'assets/fonts/NotoSansBengali-Bold.ttf',
+      );
+      return _BanglaFonts(regular, bold);
     } catch (_) {
-      return const [];
+      return null;
     }
   }
 
@@ -80,31 +117,27 @@ class CvPdfService {
     required PdfPageFormat pageFormat,
     required CvPdfContext extras,
   }) {
+    final builders = CvPdfTemplateBuilders(extras);
     return switch (profile.template) {
-      CvTemplate.classic => CvPdfTemplateBuilders.buildClassic(
+      CvTemplate.classic => builders.buildClassic(
         profile: profile,
         pageFormat: pageFormat,
-        extras: extras,
       ),
-      CvTemplate.modern => CvPdfTemplateBuilders.buildModern(
+      CvTemplate.modern => builders.buildModern(
         profile: profile,
         pageFormat: pageFormat,
-        extras: extras,
       ),
-      CvTemplate.minimal => CvPdfTemplateBuilders.buildMinimal(
+      CvTemplate.minimal => builders.buildMinimal(
         profile: profile,
         pageFormat: pageFormat,
-        extras: extras,
       ),
-      CvTemplate.professional => CvPdfTemplateBuilders.buildProfessional(
+      CvTemplate.professional => builders.buildProfessional(
         profile: profile,
         pageFormat: pageFormat,
-        extras: extras,
       ),
-      CvTemplate.fresher => CvPdfTemplateBuilders.buildFresher(
+      CvTemplate.fresher => builders.buildFresher(
         profile: profile,
         pageFormat: pageFormat,
-        extras: extras,
       ),
     };
   }
@@ -121,4 +154,13 @@ class CvPdfService {
     final alreadyNamedCv = RegExp(r'(^|_)cv(_|$)').hasMatch(safeName);
     return alreadyNamedCv ? '$safeName.pdf' : '${safeName}_cv.pdf';
   }
+}
+
+class _BanglaFonts {
+  _BanglaFonts(this.regularData, this.boldData)
+    : regular = pw.Font.ttf(regularData);
+
+  final ByteData regularData;
+  final ByteData boldData;
+  final pw.Font regular;
 }
