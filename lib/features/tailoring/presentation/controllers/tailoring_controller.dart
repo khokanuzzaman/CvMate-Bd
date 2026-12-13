@@ -82,6 +82,17 @@ class TailoringController extends Notifier<TailoringState> {
     );
   }
 
+  /// Continues from the ATS screen ("Check against a job post"): selects
+  /// [cvId] and, when the ATS check has a job post, carries it into step 1 so
+  /// the user does not paste it twice. An empty ATS post keeps whatever Tailor
+  /// already holds.
+  void startFromAts({required String cvId, required String jobPostText}) {
+    selectCv(cvId);
+    if (jobPostText.trim().isNotEmpty) {
+      updateJobPost(jobPostText: jobPostText);
+    }
+  }
+
   void useActiveCv() {
     final builderState = ref.read(cvBuilderControllerProvider);
     if (!builderState.hasActiveDraft) {
