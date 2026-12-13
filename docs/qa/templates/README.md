@@ -71,7 +71,12 @@ on a phone the system emoji font draws it. Not checked on a device.
 
 ### Failures
 
-1. **Bangla is not shaped in the PDF.** The `pdf` package has no complex-script
+1. **Fixed 13 Dec 2026.** Each word that contains Bangla is now drawn as an
+   image shaped by Flutter's text engine (Noto Sans Bengali Regular or Bold),
+   with an invisible copy of the word on top, so it still selects and extracts
+   (`CvPdfText`, `BanglaWordRasterizer`). Latin text is unchanged. The 17 Nov
+   finding was:
+   **Bangla is not shaped in the PDF.** The `pdf` package has no complex-script
    shaping: every Bangla character is drawn on its own from Noto Sans Bengali.
    Pre-base vowel signs land after their consonant (`বাংলাদেশ` prints as
    `বাংলাদশে`) and conjuncts print as consonant + hasant (`এতদ্বারা`, `প্রদত্ত`).

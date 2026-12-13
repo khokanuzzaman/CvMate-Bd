@@ -124,8 +124,16 @@ class RevenueCatBillingService implements BillingService {
   Future<PurchaseOutcome> restore({required String uid}) async {
     try {
       await _useUser(uid);
-      final info = await Purchases.restorePurchases();
-      return PurchaseOutcome.completed(hasPro: _hasPro(info));
+      final restored = await Purchases.restorePurchases();
+      if (_hasPro(restored)) {
+        return const PurchaseOutcome.completed(hasPro: true);
+      }
+      // With no store receipt RevenueCat answers with its cached
+      // CustomerInfo, which can predate a grant made outside the app (e.g. a
+      // promotional entitlement). Decide on fresh info instead.
+      await Purchases.invalidateCustomerInfoCache();
+      final fresh = await Purchases.getCustomerInfo();
+      return PurchaseOutcome.completed(hasPro: _hasPro(fresh));
     } on PlatformException catch (error) {
       return _failure(error);
     }

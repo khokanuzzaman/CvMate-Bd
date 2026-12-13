@@ -5,6 +5,7 @@ import 'package:careermatebd/core/errors/app_exception.dart';
 import 'package:careermatebd/features/auth/presentation/controllers/auth_session_provider.dart';
 import 'package:careermatebd/features/feedback/data/feedback_diagnostics.dart';
 import 'package:careermatebd/features/feedback/data/feedback_repository.dart';
+import 'package:careermatebd/features/feedback/presentation/feedback_prefill.dart';
 import 'package:careermatebd/shared/services/ai/ai_server_client.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
@@ -78,6 +79,12 @@ class FeedbackController extends Notifier<FeedbackState> {
     );
     return const FeedbackState();
   }
+
+  /// Opened from a specific place (e.g. after an AI error).
+  void applyPrefill(FeedbackPrefill prefill) => state = state.copyWith(
+    category: prefill.category,
+    message: prefill.message,
+  );
 
   void selectCategory(FeedbackCategory category) =>
       state = state.copyWith(category: category);

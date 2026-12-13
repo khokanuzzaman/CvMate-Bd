@@ -1,6 +1,6 @@
 /// Labels shown only in debug builds that answer AI features with the mock
-/// ([EnvConfig.isMockAiActive]); a release build never shows them. This is
-/// the only file in lib/ allowed to say "mock" to the screen
+/// ([EnvConfig.isMockAiActive]); release and profile builds never show them.
+/// This is the only file in lib/ allowed to say "mock" to the screen
 /// (test/app/no_mock_text_test.dart).
 abstract final class DevLabels {
   static const String mockAiBanner = 'MOCK AI';

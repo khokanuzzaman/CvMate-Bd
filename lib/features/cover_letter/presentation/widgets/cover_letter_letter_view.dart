@@ -7,6 +7,7 @@ import 'package:careermatebd/core/widgets/adaptive_button_row.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
+import 'package:careermatebd/core/widgets/keyboard_aware_footer.dart';
 import 'package:careermatebd/core/widgets/overflow_menu_button.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
 import 'package:careermatebd/core/widgets/segmented_toggle.dart';
@@ -14,6 +15,7 @@ import 'package:careermatebd/features/cover_letter/domain/entities/cover_letter_
 import 'package:careermatebd/features/cover_letter/presentation/controllers/cover_letter_state.dart';
 import 'package:careermatebd/features/cover_letter/presentation/controllers/cover_letter_tone_options.dart';
 import 'package:careermatebd/features/cover_letter/presentation/widgets/cover_letter_paper.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -67,33 +69,28 @@ class _CoverLetterLetterViewState extends State<CoverLetterLetterView> {
       backgroundColor: AppColors.bg,
       // Regenerate / Export are the Scaffold's bottom bar so snackbars are laid
       // out above them instead of covering them.
-      bottomNavigationBar: SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.screen,
-                AppSpacing.s8,
-                AppSpacing.screen,
-                AppSpacing.s16,
-              ),
-              child: AdaptiveButtonRow(
-                secondary: SecondaryButton(
-                  label: AppStrings.coverLetterRegenerate,
-                  leadingIcon: Icons.refresh_rounded,
-                  onPressed: state.isGenerating ? null : widget.onRegenerate,
-                ),
-                primary: PrimaryButton(
-                  label: AppStrings.coverLetterExport,
-                  leadingIcon: Icons.download_rounded,
-                  onPressed: state.isGenerating || !hasContent
-                      ? null
-                      : widget.onExport,
-                ),
-              ),
+      bottomNavigationBar: KeyboardAwareFooter(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.screen,
+            AppSpacing.s8,
+            AppSpacing.screen,
+            AppSpacing.s16,
+          ),
+          child: AdaptiveButtonRow(
+            secondary: SecondaryButton(
+              label: AppStrings.coverLetterRegenerate,
+              leadingIcon: Icons.refresh_rounded,
+              onPressed: state.isGenerating ? null : widget.onRegenerate,
             ),
-          ],
+            primary: PrimaryButton(
+              label: AppStrings.coverLetterExport,
+              leadingIcon: Icons.download_rounded,
+              onPressed: state.isGenerating || !hasContent
+                  ? null
+                  : widget.onExport,
+            ),
+          ),
         ),
       ),
       body: SafeArea(
@@ -140,6 +137,8 @@ class _CoverLetterLetterViewState extends State<CoverLetterLetterView> {
             ),
             Expanded(
               child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.screen,
                   AppSpacing.s4,
@@ -171,6 +170,7 @@ class _CoverLetterLetterViewState extends State<CoverLetterLetterView> {
                     const SizedBox(height: AppSpacing.s14),
                     if (state.errorMessage != null) ...[
                       _ErrorNote(message: state.errorMessage!),
+                      const AiFailureFeedbackLink(),
                       const SizedBox(height: AppSpacing.s14),
                     ],
                     CoverLetterPaper(

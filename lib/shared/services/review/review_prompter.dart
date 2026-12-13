@@ -45,11 +45,12 @@ final reviewPrompterProvider = Provider<ReviewPrompter>((ref) {
   );
 });
 
-/// When CvMate asks for a rating. Only at success moments (an export, or
-/// the 2nd and later successful tailoring), at most once every
-/// [minGap], never in the first launch, never within [quietAfterSetback] of
-/// an error or the paywall. Everyone is asked the same way: there is no
-/// "Do you like CvMate?" pre-question (no review gating).
+/// When CvMate asks for a rating. Only at success moments (the 2nd and later
+/// successful export, or applying an AI result to a CV), at most once every
+/// [minGap], never in the first launch, never in a launch that had an error
+/// ([recordError]) and never within [quietAfterSetback] of the paywall.
+/// Everyone is asked the same way: there is no "Do you like CvMate?"
+/// pre-question (no review gating).
 class ReviewPrompter {
   ReviewPrompter({
     required this.store,
@@ -67,8 +68,13 @@ class ReviewPrompter {
   final Duration minGap;
   final Duration quietAfterSetback;
 
-  /// In memory on purpose: a setback only matters for this launch.
+  /// Exports needed before an export may ask.
+  static const int exportsBeforeAsking = 2;
+
+  /// In memory on purpose: a setback or an error only matters for this
+  /// launch.
   DateTime? _lastSetbackAt;
+  bool _hadError = false;
 
   /// A success that could not ask yet because a share sheet may still be
   /// on screen; the next success moment asks instead.
@@ -84,13 +90,27 @@ class ReviewPrompter {
     await _update((record) => record.copyWith(launches: record.launches + 1));
   }
 
-  /// An error, a failed export or the paywall: no rating request for a while.
+  /// The paywall: no rating request for a while.
   void recordSetback() => _lastSetbackAt = _now();
+
+  /// A failed AI action or export: no rating request for the rest of this
+  /// launch.
+  void recordError() {
+    _hadError = true;
+    _deferred = null;
+  }
 
   /// [openedShareSheet]: the export ended in the system share sheet, which
   /// `Printing.sharePdf` leaves open after it returns. A rating request then
   /// would appear over the sheet, so it waits for the next success moment.
   Future<void> onExportSucceeded({bool openedShareSheet = false}) async {
+    final record = await _update(
+      (record) =>
+          record.copyWith(successfulExports: record.successfulExports + 1),
+    );
+    if (record == null || record.successfulExports < exportsBeforeAsking) {
+      return;
+    }
     if (openedShareSheet) {
       _deferred = ReviewTrigger.export;
       return;
@@ -98,25 +118,17 @@ class ReviewPrompter {
     await _maybeRequest(ReviewTrigger.export);
   }
 
-  Future<void> onTailoringSucceeded() async {
-    final record = await _update(
-      (record) => record.copyWith(
-        successfulTailorings: record.successfulTailorings + 1,
-      ),
-    );
-    if (record != null && record.successfulTailorings >= 2) {
-      await _maybeRequest(ReviewTrigger.tailoring);
-    } else if (_deferred case final trigger?) {
-      await _maybeRequest(trigger);
-    }
-  }
+  /// The user applied an AI result to a CV (tailored copy saved, a
+  /// suggestion applied). Also asks for an export that was deferred.
+  Future<void> onAiResultApplied() =>
+      _maybeRequest(_deferred ?? ReviewTrigger.aiApplied);
 
   /// Settings > Rate CvMate: always allowed, it is the user's own tap.
   Future<void> openStoreListing() => platform.openStoreListing();
 
   Future<bool> _allowed(ReviewPromptRecord record) async {
     final now = _now();
-    if (record.launches < 2) {
+    if (record.launches < 2 || _hadError) {
       return false;
     }
     final last = record.lastRequestedAt;

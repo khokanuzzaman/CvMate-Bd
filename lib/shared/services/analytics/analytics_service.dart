@@ -69,6 +69,23 @@ class AnalyticsService {
     }
   }
 
+  /// The onboarding answers, as the `goal` and `market` user properties.
+  /// Unanswered questions leave their property unset.
+  Future<void> setOnboardingAnswers({
+    GoalProperty? goal,
+    MarketProperty? market,
+  }) async {
+    if (!_enabled) {
+      return;
+    }
+    if (goal != null) {
+      await _safely(() => _sink.setUserProperty('goal', goal.wire));
+    }
+    if (market != null) {
+      await _safely(() => _sink.setUserProperty('market', market.wire));
+    }
+  }
+
   /// After account deletion: a new analytics identity from now on.
   Future<void> resetIdentity() async {
     _recent.clear();

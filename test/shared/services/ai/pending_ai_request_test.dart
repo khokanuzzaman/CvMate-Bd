@@ -131,6 +131,41 @@ void main() {
     },
   );
 
+  test('an unconfirmed result keeps its key: trying again shows it in place '
+      'without a second charge', () async {
+    // The first attempt reached the server, then Wi-Fi went away.
+    final lost = FakeAiServer([
+      const FakeAiReply.dropped(),
+      const FakeAiReply.offline(),
+    ]);
+    final failed = await serviceFor(
+      lost,
+    ).generateProfessionalSummary(profile: _cv());
+    expect(
+      failed.when(success: (_) => 'success', failure: (f) => f.code),
+      AiFailureCodes.unconfirmed,
+    );
+    final sentKey = keyOf(lost, 0);
+    expect(store.entry?.key, sentKey, reason: 'kept for a replay');
+
+    // Trying again: the server replays the stored answer for that key.
+    final back = FakeAiServer([
+      FakeAiReply(200, aiSuccessBody('generateProfessionalSummary', _summary)),
+    ]);
+    final again = await serviceFor(
+      back,
+    ).generateProfessionalSummary(profile: _cv());
+    expect(
+      again.when(
+        success: (suggestion) => suggestion.suggestedText,
+        failure: (f) => f.message,
+      ),
+      'Flutter developer who ships.',
+    );
+    expect(keyOf(back, 0), sentKey, reason: 'same key: no second charge');
+    expect(store.entry, isNull, reason: 'answered: cleared');
+  });
+
   test('a recovered result reads as plain text without input echoes', () {
     expect(
       AiResultText.fromContent(_summary),

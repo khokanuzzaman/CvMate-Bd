@@ -71,12 +71,12 @@ void registerProfileNavFlow() {
     },
   );
 
-  qaTest('guest: onboarding "Get started" → Home → Profile as guest', (
+  qaTest('guest: onboarding "Look around first" → Home → Profile as guest', (
     tester,
   ) async {
     await launchApp(tester);
-    await waitFor(tester, find.text(AppStrings.onboardingGetStarted));
-    await tapText(tester, AppStrings.onboardingGetStarted);
+    await skipToOnboardingStart(tester);
+    await tapText(tester, AppStrings.onboardingLookAround);
     await waitFor(tester, find.text(AppStrings.homeTitle));
     await shot(tester, 'guest', 'home-guest');
     await tapText(tester, 'Profile');

@@ -155,11 +155,11 @@ void registerCvBuilderFlow() {
       expect(minimal.profile.template, CvTemplate.minimal);
       await shot(tester, 'cv-builder', 'preview-minimal');
 
-      // Export #1 is free; export #2 opens the paywall.
+      // Exports #1 and #2 are free; export #3 opens the paywall.
       final entitlements = appContainer(
         tester,
       ).read(entitlementServiceProvider);
-      expect(await entitlements.remainingFreeExports, 1);
+      expect(await entitlements.remainingFreeExports, 2);
       await tapText(
         tester,
         AppStrings.previewExport,
@@ -182,8 +182,17 @@ void registerCvBuilderFlow() {
         reason: 'the export file name must not double the "_cv" suffix',
       );
       expect(find.byType(PaywallScreen), findsNothing);
-      expect(await entitlements.remainingFreeExports, 0);
+      expect(await entitlements.remainingFreeExports, 1);
       await shot(tester, 'cv-builder', 'after-export-1');
+
+      await tapText(
+        tester,
+        AppStrings.previewExport,
+        settle: const Duration(seconds: 3),
+      );
+      expect(shares.length, 2, reason: 'export #2 is free too');
+      expect(find.byType(PaywallScreen), findsNothing);
+      expect(await entitlements.remainingFreeExports, 0);
 
       await tapText(
         tester,
@@ -191,8 +200,8 @@ void registerCvBuilderFlow() {
         settle: const Duration(seconds: 2),
       );
       await waitFor(tester, find.byType(PaywallScreen));
-      expect(shares.length, 1, reason: 'export #2 must not share');
-      await shot(tester, 'cv-builder', 'paywall-after-export-2');
+      expect(shares.length, 2, reason: 'export #3 must not share');
+      await shot(tester, 'cv-builder', 'paywall-after-export-3');
 
       // Prices are on the first screen, above the pinned button (even on an
       // iPhone SE). Only checked at normal text size: at 1.5x the page scrolls.

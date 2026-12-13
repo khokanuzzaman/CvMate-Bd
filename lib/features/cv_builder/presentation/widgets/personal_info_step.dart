@@ -131,6 +131,8 @@ class PersonalInfoStep extends ConsumerWidget {
           label: AppStrings.builderEmail,
           hintText: AppStrings.builderEmailHint,
           keyboardType: TextInputType.emailAddress,
+          textCapitalization: TextCapitalization.none,
+          autocorrect: false,
           textInputAction: TextInputAction.next,
           fillColor: AppColors.surface,
           autovalidateMode: autovalidate,

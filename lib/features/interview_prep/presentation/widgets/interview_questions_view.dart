@@ -3,6 +3,7 @@ import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_chip.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
 import 'package:careermatebd/features/interview_prep/domain/entities/interview_prep_question.dart';
 import 'package:careermatebd/features/interview_prep/domain/entities/interview_question_category.dart';
 import 'package:careermatebd/features/interview_prep/presentation/widgets/interview_context_chip.dart';
@@ -107,6 +108,7 @@ class _InterviewQuestionsViewState extends State<InterviewQuestionsView> {
             widget.errorMessage!,
             style: AppTextStyles.bodySm.copyWith(color: AppColors.danger),
           ),
+          const AiFailureFeedbackLink(),
           const SizedBox(height: AppSpacing.s12),
         ],
         for (final question in visible) ...[

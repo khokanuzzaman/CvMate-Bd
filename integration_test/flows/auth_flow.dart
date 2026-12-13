@@ -28,10 +28,11 @@ void registerAuthFlow() {
     await launchApp(tester);
     await shot(tester, 'auth', 'splash');
 
-    await waitFor(tester, find.text(AppStrings.onboardingGetStarted));
+    await waitFor(tester, find.text(onboardingMarker));
     await shot(tester, 'auth', 'onboarding');
 
-    // Onboarding → Log in → Create account (the only route to Register).
+    // Onboarding → Start → Log in → Create account.
+    await skipToOnboardingStart(tester);
     await tapText(tester, AppStrings.authLogIn);
     await waitFor(tester, find.text(AppStrings.loginTitle));
     await shot(tester, 'auth', 'login-empty');
@@ -64,7 +65,7 @@ void registerAuthFlow() {
     // Onboarding shows once: a relaunch while signed in goes straight home.
     await launchApp(tester, freshInstall: false);
     await waitFor(tester, find.text(AppStrings.homeTitle));
-    expect(find.text(AppStrings.onboardingGetStarted), findsNothing);
+    expect(find.text(onboardingMarker), findsNothing);
     await shot(tester, 'auth', 'relaunch-signed-in');
   });
 
@@ -81,7 +82,7 @@ void registerAuthFlow() {
     await FirebaseAuth.instance.signOut();
 
     await launchApp(tester, freshInstall: false);
-    await waitFor(tester, find.text(AppStrings.onboardingGetStarted));
+    await skipToOnboardingStart(tester);
     await tapText(tester, AppStrings.authLogIn);
     await waitFor(tester, find.text(AppStrings.loginTitle));
 
@@ -120,7 +121,7 @@ void registerAuthFlow() {
     await pumpFor(tester, const Duration(seconds: 1));
     await shot(tester, 'auth-login', 'after-logout');
     final landedOnOnboarding = find
-        .text(AppStrings.onboardingGetStarted)
+        .text(onboardingMarker)
         .evaluate()
         .isNotEmpty;
     debugPrint(
@@ -131,7 +132,7 @@ void registerAuthFlow() {
     // A cold relaunch after the user has seen onboarding must not show it.
     await launchApp(tester, freshInstall: false);
     await waitFor(tester, find.text(AppStrings.loginTitle));
-    expect(find.text(AppStrings.onboardingGetStarted), findsNothing);
+    expect(find.text(onboardingMarker), findsNothing);
     await shot(tester, 'auth-login', 'relaunch-signed-out');
   });
 }

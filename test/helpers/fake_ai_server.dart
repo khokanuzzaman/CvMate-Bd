@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -6,12 +7,18 @@ import 'package:dio/dio.dart';
 /// One canned answer of [FakeAiServer]: a status and a JSON body, or a
 /// connection error when [status] is null.
 class FakeAiReply {
-  const FakeAiReply(this.status, [this.body = const {}]);
+  const FakeAiReply(this.status, [this.body = const {}]) : dropped = false;
 
-  const FakeAiReply.offline() : status = null, body = const {};
+  /// Could not connect: nothing was sent.
+  const FakeAiReply.offline() : status = null, body = const {}, dropped = false;
+
+  /// The connection broke after the request was sent, so the server may
+  /// have run it.
+  const FakeAiReply.dropped() : status = null, body = const {}, dropped = true;
 
   final int? status;
   final Map<String, dynamic> body;
+  final bool dropped;
 }
 
 /// A Dio [HttpClientAdapter] standing in for the AI server: records every
@@ -47,6 +54,14 @@ class FakeAiServer implements HttpClientAdapter {
         handler?.call(options) ??
         replies[(requests.length - 1).clamp(0, replies.length - 1)];
     final status = reply.status;
+    if (reply.dropped) {
+      throw DioException(
+        requestOptions: options,
+        error: const HttpException(
+          'Connection closed before full header was received',
+        ),
+      );
+    }
     if (status == null) {
       throw DioException.connectionError(
         requestOptions: options,

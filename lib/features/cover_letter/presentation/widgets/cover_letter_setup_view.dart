@@ -7,6 +7,7 @@ import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/core/widgets/app_chip.dart';
 import 'package:careermatebd/core/widgets/app_text_field.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
+import 'package:careermatebd/core/widgets/keyboard_aware_footer.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
 import 'package:careermatebd/core/widgets/segmented_toggle.dart';
 import 'package:careermatebd/features/cover_letter/domain/entities/cover_letter_draft.dart';
@@ -14,6 +15,7 @@ import 'package:careermatebd/features/cover_letter/domain/entities/cover_letter_
 import 'package:careermatebd/features/cover_letter/presentation/controllers/cover_letter_state.dart';
 import 'package:careermatebd/features/cover_letter/presentation/controllers/cover_letter_tone_options.dart';
 import 'package:careermatebd/features/cover_letter/presentation/widgets/cover_letter_drafts.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -84,24 +86,19 @@ class CoverLetterSetupView extends StatelessWidget {
       backgroundColor: AppColors.bg,
       // The Generate button is the Scaffold's bottom bar so snackbars are laid
       // out above it instead of covering it.
-      bottomNavigationBar: SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.screen,
-                AppSpacing.s8,
-                AppSpacing.screen,
-                AppSpacing.s16,
-              ),
-              child: PrimaryButton(
-                label: AppStrings.coverLetterGenerate,
-                leadingIcon: Icons.auto_awesome_outlined,
-                onPressed: state.isGenerating ? null : onGenerate,
-              ),
-            ),
-          ],
+      bottomNavigationBar: KeyboardAwareFooter(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.screen,
+            AppSpacing.s8,
+            AppSpacing.screen,
+            AppSpacing.s16,
+          ),
+          child: PrimaryButton(
+            label: AppStrings.coverLetterGenerate,
+            leadingIcon: Icons.auto_awesome_outlined,
+            onPressed: state.isGenerating ? null : onGenerate,
+          ),
         ),
       ),
       body: SafeArea(
@@ -125,6 +122,8 @@ class CoverLetterSetupView extends StatelessWidget {
             ),
             Expanded(
               child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.screen,
                   AppSpacing.s8,
@@ -168,6 +167,7 @@ class CoverLetterSetupView extends StatelessWidget {
                     if (state.errorMessage != null) ...[
                       const SizedBox(height: AppSpacing.s16),
                       _ErrorCard(message: state.errorMessage!),
+                      const AiFailureFeedbackLink(),
                     ],
                   ],
                 ),

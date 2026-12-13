@@ -151,6 +151,39 @@ void main() {
     expect(find.text('Frontend Developer CV'), findsNothing);
   });
 
+  testWidgets('the job post added on the ATS screen is carried into Tailor', (
+    tester,
+  ) async {
+    const jobPost =
+        'Flutter Developer wanted: Dart, Riverpod, Firebase, REST APIs, Git '
+        'and unit testing. Two years of mobile experience.';
+    final app = await _open(
+      tester,
+      routes: {RouteNames.tailoringPath: const TailoringScreen()},
+    );
+    app.container
+        .read(atsCheckerControllerProvider.notifier)
+        .updateJobPostText(jobPost);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(AppStrings.atsCheckAgainstJob));
+    await tester.pumpAndSettle();
+
+    // Step 1 of Tailor already holds the post: no second paste needed.
+    expect(find.text(AppStrings.tailorTitle), findsOneWidget);
+    expect(
+      app.container.read(tailoringControllerProvider).jobPostText,
+      jobPost,
+    );
+    expect(
+      tester
+          .widget<EditableText>(find.byType(EditableText).first)
+          .controller
+          .text,
+      jobPost,
+    );
+  });
+
   testWidgets('choosing another CV re-checks that CV', (tester) async {
     final app = await _open(
       tester,

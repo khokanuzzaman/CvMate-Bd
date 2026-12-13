@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer' as developer;
 
+import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/config/env_config.dart';
 import 'package:careermatebd/core/errors/app_exception.dart';
 import 'package:careermatebd/core/utils/number_formatter.dart';
@@ -25,6 +26,11 @@ abstract final class AiFailureCodes {
 
   /// No network connection (DNS or connect failed).
   static const String offline = 'ai_offline';
+
+  /// The connection broke after the request may have reached the server,
+  /// and no retry got an answer: it may have run (and been charged). Trying
+  /// again with the same idempotency key replays it for free.
+  static const String unconfirmed = 'ai_result_unconfirmed';
   static const String tooLong = 'ai_payload_too_large';
   static const String invalidInput = 'ai_invalid_input';
   static const String authRequired = 'ai_auth_required';
@@ -40,6 +46,7 @@ abstract final class AiFailureMessages {
   static const String busy = 'AI is busy, please try again.';
   static const String offline =
       'You are offline. Check your connection and try again.';
+  static const String unconfirmed = AppStrings.aiResultUnconfirmed;
   static const String quota = "You've used all your AI actions.";
   static const String rateLimited =
       'Too many AI requests. Please wait a minute and try again.';
@@ -113,6 +120,8 @@ final aiServerClientProvider = Provider<AiServerClient>((ref) {
 /// key, when the connection is lost before an answer arrives (offline,
 /// reset, timeout): the server then replays the first run's result instead of
 /// charging another AI action. HTTP error answers are never retried this way.
+/// If the retries run out after an attempt that may have reached the server,
+/// the error is [AiFailureCodes.unconfirmed], never "offline".
 ///
 /// Never logs the token, the request body (CV text, job posts) or the answer.
 class AiServerClient {
@@ -204,21 +213,38 @@ class AiServerClient {
     Future<Response<Object?>> Function() request,
   ) async {
     final elapsed = Stopwatch()..start();
+    var mayHaveRun = false;
     for (var retry = 0; ; retry++) {
       try {
         return await request();
       } on DioException catch (error) {
+        final lost = isConnectionLoss(error);
+        mayHaveRun = mayHaveRun || (lost && !_certainlyNotSent(error));
         final canRetry =
-            isConnectionLoss(error) &&
+            lost &&
             retry < retryDelays.length &&
             elapsed.elapsed + retryDelays[retry] <= maxRetryWindow;
         if (!canRetry) {
+          if (lost && mayHaveRun) {
+            // An attempt may have run and been charged, so neither "offline"
+            // nor "busy" (from the last attempt's error) is true.
+            throw const AppException(
+              AiFailureMessages.unconfirmed,
+              code: AiFailureCodes.unconfirmed,
+            );
+          }
           rethrow;
         }
       }
       await Future<void>.delayed(retryDelays[retry]);
     }
   }
+
+  /// dio raises these only while opening the connection, before anything
+  /// is sent: the server never saw the request.
+  static bool _certainlyNotSent(DioException error) =>
+      error.type == DioExceptionType.connectionError ||
+      error.type == DioExceptionType.connectionTimeout;
 
   /// True when no answer arrived at all (offline, reset, timeout), so the
   /// server may still have run the request. False for any HTTP answer and

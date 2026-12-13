@@ -82,10 +82,14 @@ Also check:
 
 ## 5. Quota and paywall
 
-- [ ] As a **free** user, use all 3 AI actions. The 4th shows "You've used all
+- [ ] As a **free** user, use all 5 AI actions. The 6th shows "You've used all
       your AI actions" and opens the paywall (source `ai_quota`).
 - [ ] The paywall shows store prices (not hard-coded), with no plan
       pre-selected.
+- [ ] Close the paywall without buying: a sheet asks "Before you go: what
+      held you back?" One tap on a reason closes it and the paywall
+      (`paywall_exit_reason` in DebugView); a note typed first appears in
+      `feedback:list`. Close the paywall again: no sheet for 3 days.
 - [ ] The paywall shows the trial wording on yearly, the auto-renew terms,
       Terms, Privacy and Restore.
 - [ ] Terms and Privacy open https://api.khokan.me/cvmate/terms and /privacy.
@@ -115,24 +119,29 @@ Also check:
 
 ## 7. Export
 
-- [ ] **Free:** the first export (share and print) works. The second opens the
-      paywall.
+- [ ] **Free:** the first two exports (share and print) work. The third opens
+      the paywall.
 - [ ] **Pro:** unlimited exports, with no paywall.
 - [ ] **One CV:** the unlocked CV exports any number of times. Other CVs still
       hit the paywall.
 - [ ] The PDF opens in Files and Mail with the correct layout and page breaks,
       and Bangla text is correct.
 
+- [ ] After the **3rd** successful export, Home shows "What should CvMate do
+      next?" once. One tap closes it (`next_feature_vote` in DebugView); a
+      note typed first appears in `feedback:list`. It never shows again,
+      also not on day 7.
+
 ## 8. Ratings prompt rules
 
-- [ ] **First launch:** after a successful export, no rating prompt.
-- [ ] **Second launch or later:** after a successful export, the iOS rating
+- [ ] **First launch:** after two successful exports, no rating prompt.
+- [ ] **Second launch or later:** the 1st export never asks; after the 2nd
+      successful export (or applying an AI result), the iOS rating
       sheet may appear. In TestFlight it never appears, so check that
       `review_prompt_requested` shows in DebugView instead.
-- [ ] There is no prompt within 10 minutes of an AI error, a failed export or
-      the paywall.
-- [ ] There is no prompt after the 1st tailoring; the 2nd successful tailoring
-      may ask.
+- [ ] There is no prompt for the rest of a launch that had an AI error or a
+      failed export, and none within 10 minutes of the paywall.
+- [ ] Saving a tailored copy or applying an AI suggestion may ask.
 - [ ] There is never a "Do you like CvMate?" question before the system sheet.
 - [ ] Settings > **Rate CvMate** opens the App Store page.
 
@@ -148,6 +157,14 @@ Settings > **Report a problem / Send feedback**:
       iOS and device versions with the last event names. No CV text.
 - [ ] As a guest, the "reply to me" box is not offered.
 - [ ] The 6th message within an hour is refused politely.
+- [ ] **Feature idea** is one of the categories (needs cvmate-api with the
+      `feature_idea` category, cvmate-api#21).
+- [ ] After an AI failure (e.g. airplane mode is *not* enough: it is
+      "offline"; use a server error), the error shows **Something went
+      wrong? Tell us** (a **Tell us** button on the Tailor snackbar). It
+      opens the form on *AI result* with "AI action: … / Error code: …"
+      filled in, and no CV or job text. The link is gone after the next AI
+      action starts.
 
 ## 10. Analytics (Firebase DebugView, debug build with `ANALYTICS_DEBUG=true`)
 
@@ -250,7 +267,7 @@ v1 side of each instead.
 | UI in Bangla | The app's own text is English. There is no App language picker. The English / Bangla choice on AI screens (summary, cover letter, interview and so on) still works. | Move `AppStrings` to localization files, translate, and bring back the picker. |
 | Sync of cover letters, interview prep and the tracker | Only CVs are backed up to the account (`users/<uid>/cvs`). Cover letter drafts, interview sessions and job applications stay on the device and are lost with it. | Add Firestore collections next to `cvs`, with the same local-first mirror and the same rules. |
 | Tracker reminders | "Plan to follow up on" is a date the tracker shows; the app sends no notification. | Local notifications for follow-up and interview dates, with a permission prompt and a setting. |
-| Server-side export counter | The one free export is counted on the device (Hive), so clearing app data or reinstalling resets it. | Count exports on the server with the AI entitlement, so the free export is per account. |
+| Server-side export counter | The free exports are counted on the device (Hive), so clearing app data or reinstalling resets it. | Count exports on the server with the AI entitlement, so the free exports are per account. |
 | DOCX export | PDF only (share or print). | A DOCX export, in the same templates where practical. |
 | Android adaptive icon | Android uses the legacy square launcher icon (`mipmap/ic_launcher`) made from `assets/branding/app_icon_1024.png`. | An adaptive icon (separate foreground and background, safe zone) before the Android launch: add `adaptive_icon_*` to `flutter_launcher_icons.yaml`. |
 

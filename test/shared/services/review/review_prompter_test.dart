@@ -38,23 +38,29 @@ void main() {
     analytics = RecordingAnalytics();
   });
 
-  test('never in the first launch; asks after an export from the second '
-      'launch, then not again for 60 days', () async {
+  test('never in the first launch; asks from the 2nd successful export, '
+      'then not again for 60 days', () async {
     final first = prompter();
     await first.recordLaunch();
     await first.onExportSucceeded();
+    await first.onExportSucceeded();
     expect(platform.requests, 0, reason: 'first launch');
 
+    store.record = const ReviewPromptRecord(launches: 1);
     final second = prompter();
     await second.recordLaunch();
     await second.onExportSucceeded();
+    expect(platform.requests, 0, reason: 'only the 1st export');
+    await second.onExportSucceeded();
     expect(platform.requests, 1);
+    expect(store.record.successfulExports, 2);
     expect(analytics.paramsFor('review_prompt_requested').single, {
       'trigger': 'export',
     });
 
     now = now.add(const Duration(days: 59));
     await second.onExportSucceeded();
+    await second.onAiResultApplied();
     expect(platform.requests, 1, reason: 'within 60 days');
 
     now = now.add(const Duration(days: 2));
@@ -64,40 +70,44 @@ void main() {
 
   // Regression: Printing.sharePdf returns while the share sheet is still
   // open, so the rating request used to appear on top of it.
-  test('an export that opened the share sheet never asks right then; the '
-      'next success moment asks', () async {
-    store.record = const ReviewPromptRecord(launches: 3);
+  test('an export that opened the share sheet never asks right then; '
+      'applying an AI result asks', () async {
+    store.record = const ReviewPromptRecord(launches: 3, successfulExports: 1);
     final review = prompter();
 
     await review.onExportSucceeded(openedShareSheet: true);
     expect(platform.requests, 0, reason: 'share sheet may still be open');
 
-    // First tailoring is not a moment of its own, but carries the export.
-    await review.onTailoringSucceeded();
+    await review.onAiResultApplied();
     expect(platform.requests, 1);
     expect(analytics.paramsFor('review_prompt_requested').single, {
       'trigger': 'export',
     });
   });
 
-  test('only from the 2nd successful tailoring, and never right after an '
-      'error or the paywall', () async {
+  test('applying an AI result asks; never in a launch with an error, and '
+      'not right after the paywall', () async {
     store.record = const ReviewPromptRecord(launches: 3);
-    final review = prompter();
+    var review = prompter();
 
-    await review.onTailoringSucceeded();
-    expect(platform.requests, 0, reason: 'first tailoring');
+    review.recordError();
+    now = now.add(const Duration(hours: 5));
+    await review.onAiResultApplied();
+    await review.onExportSucceeded();
+    await review.onExportSucceeded();
+    expect(platform.requests, 0, reason: 'this launch had an error');
 
+    review = prompter(); // the next launch
     review.recordSetback();
     now = now.add(const Duration(minutes: 2));
-    await review.onTailoringSucceeded();
-    expect(platform.requests, 0, reason: 'just after a setback');
+    await review.onAiResultApplied();
+    expect(platform.requests, 0, reason: 'just after the paywall');
 
     now = now.add(const Duration(minutes: 15));
-    await review.onTailoringSucceeded();
+    await review.onAiResultApplied();
     expect(platform.requests, 1);
     expect(analytics.paramsFor('review_prompt_requested').single, {
-      'trigger': 'tailoring',
+      'trigger': 'ai_applied',
     });
   });
 

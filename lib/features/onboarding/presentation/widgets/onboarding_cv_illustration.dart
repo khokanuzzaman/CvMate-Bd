@@ -19,14 +19,22 @@ class OnboardingCvIllustration extends StatelessWidget {
   /// Counter-clockwise tilt (radians) shared by the card and the badge.
   static const double _tilt = -0.1;
 
+  /// Laid out at least this tall, then scaled down, so the skeleton never
+  /// overflows on short screens.
+  static const double _minLayoutHeight = 300;
+
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: SizedBox(
         height: height,
-        child: Center(
-          child: AspectRatio(
-            aspectRatio: _aspectRatio,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SizedBox(
+            height: height < _minLayoutHeight ? _minLayoutHeight : height,
+            width:
+                (height < _minLayoutHeight ? _minLayoutHeight : height) *
+                _aspectRatio,
             child: Transform.rotate(
               angle: _tilt,
               child: const Stack(

@@ -7,20 +7,70 @@ abstract final class AppStrings {
   static const String longTagline =
       'Create ATS-friendly CVs, cover letters, and track job applications with AI-powered Bangla career guidance.';
 
+  // Keyboard
+  static const String keyboardDone = 'Done';
+
   // Brand / splash
   static const String brandName = 'CvMate';
   static const String splashTagline = 'Tailor. Apply. Get hired.';
 
-  // Onboarding
-  static const String onboardingHeadline =
-      'Tailor your CV to every job — and get past the ATS.';
-  static const String onboardingBody =
-      'Paste a job post, and CvMate rewrites your CV and cover letter to '
-      'match — truthfully, in your language, in about a minute.';
+  // Onboarding — welcome cards
   static const String onboardingSkip = 'Skip';
-  static const String onboardingGetStarted = 'Get started';
+  static const String onboardingContinue = 'Continue';
+  static const String onboardingDone = 'Done';
+  static const String onboardingBack = 'Back';
+  static String onboardingCardOf(int index, int count) =>
+      'Card $index of $count';
+  static const String onboardingBuildTitle =
+      'Build a professional CV in minutes';
+  static const String onboardingBuildBody =
+      'Short steps, saved as you go. No account needed.';
+  static const String onboardingAiTitle = 'AI tailors it to any job post';
+  static const String onboardingAiBody =
+      'Paste a job post and get sharper bullets that match it. '
+      'AI can write in English or Bangla.';
+  static const String onboardingExportTitle = 'Export a clean PDF and apply';
+  static const String onboardingExportBody =
+      'Pick a template, download your PDF and share it in seconds.';
   static const String onboardingAtsMatchLabel = 'ATS match';
   static const String onboardingAtsMatchValue = '92%';
+  static const String onboardingAiBefore = 'Before';
+  static const String onboardingAiAfter = 'After, with AI';
+  static const String onboardingAiBeforeText = 'Handled customer accounts.';
+  static const String onboardingAiAfterText =
+      'Managed customer accounts and resolved client requests on time.';
+  static const String onboardingAiLanguages = 'English or Bangla';
+  static const String onboardingExportPdf = 'PDF';
+  static const String onboardingExportFile = 'My_CV.pdf';
+  static const String onboardingExportReady = 'Ready to send';
+  static const String onboardingExportShare = 'Share';
+  static const String onboardingExportSave = 'Save';
+
+  // Onboarding — personalize
+  static const String onboardingPersonalizeTitle = 'Make CvMate yours';
+  static const String onboardingPersonalizeBody =
+      'Two quick questions, both optional.';
+  static const String onboardingGoalQuestion = 'What is your goal?';
+  static const String onboardingGoalFirstJob = 'First job';
+  static const String onboardingGoalBetterJob = 'Better job';
+  static const String onboardingGoalAbroad = 'Job abroad';
+  static const String onboardingGoalExploring = 'Just exploring';
+  static const String onboardingMarketQuestion = 'Where are you applying?';
+  static const String onboardingMarketBangladesh = 'Bangladesh';
+  static const String onboardingMarketGulf = 'Gulf';
+  static const String onboardingMarketInternational = 'International';
+  static String onboardingMarketHint(String style, String template) =>
+      'Your CV starts in $style style with the $template template.';
+
+  // Onboarding — start
+  static const String onboardingStartTitle = "Let's start your first CV";
+  static const String onboardingStartBody =
+      'About 5 minutes. Everything saves as you go, and you can change it '
+      'later.';
+  static String onboardingStartStyle(String style, String template) =>
+      '$style style · $template template';
+  static const String onboardingCreateFirstCv = 'Create my first CV';
+  static const String onboardingLookAround = 'Look around first';
 
   // Auth — shared
   static const String authEmailLabel = 'Email';
@@ -44,7 +94,7 @@ abstract final class AppStrings {
   // Auth — register
   static const String registerHeadline = 'Start landing interviews';
   static const String registerSubtitle =
-      'Free to build. Your first export is on us.';
+      'Free to build. Your first 2 exports and 5 AI actions are on us.';
   static const String registerNameLabel = 'Full name';
   static const String registerNameHint = 'Your name';
   static const String registerPasswordHint = 'At least 8 characters';
@@ -71,6 +121,7 @@ abstract final class AppStrings {
 
   /// Home greeting in a new account's first session.
   static const String homeWelcomeEyebrowNew = 'Welcome';
+  static String homeWelcomeBackNamed(String name) => 'Welcome back, $name';
   static const String homeTitle = 'Ready to apply?';
 
   // Home — hero "Tailor to a Job" card
@@ -624,14 +675,28 @@ abstract final class AppStrings {
 
   // Paywall
   static const String paywallClose = 'Close';
+  // Optional sheet after closing the paywall without buying.
+  static const String paywallExitTitle = 'Before you go: what held you back?';
+  static const String paywallExitBody =
+      'Tap one. It helps us make CvMate better.';
+  static const String paywallExitTooExpensive = 'Too expensive';
+  static const String paywallExitJustLooking = 'Just looking';
+  static const String paywallExitNeedLater = 'Need it later';
+  static const String paywallExitMissingFeature = 'Missing a feature';
+  static const String paywallExitNoteLabel = 'Anything to add? (optional)';
+  static const String paywallExitSkip = 'Skip';
   static const String paywallTitle = 'Unlock unlimited exports';
   static const String paywallBodyPrefix = "You've used your ";
-  static const String paywallBodyEmphasis = 'free export';
+  static const String paywallBodyEmphasis = 'free exports';
   static const String paywallBodySuffix =
       '. Go Pro for unlimited tailored CVs — or pay once for just this one.';
-  // Opened from Profile, Restore, the AI quota or anywhere but an export.
+  // Opened from Profile, Restore or anywhere but an export or the AI quota.
   static const String paywallBodyNeutral =
       'Unlock unlimited exports and 100 AI actions a month.';
+  // Opened because the free AI actions ran out.
+  static const String paywallTitleAiQuota = "You've used your free AI actions";
+  static const String paywallBodyAiQuota =
+      'Go Pro for 100 AI actions a month and unlimited exports.';
   static const String paywallBenefitTailoring =
       '100 AI actions a month for tailoring & rewrites';
   static const String paywallBenefitTemplates =
@@ -674,6 +739,9 @@ abstract final class AppStrings {
       'automatically.';
   static const String paywallRestoredNothing =
       'No active subscription was found for this store account.';
+  static const String paywallRestoreActivationSlow =
+      'We found your plan. Activating it can take a minute — your plan '
+      'updates automatically.';
   static const String paywallProActive =
       "You're Pro. Thanks for supporting "
       'CvMate!';
@@ -962,6 +1030,8 @@ abstract final class AppStrings {
   static const String profileLogIn = 'Log in';
   static const String profileCreateAccount = 'Create account';
   static String profileVersion(String version) => 'CvMate $version';
+  static const String profileHelp = 'Help';
+  static const String profileReplayIntro = 'Replay intro';
   static const String guestBackupHint =
       'Your CVs are saved only on this device. Sign in to back them up.';
   static const String guestBackupSignIn = 'Sign in';
@@ -991,7 +1061,8 @@ abstract final class AppStrings {
 
   static const String logOutTitle = 'Log out';
   static const String logOutBody =
-      'Log out now? Your local CVs and drafts will remain on this device.';
+      'Log out now? Your CVs stay on this device but are hidden until you '
+      'log in again.';
   static const String logOutCancel = 'Cancel';
   static const String legalClose = 'Close';
   static const String privacyPolicyTitle = 'Privacy Policy';
@@ -1027,8 +1098,8 @@ abstract final class AppStrings {
       'Need help? Use "Report a problem / Send feedback" below. We read every '
       'message, and if you allow it we reply to your sign-in email.';
   static const String settingsLogOutBody =
-      'Log out of CvMate now? Your local CVs and drafts will stay on this '
-      'device.';
+      'Log out of CvMate now? Your CVs stay on this device but are hidden '
+      'until you log in again.';
   static const String settingsGuestModeBody =
       'You are using CvMate without an account. Your data stays on this '
       'device.';
@@ -1066,6 +1137,85 @@ abstract final class AppStrings {
   static const String pendingAiCopied = 'Copied';
   static const String pendingAiClose = 'Close';
 
+  // One-time survey on Home (after the 3rd export or day 7).
+  static const String nextFeatureTitle = 'What should CvMate do next?';
+  static const String nextFeatureBody = 'Tap one. We read every answer.';
+  static const String nextFeatureJobAlerts = 'Job alerts that match my CV';
+  static const String nextFeatureMoreTemplates = 'More CV templates';
+  static const String nextFeatureInterviewPractice =
+      'Interview practice with feedback';
+  static const String nextFeatureMoreLanguages = 'More languages';
+  static const String nextFeatureNoteLabel = 'Something else? (optional)';
+  static const String nextFeatureSkip = 'Skip';
+
+  // AI request whose answer was lost after it may have reached the server
+  static const String aiResultUnconfirmed =
+      'Your connection dropped before the result arrived. If it was '
+      "created, you'll get it without a second charge: try again, or "
+      'reopen the app.';
+
+  // Builder coach marks (one-time tips)
+  static String tipProgress(int steps) =>
+      '$steps short steps, saved automatically.';
+  static const String tipAiImprove =
+      'Stuck? Tap here and AI writes a first draft you can edit.';
+  static const String tipPreview = 'Tap the eye to preview your CV any time.';
+  static const String tipGotIt = 'Got it';
+  static const String tipDismiss = 'Dismiss tip';
+
+  // Guest account sheet
+  static const String accountPromptTitle =
+      'Back up your CV and use AI — create a free account';
+  static const String accountPromptBody =
+      'Keep your CV safe if you change phones, and sign in on any device.';
+  static String accountPromptFree(int aiActions, int exports) =>
+      'Free includes $aiActions AI actions and $exports '
+      '${exports == 1 ? 'export' : 'exports'}.';
+  static const String accountPromptCreate = 'Create account';
+  static const String accountPromptLater = 'Later';
+
+  // Home: Getting started checklist
+  static const String checklistTitle = 'Getting started';
+  static String checklistProgress(int done, int total) =>
+      '$done of $total done';
+  static const String checklistHide = 'Hide checklist';
+  static const String checklistCreateCv = 'Create your CV';
+  static const String checklistFillSections = 'Fill 3 sections';
+  static const String checklistTryAi = 'Try AI improve';
+  static const String checklistPickTemplate = 'Pick a template';
+  static const String checklistExport = 'Export your PDF';
+  static String checklistItemDone(String label) => '$label, done';
+
+  // First export
+  static const String firstExportTitle = 'Your CV is ready';
+  static const String firstExportBody =
+      'Send it to employers, or make a version for one job.';
+  static const String firstExportShare = 'Share';
+  static const String firstExportTailor = 'Tailor it to a job post next';
+
+  // Profile > How to use CvMate
+  static const String howToTitle = 'How to use CvMate';
+  static const String howToBuildTitle = 'Build your CV';
+  static const String howToBuildBody =
+      'Fill 7 short steps. Everything saves as you go.';
+  static const String howToTemplatesTitle = 'Pick a template';
+  static const String howToTemplatesBody =
+      'Switch templates any time from the preview. Your content stays.';
+  static const String howToAiTitle = 'Improve with AI';
+  static const String howToAiBody =
+      'AI drafts a summary, bullets or skills. Edit them before you save.';
+  static const String howToTailorTitle = 'Tailor to a job';
+  static const String howToTailorBody =
+      'Paste a job post to get a version of your CV that matches it.';
+  static const String howToAtsTitle = 'Check the ATS score';
+  static const String howToAtsBody =
+      'See which keywords a job wants and which ones your CV misses.';
+  static const String howToExportTitle = 'Export and apply';
+  static const String howToExportBody =
+      'Download a clean PDF and share it straight from your phone.';
+  static const String howToMore = 'More';
+  static const String howToSendFeedback = 'Send feedback';
+
   // Privacy, rating and feedback (Settings)
   static const String privacySection = 'Privacy';
   static const String shareUsageAnalytics = 'Share usage analytics';
@@ -1083,6 +1233,7 @@ abstract final class AppStrings {
   static const String feedbackCategoryBug = 'Bug';
   static const String feedbackCategoryAi = 'AI result';
   static const String feedbackCategoryPayment = 'Payment';
+  static const String feedbackCategoryFeatureIdea = 'Feature idea';
   static const String feedbackCategoryOther = 'Other';
   static const String feedbackMessageLabel = 'Your message';
   static const String feedbackMessageHint =
@@ -1102,4 +1253,9 @@ abstract final class AppStrings {
   static const String feedbackThanksBody =
       'Your message reached us. It helps make CvMate better.';
   static const String feedbackDone = 'Done';
+  // Under an AI error; opens the form with the action and error code.
+  static const String aiFailureTellUs = 'Something went wrong? Tell us';
+  static const String aiFailureTellUsShort = 'Tell us';
+  static String feedbackAiFailurePrefill(String action, String code) =>
+      'AI action: $action\nError code: $code\n\nWhat happened: ';
 }

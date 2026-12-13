@@ -104,6 +104,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   label: AppStrings.authEmailLabel,
                   hintText: AppStrings.authEmailHint,
                   keyboardType: TextInputType.emailAddress,
+                  autocorrect: false,
                   textInputAction: TextInputAction.next,
                   validator: Validators.email,
                 ),

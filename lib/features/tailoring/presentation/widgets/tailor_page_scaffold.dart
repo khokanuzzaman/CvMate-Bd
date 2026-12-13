@@ -2,6 +2,7 @@ import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
+import 'package:careermatebd/core/widgets/keyboard_aware_footer.dart';
 import 'package:careermatebd/core/widgets/overflow_menu_button.dart';
 import 'package:careermatebd/core/widgets/progress_bar.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_flow_controller.dart';
@@ -42,10 +43,9 @@ class TailorPageScaffold extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.bg,
       // The footer is the Scaffold's bottom bar so snackbars (e.g. an AI
-      // error) are laid out above its button instead of covering it.
-      bottomNavigationBar: SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [footer]),
-      ),
+      // error) are laid out above its button instead of covering it; it rises
+      // with the keyboard so the button is never hidden under it.
+      bottomNavigationBar: KeyboardAwareFooter(child: footer),
       body: SafeArea(
         bottom: false,
         child: Column(

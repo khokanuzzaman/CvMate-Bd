@@ -150,7 +150,12 @@ class _AtsCheckerScreenState extends ConsumerState<AtsCheckerScreen> {
   }
 
   void _checkAgainstJob(CvProfile cv) {
-    ref.read(tailoringControllerProvider.notifier).selectCv(cv.id);
+    ref
+        .read(tailoringControllerProvider.notifier)
+        .startFromAts(
+          cvId: cv.id,
+          jobPostText: ref.read(atsCheckerControllerProvider).jobPostText,
+        );
     context.push(RouteNames.tailoringPath);
   }
 

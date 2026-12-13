@@ -36,7 +36,7 @@ the signed-in uid. Buying needs a Firebase user (guest accounts count).
 ## Export gate
 
 `runGatedExport(cvId: …)` → `EntitlementService.checkExport`, in this order:
-server Pro → this CV already unlocked → the one free export (device counter)
+server Pro → this CV already unlocked → the free exports (device counter)
 → a purchased unlock is claimed for this CV (`POST /v1/me/cv-export-unlocks`)
 → else the paywall. When the paywall reports a purchase, the export continues
 without another tap. A tailored copy is its own CV (its own unlock).

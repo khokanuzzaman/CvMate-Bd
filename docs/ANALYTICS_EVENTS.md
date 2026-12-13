@@ -55,6 +55,8 @@ enforces it is in `lib/shared/services/analytics/`:
 | Property | Values | Set when | Answers |
 |---|---|---|---|
 | `plan` | `free`, `pro` | The server entitlement loads or changes | How behaviour differs between free and Pro users |
+| `goal` | `first_job`, `better_job`, `job_abroad`, `exploring` | Onboarding ends with a goal picked (unset when skipped) | Who comes to CvMate, and does it work for each group? |
+| `market` | `bangladesh`, `gulf`, `international` | Onboarding ends with a market picked (unset when skipped) | Which market's users finish, use AI and export? |
 
 ## Events
 
@@ -63,9 +65,32 @@ enforces it is in `lib/shared/services/analytics/`:
 | Event | Params | Fires when | Question it answers |
 |---|---|---|---|
 | `app_open` | – | Once per launch, after the analytics switch is read | How many people open the app (DAU/MAU, retention) |
-| `onboarding_step` | `step` (1) | The onboarding screen is shown | How many first-run users see onboarding |
-| `onboarding_complete` | `choice`: `get_started` \| `skip` \| `log_in` | A button on onboarding is tapped | Do new users start as guests, skip, or log in? |
+| `onboarding_view` | `card`: 1–3 | A welcome card is shown (not on Profile > Replay intro) | Where do people drop in the intro? |
+| `onboarding_skip` | `at_card`: 1–3 | Skip on a welcome card | Is the intro too long? |
+| `onboarding_goal` | `goal`: `first_job` \| `better_job` \| `job_abroad` \| `exploring` | Leaving Personalize (Continue or Skip) with a goal picked | Who are new users? |
+| `onboarding_market` | `market`: `bangladesh` \| `gulf` \| `international` | Leaving Personalize with a market picked | Which CV style do they start with? |
+| `onboarding_complete` | `path`: `create` \| `explore` \| `log_in` | "Create my first CV", "Look around first" or Log in on the Start screen | Do new users start building right away? |
 | `screen_view` | `screen_name` (route name) | Every page route shown (not dialogs or sheets) | Where do users spend time and drop off? |
+
+### First-run guidance
+
+| Event | Params | Fires when | Question it answers |
+|---|---|---|---|
+| `tip_shown` | `tip_id`: `progress` \| `ai_improve` \| `preview` | A builder coach mark appears (once per app session) | Do people reach the moments the tips explain? |
+| `tip_dismissed` | `tip_id` | "Got it" on a coach mark. Moving to another page also retires the tip, without this event | Do people read the tips or ignore them? |
+| `account_prompt_shown` | – | The guest "create a free account" sheet opens (once: the CV has a name and one section) | How many guests get there? |
+| `account_prompt_accepted` | – | "Create account" on that sheet | Does the soft ask convert? |
+| `account_prompt_later` | – | "Later", or the sheet swiped away | |
+| `checklist_item_done` | `item`: `create_cv` \| `fill_sections` \| `try_ai` \| `pick_template` \| `export_pdf` | Home first sees a "Getting started" item done (once per item) | Which first steps do people finish? |
+| `checklist_dismissed` | – | The checklist's close button | Is the checklist unwanted? |
+| `first_cv_created` | – | The first CV on this device is created (not for people who already had CVs) | Day 0 activation: first CV |
+| `first_ai_used` | – | The first successful AI action on this device since this version | Day 0/1 activation: first AI use |
+| `first_export` | – | The first successful export on this device since this version | Day 0/1 activation: first export |
+
+The checklist, coach marks and account sheet appear only to people who went
+through onboarding v2 (the checklist) or for the first time (the tips), and
+never in widget tests (no Hive box). Their one-time flags live in the
+`guidance_box` Hive box.
 
 ### Account
 
@@ -109,6 +134,7 @@ generated from the ATS check's AI sheet; the builder's are
 | Event | Params | Fires when | Question it answers |
 |---|---|---|---|
 | `paywall_view` | `source`: `cv_preview` \| `tailoring` \| `profile` \| `restore` \| `ai_quota` \| `other` | The paywall opens | Which moments lead people to the paywall? |
+| `paywall_exit_reason` | `reason`: `too_expensive` \| `just_looking` \| `need_later` \| `missing_feature`, `source`: as `paywall_view` | The user closes the paywall without buying and taps a reason in the optional sheet (shown at most once every 3 days; Skip or swipe sends nothing). An optional note goes to feedback (category `other`, "Paywall exit (reason, source): …"), never to analytics. | Why do people leave the paywall, and from where? |
 | `purchase_start` | `package`: `monthly` \| `yearly` \| `one_cv` | The buy button is tapped | Which plans do people try to buy? |
 | `purchase_result` | `result`: `success` \| `cancelled` \| `pending` \| `failed`, `package` | The store answers | Conversion rate per plan, and failure rate |
 | `restore_result` | `result`: `restored` \| `nothing_to_restore` \| `cancelled` \| `failed` | *Restore purchases* ends | Does restore work? |
@@ -124,25 +150,36 @@ generated from the ATS check's AI sheet; the builder's are
 
 | Event | Params | Fires when | Question it answers |
 |---|---|---|---|
-| `review_prompt_requested` | `trigger`: `export` \| `tailoring` | CvMate asks iOS or Android for the rating sheet. The OS decides whether it actually appears, and does not tell us. | How often do we ask, and after which success? |
+| `review_prompt_requested` | `trigger`: `export` \| `ai_applied` | CvMate asks iOS or Android for the rating sheet. The OS decides whether it actually appears, and does not tell us. | How often do we ask, and after which success? |
 | `feedback_open` | – | *Report a problem* opens | How many people look for help? |
-| `feedback_sent` | `category`: `bug` \| `ai_result` \| `payment` \| `other`, `diagnostics`: `yes` \| `no` | Feedback is stored on the server | What do people report most? |
+| `feedback_sent` | `category`: `bug` \| `ai_result` \| `payment` \| `feature_idea` \| `other`, `diagnostics`: `yes` \| `no` | Feedback is stored on the server | What do people report most? |
 
 ## Rating rules
 
 `ReviewPrompter` asks for a rating only when all of these hold:
 
-- It is a success moment: an export succeeded, or the user's 2nd or later
-  successful AI tailoring.
+- It is a success moment: the user's 2nd or later successful export, or
+  applying an AI result to a CV (a tailored copy saved, or an AI suggestion
+  applied from *Improve with AI* or the ATS checker). An export that opened
+  the share sheet waits for the next AI result applied.
 - It is not the first launch.
 - There has been no request in the last 60 days. iOS also caps the sheet at
   3 times a year.
-- There has been no error, failed export or paywall view in the last 10
-  minutes.
+- There has been no AI error or failed export in this launch (declining AI
+  consent does not count), and no paywall view in the last 10 minutes.
 - There is no pre-question. Everyone gets the system sheet, which is no
   review gating.
+- The user's first export ever never asks: the "Your CV is ready" sheet is
+  on screen, so that export waits for the next success moment, the same way
+  an export that opened the share sheet does.
 
 *Settings > Rate CvMate* always opens the App Store page (id 6835302052).
+
+## Surveys
+
+| Event | Params | Fires when | Question it answers |
+|---|---|---|---|
+| `next_feature_vote` | `choice`: `job_alerts` \| `more_templates` \| `interview_practice` \| `more_languages` | The user taps a choice in the one-time "What should CvMate do next?" sheet on Home (due after the 3rd successful export or 7 days after first use; shown once ever, Skip sends nothing). An optional note goes to feedback (category `other`, "Next feature vote (choice): …"), never to analytics. | What should we build next? |
 
 ## Removed events
 
@@ -154,6 +191,8 @@ These were renamed or folded into the events above before launch:
 | `tailoring_started` / `tailoring_completed` | `ai_action_start` / `ai_action_result` with `action=tailor_cv` |
 | `ai_action_used` | `ai_action_result` |
 | `paywall_viewed` | `paywall_view` |
+| `onboarding_step {step}` | `onboarding_view {card}` (onboarding v2, 3 cards) |
+| `onboarding_complete {choice: get_started\|skip\|log_in}` | `onboarding_complete {path: create\|explore\|log_in}`. Same event name, new parameter: filter dashboards by app version across the change. |
 
 ## Checking it
 

@@ -16,9 +16,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// Summary page: a Summary / Objective toggle over one large text area, a
 /// "Generate with AI" action, and a banner once every section is complete.
 class SummaryObjectiveStep extends ConsumerStatefulWidget {
-  const SummaryObjectiveStep({super.key, required this.showValidationErrors});
+  const SummaryObjectiveStep({
+    super.key,
+    required this.showValidationErrors,
+    this.aiTip,
+  });
 
   final bool showValidationErrors;
+
+  /// A one-time coach mark pointing at "Generate with AI", shown above it.
+  final Widget? aiTip;
 
   @override
   ConsumerState<SummaryObjectiveStep> createState() =>
@@ -76,6 +83,7 @@ class _SummaryObjectiveStepState extends ConsumerState<SummaryObjectiveStep> {
           onChanged: (value) => setState(() => _showObjective = value),
         ),
         const SizedBox(height: AppSpacing.s8),
+        ?widget.aiTip,
         Row(
           children: [
             Expanded(

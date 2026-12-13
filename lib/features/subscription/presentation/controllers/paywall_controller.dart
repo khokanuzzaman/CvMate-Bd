@@ -171,6 +171,7 @@ class PaywallController extends Notifier<PaywallState> {
       success: package.isSubscription
           ? AppStrings.paywallProActive
           : AppStrings.paywallPurchaseDone,
+      slow: AppStrings.paywallActivationSlow,
     );
   }
 
@@ -210,12 +211,16 @@ class PaywallController extends Notifier<PaywallState> {
     await _activate(
       (value) => value.isProAt(now),
       success: AppStrings.paywallProActive,
+      // Nothing was paid on a restore: never say "Payment received".
+      slow: AppStrings.paywallRestoreActivationSlow,
     );
   }
 
+  /// Waits for the server to agree; [slow] is shown when it has not yet.
   Future<void> _activate(
     bool Function(AiEntitlement value) done, {
     required String success,
+    required String slow,
   }) async {
     state = state.copyWith(phase: PaywallPhase.activating);
     final active = await _entitlement.refreshUntil(done);
@@ -224,10 +229,7 @@ class PaywallController extends Notifier<PaywallState> {
     }
     state = active
         ? state.copyWith(phase: PaywallPhase.done, notice: success)
-        : state.copyWith(
-            phase: PaywallPhase.idle,
-            notice: AppStrings.paywallActivationSlow,
-          );
+        : state.copyWith(phase: PaywallPhase.idle, notice: slow);
   }
 
   void _settle(PurchaseOutcome outcome) {

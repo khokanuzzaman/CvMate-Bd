@@ -1,3 +1,4 @@
+import 'package:careermatebd/features/onboarding/domain/entities/onboarding_answers.dart';
 import 'package:careermatebd/features/onboarding/domain/repositories/onboarding_repository.dart';
 
 /// In-memory [OnboardingRepository]. Flip [throwOnRead] / [throwOnWrite] to
@@ -7,11 +8,13 @@ class FakeOnboardingRepository implements OnboardingRepository {
     this.seen = false,
     this.throwOnRead = false,
     this.throwOnWrite = false,
+    this.answers = const OnboardingAnswers(),
   });
 
   bool seen;
   bool throwOnRead;
   bool throwOnWrite;
+  OnboardingAnswers answers;
 
   @override
   Future<bool> isOnboardingSeen() async {
@@ -27,5 +30,21 @@ class FakeOnboardingRepository implements OnboardingRepository {
       throw StateError('storage unavailable');
     }
     seen = true;
+  }
+
+  @override
+  Future<OnboardingAnswers> loadAnswers() async {
+    if (throwOnRead) {
+      throw StateError('storage unavailable');
+    }
+    return answers;
+  }
+
+  @override
+  Future<void> saveAnswers(OnboardingAnswers answers) async {
+    if (throwOnWrite) {
+      throw StateError('storage unavailable');
+    }
+    this.answers = answers;
   }
 }

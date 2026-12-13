@@ -30,11 +30,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  material_ui: ^1.1.0
+  material_ui: 1.13.0
 
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^3.3.1
-  go_router: ^17.2.3
+  go_router: ^18.2.0
   google_fonts: ^6.2.1
   pdf: ^3.12.0
   printing: ^5.14.3
@@ -83,6 +83,9 @@ flutter:
   uses-material-design: true
   assets:
     - .env
+    # Template picker thumbnails, drawn from the real PDF builder
+    # (test/qa/template_thumbnails_test.dart).
+    - assets/templates/
 
   # Noto Sans Bengali (SIL OFL, see assets/fonts/README.md): fallback for ৳ and
   # Bangla text, used via AppTextStyles.bengaliFallback.

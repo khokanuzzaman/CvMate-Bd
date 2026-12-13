@@ -8,6 +8,7 @@ import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/core/widgets/app_chip.dart';
 import 'package:careermatebd/core/widgets/app_text_field.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
 import 'package:careermatebd/features/interview_prep/domain/entities/interview_answer_style.dart';
 import 'package:careermatebd/features/interview_prep/domain/entities/interview_type.dart';
 import 'package:careermatebd/features/interview_prep/presentation/controllers/interview_prep_controller.dart';
@@ -92,6 +93,7 @@ class _InterviewSetupViewState extends ConsumerState<InterviewSetupView> {
     _sync(_jobPost, state.jobPostText);
 
     return ListView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.screen,
         AppSpacing.s8,
@@ -186,6 +188,7 @@ class _InterviewSetupViewState extends ConsumerState<InterviewSetupView> {
             state.errorMessage!,
             style: AppTextStyles.bodySm.copyWith(color: AppColors.danger),
           ),
+          const AiFailureFeedbackLink(),
         ],
         if (state.hasRecentSessions) ...[
           const SizedBox(height: AppSpacing.s22),

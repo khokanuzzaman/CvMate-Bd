@@ -17,7 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'helpers/fake_onboarding_repository.dart';
 
 void main() {
-  testWidgets('first run: splash → onboarding → Get started → home', (
+  testWidgets('first run: splash → welcome cards → Look around first → home', (
     WidgetTester tester,
   ) async {
     final onboarding = FakeOnboardingRepository();
@@ -29,10 +29,13 @@ void main() {
 
     await tester.pump(AppConstants.splashDuration);
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.onboardingHeadline), findsOneWidget);
+    expect(find.text(AppStrings.onboardingBuildTitle), findsOneWidget);
 
-    await tester.ensureVisible(find.text(AppStrings.onboardingGetStarted));
-    await tester.tap(find.text(AppStrings.onboardingGetStarted));
+    await tester.tap(find.text(AppStrings.onboardingSkip));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.onboardingSkip));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.onboardingLookAround));
     await tester.pumpAndSettle();
 
     expect(onboarding.seen, isTrue);
@@ -52,7 +55,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(AppStrings.loginTitle), findsOneWidget);
-    expect(find.text(AppStrings.onboardingHeadline), findsNothing);
+    expect(find.text(AppStrings.onboardingBuildTitle), findsNothing);
   });
 }
 

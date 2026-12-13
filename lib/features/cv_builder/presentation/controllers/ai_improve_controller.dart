@@ -13,6 +13,7 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_bui
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:careermatebd/shared/services/ai/mock_ai_career_service.dart';
+import 'package:careermatebd/shared/services/review/review_prompter.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -297,7 +298,12 @@ class AiImproveController extends Notifier<AiImproveState> {
   }
 
   Future<String?> applySuggestion() async {
-    return _persistSuggestion(successMessage: 'AI suggestion applied to CV.');
+    const applied = 'AI suggestion applied to CV.';
+    final message = await _persistSuggestion(successMessage: applied);
+    if (message == applied) {
+      unawaited(ref.read(reviewPrompterProvider).onAiResultApplied());
+    }
+    return message;
   }
 
   Future<String?> saveAsDraft() async {
@@ -658,6 +664,5 @@ class AiImproveController extends Notifier<AiImproveState> {
     ];
   }
 
-  List<String> _parseSkillOutput(String output) =>
-      SkillListText.parse(output);
+  List<String> _parseSkillOutput(String output) => SkillListText.parse(output);
 }

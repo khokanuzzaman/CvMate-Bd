@@ -5,8 +5,8 @@ import 'package:careermatebd/shared/services/entitlement/entitlement_store.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Number of clean, unwatermarked exports every user gets before the paywall.
-/// One free export is a fair, honest trial — no dark patterns.
-const int kFreeExportLimit = 1;
+/// Two free exports are a fair, honest trial — no dark patterns.
+const int kFreeExportLimit = 2;
 
 /// Why an export may go ahead, or [blocked] (open the paywall).
 enum ExportAccess { pro, unlockedCv, freeExport, blocked }
@@ -71,7 +71,7 @@ class EntitlementService {
   }
 
   /// Whether [cvId] may be exported now, in this order: Pro; a CV already
-  /// unlocked; the one free export; else a purchased unlock is claimed for
+  /// unlocked; the free exports; else a purchased unlock is claimed for
   /// this CV (the only step that writes, and only on the server).
   Future<ExportAccess> checkExport({String? cvId}) async {
     final server = await _serverPlan();
@@ -94,7 +94,7 @@ class EntitlementService {
     return ExportAccess.blocked;
   }
 
-  /// Records one export AFTER it succeeded. Only the free export counts;
+  /// Records one export AFTER it succeeded. Only a free export counts;
   /// Pro and unlocked CVs never use it up.
   Future<void> recordSuccessfulExport(ExportAccess access) async {
     if (access != ExportAccess.freeExport) {

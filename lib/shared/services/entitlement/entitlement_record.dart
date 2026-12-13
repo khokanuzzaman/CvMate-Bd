@@ -2,7 +2,7 @@
 ///
 /// Neither the plan nor the AI quota is here: the AI server is the only
 /// source of truth for both (see AiEntitlement). TODO(billing): the counter
-/// lives in Hive for the one free export; clearing app data resets it, so it
+/// lives in Hive for the free exports; clearing app data resets it, so it
 /// is best-effort.
 class EntitlementRecord {
   const EntitlementRecord({required this.freeExportsUsed});

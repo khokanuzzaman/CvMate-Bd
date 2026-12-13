@@ -132,6 +132,19 @@ void main() {
       }
     });
 
+    testWidgets('the email field does not capitalise or autocorrect', (
+      tester,
+    ) async {
+      await pumpBuilderApp(tester, repository: repository);
+
+      final email = tester.widget<TextField>(
+        find.widgetWithText(TextField, AppStrings.builderEmailHint),
+      );
+      expect(email.textCapitalization, TextCapitalization.none);
+      expect(email.keyboardType, TextInputType.emailAddress);
+      expect(email.autocorrect, isFalse);
+    });
+
     testWidgets('the photo block offers Take photo and Gallery', (
       tester,
     ) async {

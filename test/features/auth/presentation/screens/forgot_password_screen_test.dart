@@ -40,6 +40,14 @@ void main() {
     expect(find.text(_sent), findsWidgets);
   });
 
+  testWidgets('the email field does not capitalise', (tester) async {
+    await _open(tester);
+
+    final email = tester.widget<TextField>(find.byType(TextField));
+    expect(email.textCapitalization, TextCapitalization.none);
+    expect(email.keyboardType, TextInputType.emailAddress);
+  });
+
   testWidgets('a failed request shows why, and Back to login goes to login', (
     tester,
   ) async {

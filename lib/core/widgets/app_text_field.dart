@@ -19,6 +19,7 @@ class AppTextField extends StatelessWidget {
     this.keyboardType,
     this.textInputAction,
     this.textCapitalization = TextCapitalization.none,
+    this.autocorrect = true,
     this.obscureText = false,
     this.suffixIcon,
     this.fillColor,
@@ -46,6 +47,10 @@ class AppTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final TextCapitalization textCapitalization;
+
+  /// Turn off for emails and similar fields: iOS autocorrect capitalises
+  /// words it knows as names (e.g. "ayesha" -> "Ayesha").
+  final bool autocorrect;
   final bool obscureText;
 
   /// Trailing icon inside the field (e.g. a password show/hide toggle).
@@ -72,7 +77,9 @@ class AppTextField extends StatelessWidget {
         autovalidateMode: autovalidateMode,
         keyboardType: keyboardType,
         textInputAction: textInputAction,
+        onTapOutside: _unfocus,
         textCapitalization: textCapitalization,
+        autocorrect: autocorrect,
         obscureText: obscureText,
         style: AppTextStyles.bodySm,
         decoration: InputDecoration(
@@ -135,6 +142,7 @@ class AppTextArea extends StatelessWidget {
         minLines: minLines,
         maxLines: maxLines,
         keyboardType: TextInputType.multiline,
+        onTapOutside: _unfocus,
         textCapitalization: textCapitalization,
         textAlignVertical: TextAlignVertical.top,
         style: AppTextStyles.bodySm,
@@ -143,6 +151,12 @@ class AppTextArea extends StatelessWidget {
     );
   }
 }
+
+/// Tapping anywhere outside a text field (but not another text field, which
+/// shares the tap region) closes the keyboard. Flutter does nothing there on
+/// iOS and Android by default.
+void _unfocus(PointerDownEvent _) =>
+    FocusManager.instance.primaryFocus?.unfocus();
 
 class _LabeledField extends StatelessWidget {
   const _LabeledField({required this.field, this.label, this.labelTrailing});

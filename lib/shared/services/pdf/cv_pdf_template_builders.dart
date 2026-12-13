@@ -5,20 +5,29 @@ import 'package:careermatebd/features/cv_builder/domain/entities/experience_info
 import 'package:careermatebd/features/cv_builder/domain/entities/project_info.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/training_info.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_market_blocks.dart';
+import 'package:careermatebd/shared/services/pdf/cv_pdf_text.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-abstract final class CvPdfTemplateBuilders {
+/// The five templates. One instance builds one document: [extras] carries
+/// what the templates share, including [CvPdfText], which draws every piece
+/// of CV text (and shapes Bangla).
+final class CvPdfTemplateBuilders {
+  const CvPdfTemplateBuilders([this.extras = const CvPdfContext()]);
+
+  final CvPdfContext extras;
+
+  CvPdfText get _text => extras.text;
+
   /// The built-in Helvetica has no glyph for typographic bullets, so a pasted
   /// or typed "•" would print as an empty box. Draw them as the "-" the
   /// experience bullets already use.
   static String pdfSafeText(String value) =>
       value.replaceAll(RegExp(r'[•‣▪●◦]'), '-');
 
-  static pw.MultiPage buildClassic({
+  pw.MultiPage buildClassic({
     required CvProfile profile,
     required PdfPageFormat pageFormat,
-    CvPdfContext extras = const CvPdfContext(),
   }) {
     return pw.MultiPage(
       pageTheme: _pageTheme(pageFormat, extras),
@@ -28,6 +37,7 @@ abstract final class CvPdfTemplateBuilders {
         pw.SizedBox(height: 18),
         ...CvPdfMarketBlocks.details(
           profile,
+          text: _text,
           sectionTitleBuilder: _classicSectionTitle,
         ),
         ..._orderedSections(
@@ -39,10 +49,9 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.MultiPage buildModern({
+  pw.MultiPage buildModern({
     required CvProfile profile,
     required PdfPageFormat pageFormat,
-    CvPdfContext extras = const CvPdfContext(),
   }) {
     return pw.MultiPage(
       pageTheme: _pageTheme(pageFormat, extras),
@@ -52,6 +61,7 @@ abstract final class CvPdfTemplateBuilders {
         pw.SizedBox(height: 18),
         ...CvPdfMarketBlocks.details(
           profile,
+          text: _text,
           sectionTitleBuilder: _modernSectionTitle,
         ),
         ..._orderedSections(
@@ -63,10 +73,9 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.MultiPage buildMinimal({
+  pw.MultiPage buildMinimal({
     required CvProfile profile,
     required PdfPageFormat pageFormat,
-    CvPdfContext extras = const CvPdfContext(),
   }) {
     return pw.MultiPage(
       pageTheme: _pageTheme(pageFormat, extras),
@@ -76,6 +85,7 @@ abstract final class CvPdfTemplateBuilders {
         pw.SizedBox(height: 18),
         ...CvPdfMarketBlocks.details(
           profile,
+          text: _text,
           sectionTitleBuilder: _minimalSectionTitle,
         ),
         ..._orderedSections(
@@ -87,10 +97,9 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.MultiPage buildProfessional({
+  pw.MultiPage buildProfessional({
     required CvProfile profile,
     required PdfPageFormat pageFormat,
-    CvPdfContext extras = const CvPdfContext(),
   }) {
     return pw.MultiPage(
       pageTheme: _pageTheme(pageFormat, extras),
@@ -103,6 +112,7 @@ abstract final class CvPdfTemplateBuilders {
         pw.SizedBox(height: 18),
         ...CvPdfMarketBlocks.details(
           profile,
+          text: _text,
           sectionTitleBuilder: _professionalSectionTitle,
         ),
         ..._orderedSections(
@@ -114,10 +124,9 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.MultiPage buildFresher({
+  pw.MultiPage buildFresher({
     required CvProfile profile,
     required PdfPageFormat pageFormat,
-    CvPdfContext extras = const CvPdfContext(),
   }) {
     return pw.MultiPage(
       pageTheme: _pageTheme(pageFormat, extras),
@@ -127,6 +136,7 @@ abstract final class CvPdfTemplateBuilders {
         pw.SizedBox(height: 18),
         ...CvPdfMarketBlocks.details(
           profile,
+          text: _text,
           sectionTitleBuilder: _fresherSectionTitle,
         ),
         // Freshers lead with education and projects by default; that order is
@@ -169,16 +179,16 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _classicHeader(CvProfile profile) {
+  pw.Widget _classicHeader(CvProfile profile) {
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        pw.Text(
+        _text(
           profile.displayName,
           style: pw.TextStyle(font: pw.Font.helveticaBold(), fontSize: 24),
         ),
         pw.SizedBox(height: 5),
-        pw.Text(
+        _text(
           profile.displayRole,
           style: const pw.TextStyle(fontSize: 12, color: PdfColors.grey800),
         ),
@@ -190,7 +200,7 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _modernHeader(CvProfile profile) {
+  pw.Widget _modernHeader(CvProfile profile) {
     return pw.Column(
       children: [
         pw.Container(
@@ -200,7 +210,7 @@ abstract final class CvPdfTemplateBuilders {
           child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Text(
+              _text(
                 profile.displayName,
                 style: pw.TextStyle(
                   font: pw.Font.helveticaBold(),
@@ -209,7 +219,7 @@ abstract final class CvPdfTemplateBuilders {
                 ),
               ),
               pw.SizedBox(height: 6),
-              pw.Text(
+              _text(
                 profile.displayRole,
                 style: const pw.TextStyle(fontSize: 12, color: PdfColors.white),
               ),
@@ -228,17 +238,17 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _minimalHeader(CvProfile profile) {
+  pw.Widget _minimalHeader(CvProfile profile) {
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.center,
       children: [
-        pw.Text(
+        _text(
           profile.displayName,
           textAlign: pw.TextAlign.center,
           style: pw.TextStyle(font: pw.Font.helveticaBold(), fontSize: 23),
         ),
         pw.SizedBox(height: 5),
-        pw.Text(
+        _text(
           profile.displayRole,
           textAlign: pw.TextAlign.center,
           style: const pw.TextStyle(fontSize: 12, color: PdfColors.grey800),
@@ -253,16 +263,16 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _professionalHeader(CvProfile profile) {
+  pw.Widget _professionalHeader(CvProfile profile) {
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        pw.Text(
+        _text(
           profile.displayName,
           style: pw.TextStyle(font: pw.Font.helveticaBold(), fontSize: 22),
         ),
         pw.SizedBox(height: 5),
-        pw.Text(
+        _text(
           profile.displayRole.toUpperCase(),
           style: const pw.TextStyle(
             fontSize: 11,
@@ -278,16 +288,16 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _fresherHeader(CvProfile profile) {
+  pw.Widget _fresherHeader(CvProfile profile) {
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        pw.Text(
+        _text(
           profile.displayName,
           style: pw.TextStyle(font: pw.Font.helveticaBold(), fontSize: 23),
         ),
         pw.SizedBox(height: 5),
-        pw.Text(
+        _text(
           profile.displayRole,
           style: const pw.TextStyle(fontSize: 12, color: PdfColors.grey800),
         ),
@@ -299,13 +309,13 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _classicSectionTitle(String title) {
+  pw.Widget _classicSectionTitle(String title) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 8),
       child: pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Text(
+          _text(
             title.toUpperCase(),
             style: pw.TextStyle(font: pw.Font.helveticaBold(), fontSize: 11),
           ),
@@ -316,13 +326,13 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _modernSectionTitle(String title) {
+  pw.Widget _modernSectionTitle(String title) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 8),
       child: pw.Container(
         padding: const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         color: PdfColors.grey900,
-        child: pw.Text(
+        child: _text(
           title,
           style: pw.TextStyle(
             font: pw.Font.helveticaBold(),
@@ -334,10 +344,10 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _minimalSectionTitle(String title) {
+  pw.Widget _minimalSectionTitle(String title) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 8),
-      child: pw.Text(
+      child: _text(
         title.toUpperCase(),
         style: pw.TextStyle(
           font: pw.Font.helveticaBold(),
@@ -348,13 +358,13 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _professionalSectionTitle(String title) {
+  pw.Widget _professionalSectionTitle(String title) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(top: 2, bottom: 8),
       child: pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Text(
+          _text(
             title.toUpperCase(),
             style: pw.TextStyle(
               font: pw.Font.helveticaBold(),
@@ -369,13 +379,13 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _fresherSectionTitle(String title) {
+  pw.Widget _fresherSectionTitle(String title) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 8),
       child: pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Text(
+          _text(
             title.toUpperCase(),
             style: pw.TextStyle(
               font: pw.Font.helveticaBold(),
@@ -394,7 +404,7 @@ abstract final class CvPdfTemplateBuilders {
   /// default), skipping hidden ones and printing renamed titles. One walk for
   /// all five templates, so they can never disagree about order. The output is
   /// a single column in that order, which keeps it ATS-safe.
-  static List<pw.Widget> _orderedSections(
+  List<pw.Widget> _orderedSections(
     CvProfile profile, {
     required pw.Widget Function(String title) sectionTitleBuilder,
   }) {
@@ -488,7 +498,7 @@ abstract final class CvPdfTemplateBuilders {
 
   /// A user-made section, in either layout. Nothing is printed for a section
   /// with no text in it (the same rule as the built-in ones).
-  static void _appendCustomSection(
+  void _appendCustomSection(
     List<pw.Widget> widgets,
     CustomSection? section, {
     required String title,
@@ -524,12 +534,9 @@ abstract final class CvPdfTemplateBuilders {
                     child: pw.Row(
                       crossAxisAlignment: pw.CrossAxisAlignment.start,
                       children: [
-                        pw.Text(
-                          '- ',
-                          style: const pw.TextStyle(fontSize: 10.4),
-                        ),
+                        _text('- ', style: const pw.TextStyle(fontSize: 10.4)),
                         pw.Expanded(
-                          child: pw.Text(
+                          child: _text(
                             pdfSafeText(item.bulletText),
                             style: const pw.TextStyle(
                               fontSize: 10.4,
@@ -548,20 +555,20 @@ abstract final class CvPdfTemplateBuilders {
     widgets.add(pw.SizedBox(height: 14));
   }
 
-  static void _ensureNotEmpty(List<pw.Widget> widgets) {
+  void _ensureNotEmpty(List<pw.Widget> widgets) {
     if (widgets.isNotEmpty) {
       return;
     }
 
     widgets.add(
-      pw.Text(
+      _text(
         'This CV draft is still empty. Complete the builder before exporting.',
         style: const pw.TextStyle(fontSize: 11),
       ),
     );
   }
 
-  static void _appendSimpleSection(
+  void _appendSimpleSection(
     List<pw.Widget> widgets, {
     required String title,
     required String content,
@@ -574,12 +581,12 @@ abstract final class CvPdfTemplateBuilders {
 
     widgets.add(sectionTitleBuilder(pdfSafeText(title)));
     widgets.add(
-      pw.Text(text, style: const pw.TextStyle(fontSize: 10.8, lineSpacing: 3)),
+      _text(text, style: const pw.TextStyle(fontSize: 10.8, lineSpacing: 3)),
     );
     widgets.add(pw.SizedBox(height: 14));
   }
 
-  static void _appendEducationSection(
+  void _appendEducationSection(
     List<pw.Widget> widgets,
     List<EducationInfo> items, {
     required String title,
@@ -612,7 +619,7 @@ abstract final class CvPdfTemplateBuilders {
     widgets.add(pw.SizedBox(height: 14));
   }
 
-  static void _appendExperienceSection(
+  void _appendExperienceSection(
     List<pw.Widget> widgets,
     List<ExperienceInfo> items, {
     required String title,
@@ -644,7 +651,7 @@ abstract final class CvPdfTemplateBuilders {
     widgets.add(pw.SizedBox(height: 14));
   }
 
-  static void _appendSkillsSection(
+  void _appendSkillsSection(
     List<pw.Widget> widgets,
     CvProfile profile, {
     required String title,
@@ -669,7 +676,7 @@ abstract final class CvPdfTemplateBuilders {
 
     widgets.add(sectionTitleBuilder(pdfSafeText(title)));
     widgets.add(
-      pw.Text(
+      _text(
         skillText,
         style: const pw.TextStyle(fontSize: 10.8, lineSpacing: 3),
       ),
@@ -677,7 +684,7 @@ abstract final class CvPdfTemplateBuilders {
     widgets.add(pw.SizedBox(height: 14));
   }
 
-  static void _appendProjectsSection(
+  void _appendProjectsSection(
     List<pw.Widget> widgets,
     List<ProjectInfo> items, {
     required String title,
@@ -704,7 +711,7 @@ abstract final class CvPdfTemplateBuilders {
     widgets.add(pw.SizedBox(height: 14));
   }
 
-  static void _appendTrainingSection(
+  void _appendTrainingSection(
     List<pw.Widget> widgets,
     List<TrainingInfo> items, {
     required String title,
@@ -728,7 +735,7 @@ abstract final class CvPdfTemplateBuilders {
     widgets.add(pw.SizedBox(height: 14));
   }
 
-  static void _appendLanguagesSection(
+  void _appendLanguagesSection(
     List<pw.Widget> widgets,
     CvProfile profile, {
     required String title,
@@ -752,7 +759,7 @@ abstract final class CvPdfTemplateBuilders {
 
     widgets.add(sectionTitleBuilder(pdfSafeText(title)));
     widgets.add(
-      pw.Text(
+      _text(
         languageText,
         style: const pw.TextStyle(fontSize: 10.8, lineSpacing: 3),
       ),
@@ -760,7 +767,7 @@ abstract final class CvPdfTemplateBuilders {
     widgets.add(pw.SizedBox(height: 14));
   }
 
-  static pw.Widget _entryBlock({
+  pw.Widget _entryBlock({
     required String title,
     required String subtitle,
     required String meta,
@@ -778,17 +785,17 @@ abstract final class CvPdfTemplateBuilders {
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           if (title.trim().isNotEmpty)
-            pw.Text(
+            _text(
               title.trim(),
               style: pw.TextStyle(font: pw.Font.helveticaBold(), fontSize: 11),
             ),
           if (subtitle.trim().isNotEmpty) ...[
             pw.SizedBox(height: 2),
-            pw.Text(subtitle.trim(), style: const pw.TextStyle(fontSize: 10.6)),
+            _text(subtitle.trim(), style: const pw.TextStyle(fontSize: 10.6)),
           ],
           if (meta.trim().isNotEmpty) ...[
             pw.SizedBox(height: 2),
-            pw.Text(
+            _text(
               meta.trim(),
               style: const pw.TextStyle(
                 fontSize: 9.5,
@@ -798,7 +805,7 @@ abstract final class CvPdfTemplateBuilders {
           ],
           if (description.trim().isNotEmpty) ...[
             pw.SizedBox(height: 5),
-            pw.Text(
+            _text(
               pdfSafeText(description.trim()),
               style: const pw.TextStyle(fontSize: 10.4, lineSpacing: 2.5),
             ),
@@ -809,9 +816,9 @@ abstract final class CvPdfTemplateBuilders {
               child: pw.Row(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
-                  pw.Text('- ', style: const pw.TextStyle(fontSize: 10.4)),
+                  _text('- ', style: const pw.TextStyle(fontSize: 10.4)),
                   pw.Expanded(
-                    child: pw.Text(
+                    child: _text(
                       bullet,
                       style: const pw.TextStyle(
                         fontSize: 10.4,
@@ -827,7 +834,7 @@ abstract final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _contactWrap(
+  pw.Widget _contactWrap(
     CvProfile profile, {
     pw.WrapAlignment alignment = pw.WrapAlignment.start,
   }) {
@@ -849,7 +856,7 @@ abstract final class CvPdfTemplateBuilders {
       runSpacing: 6,
       children: [
         for (final value in values)
-          pw.Text(
+          _text(
             value,
             style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
           ),

@@ -14,6 +14,7 @@ import 'package:careermatebd/features/tailoring/presentation/controllers/tailori
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_state.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:careermatebd/shared/services/ai/mock_ai_career_service.dart';
+import 'package:careermatebd/shared/services/review/review_prompter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final tailoringControllerProvider =
@@ -79,6 +80,17 @@ class TailoringController extends Notifier<TailoringState> {
       clearSavedCvId: true,
       clearFailure: true,
     );
+  }
+
+  /// Continues from the ATS screen ("Check against a job post"): selects
+  /// [cvId] and, when the ATS check has a job post, carries it into step 1 so
+  /// the user does not paste it twice. An empty ATS post keeps whatever Tailor
+  /// already holds.
+  void startFromAts({required String cvId, required String jobPostText}) {
+    selectCv(cvId);
+    if (jobPostText.trim().isNotEmpty) {
+      updateJobPost(jobPostText: jobPostText);
+    }
   }
 
   void useActiveCv() {
@@ -291,6 +303,7 @@ class TailoringController extends Notifier<TailoringState> {
         savedCvId: saved.id,
         clearFailure: true,
       );
+      unawaited(ref.read(reviewPrompterProvider).onAiResultApplied());
       return saved;
     } catch (_) {
       _fail('Could not save the tailored CV. Please try again.');
@@ -384,7 +397,8 @@ class TailoringController extends Notifier<TailoringState> {
         continue;
       }
       (rewritesByExperience[bullet.experienceId] ??= {})[bullet.original
-          .trim()] = suggested;
+              .trim()] =
+          suggested;
     }
 
     return [

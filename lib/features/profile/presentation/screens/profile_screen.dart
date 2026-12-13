@@ -117,6 +117,21 @@ class ProfileScreen extends ConsumerWidget {
                   ),
               ],
             ),
+            const SizedBox(height: AppSpacing.s20),
+            const SectionLabel(AppStrings.profileHelp),
+            const SizedBox(height: AppSpacing.s8),
+            SettingsGroup(
+              children: [
+                SettingsRow(
+                  label: AppStrings.howToTitle,
+                  trailing: const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppColors.muted2,
+                  ),
+                  onTap: () => context.push(RouteNames.howToUsePath),
+                ),
+              ],
+            ),
             if (version != null) ...[
               const SizedBox(height: AppSpacing.s20),
               Center(

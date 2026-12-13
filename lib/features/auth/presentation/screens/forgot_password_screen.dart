@@ -96,6 +96,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                             label: 'Email',
                             hintText: 'you@example.com',
                             keyboardType: TextInputType.emailAddress,
+                            textCapitalization: TextCapitalization.none,
                             textInputAction: TextInputAction.done,
                             prefixIcon: const Icon(Icons.email_outlined),
                             validator: Validators.email,
