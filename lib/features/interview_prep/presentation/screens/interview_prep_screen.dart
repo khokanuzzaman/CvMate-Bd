@@ -6,6 +6,7 @@ import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
 import 'package:careermatebd/core/widgets/custom_error_view.dart';
 import 'package:careermatebd/core/widgets/custom_loading_view.dart';
+import 'package:careermatebd/core/widgets/keyboard_aware_footer.dart';
 import 'package:careermatebd/core/widgets/overflow_menu_button.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/interview_prep/presentation/controllers/interview_prep_controller.dart';
@@ -149,12 +150,7 @@ class _InterviewPrepScreenState extends ConsumerState<InterviewPrepScreen> {
       backgroundColor: AppColors.bg,
       // The footer sits in `bottomNavigationBar` so snackbars (errors, "Added
       // N questions") are laid out above the button instead of covering it.
-      bottomNavigationBar: SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [_buildFooter(state)],
-        ),
-      ),
+      bottomNavigationBar: KeyboardAwareFooter(child: _buildFooter(state)),
       body: SafeArea(
         bottom: false,
         child: Column(

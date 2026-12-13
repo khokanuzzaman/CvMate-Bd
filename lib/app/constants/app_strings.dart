@@ -7,6 +7,9 @@ abstract final class AppStrings {
   static const String longTagline =
       'Create ATS-friendly CVs, cover letters, and track job applications with AI-powered Bangla career guidance.';
 
+  // Keyboard
+  static const String keyboardDone = 'Done';
+
   // Brand / splash
   static const String brandName = 'CvMate';
   static const String splashTagline = 'Tailor. Apply. Get hired.';

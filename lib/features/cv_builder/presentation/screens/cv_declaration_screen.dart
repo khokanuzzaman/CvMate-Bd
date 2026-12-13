@@ -10,6 +10,7 @@ import 'package:careermatebd/core/widgets/app_text_field.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
 import 'package:careermatebd/core/widgets/custom_error_view.dart';
 import 'package:careermatebd/core/widgets/dashed_border.dart';
+import 'package:careermatebd/core/widgets/keyboard_aware_footer.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
 import 'package:careermatebd/core/widgets/segmented_toggle.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_declaration.dart';
@@ -161,25 +162,18 @@ class _CvDeclarationScreenState extends ConsumerState<CvDeclarationScreen> {
               ),
       ),
       bottomNavigationBar: state.hasActiveDraft
-          ? SafeArea(
-              // A min-size Column: the slot's loose constraints would stretch
-              // the button to the full screen height otherwise.
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.screen,
-                      AppSpacing.s8,
-                      AppSpacing.screen,
-                      AppSpacing.s16,
-                    ),
-                    child: PrimaryButton(
-                      label: AppStrings.declarationSave,
-                      onPressed: _save,
-                    ),
-                  ),
-                ],
+          ? KeyboardAwareFooter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.screen,
+                  AppSpacing.s8,
+                  AppSpacing.screen,
+                  AppSpacing.s16,
+                ),
+                child: PrimaryButton(
+                  label: AppStrings.declarationSave,
+                  onPressed: _save,
+                ),
               ),
             )
           : null,

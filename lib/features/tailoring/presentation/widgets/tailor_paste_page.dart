@@ -4,6 +4,7 @@ import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_text_field.dart';
+import 'package:careermatebd/core/widgets/keyboard_aware_footer.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_flow_controller.dart';
@@ -54,6 +55,9 @@ class _TailorPastePageState extends ConsumerState<TailorPastePage> {
   }
 
   Future<void> _pickCv() async {
+    // Close the keyboard first: otherwise the route restores focus to the job
+    // post when the sheet closes and the keyboard comes straight back.
+    dismissKeyboard();
     final state = ref.read(tailoringControllerProvider);
     final id = await showCvPickerSheet(
       context,
@@ -77,6 +81,7 @@ class _TailorPastePageState extends ConsumerState<TailorPastePage> {
       onBack: widget.onBack,
       onStartOver: widget.onStartOver,
       body: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.screen,
           AppSpacing.s16,
@@ -128,6 +133,7 @@ class _TailorPastePageState extends ConsumerState<TailorPastePage> {
                     label: AppStrings.tailorJobTitleLabel,
                     hint: AppStrings.tailorJobTitleHint,
                     controller: _jobTitle,
+                    textInputAction: TextInputAction.next,
                     onChanged: (value) =>
                         notifier.updateJobPost(jobTitle: value),
                   ),
@@ -138,6 +144,7 @@ class _TailorPastePageState extends ConsumerState<TailorPastePage> {
                     label: AppStrings.tailorCompanyLabel,
                     hint: AppStrings.tailorCompanyHint,
                     controller: _company,
+                    textInputAction: TextInputAction.done,
                     onChanged: (value) =>
                         notifier.updateJobPost(company: value),
                   ),
@@ -174,12 +181,14 @@ class _OptionalField extends StatelessWidget {
     required this.hint,
     required this.controller,
     required this.onChanged,
+    required this.textInputAction,
   });
 
   final String label;
   final String hint;
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
+  final TextInputAction textInputAction;
 
   @override
   Widget build(BuildContext context) {
@@ -205,6 +214,7 @@ class _OptionalField extends StatelessWidget {
           hintText: hint,
           fillColor: AppColors.surface,
           textCapitalization: TextCapitalization.words,
+          textInputAction: textInputAction,
           onChanged: onChanged,
         ),
       ],

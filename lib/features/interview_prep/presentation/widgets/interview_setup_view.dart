@@ -93,6 +93,7 @@ class _InterviewSetupViewState extends ConsumerState<InterviewSetupView> {
     _sync(_jobPost, state.jobPostText);
 
     return ListView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.screen,
         AppSpacing.s8,
