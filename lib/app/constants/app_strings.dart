@@ -1079,7 +1079,7 @@ abstract final class AppStrings {
       '• Usage analytics and crash reports can be turned off in Settings > '
       'Privacy.\n\n'
       'Full policy: ${AppLinks.privacyPolicy}';
-  static const String termsTitle = 'Terms';
+  static const String termsTitle = 'Terms of Use';
   static const String termsBody =
       'The full Terms of Use could not be opened. In short: CvMate helps you '
       'write CVs, cover letters and interview answers. AI suggestions can be '
@@ -1103,6 +1103,53 @@ abstract final class AppStrings {
   static const String settingsGuestModeBody =
       'You are using CvMate without an account. Your data stays on this '
       'device.';
+
+  // More settings: sections and rows
+  static const String settingsSectionAi = 'AI Settings';
+  static const String settingsSectionData = 'Data Management';
+  static const String settingsSectionAbout = 'About App';
+  static const String settingsSectionLegal = 'Legal / Safety';
+  static const String settingsSectionSupport = 'Support / Feedback';
+  static const String settingsGuestMode = 'Guest / local mode';
+  static const String settingsSignedIn = 'Signed in';
+  static const String settingsLogin = 'Login';
+  static const String settingsRegister = 'Register';
+  static const String settingsResetPassword = 'Reset password';
+  static const String settingsResetSending = 'Sending reset...';
+  static const String settingsResetSent = 'Password reset email sent.';
+  static const String settingsResetFailed =
+      'Could not send a reset email right now.';
+  static const String settingsLogout = 'Logout';
+  static const String settingsLoggingOut = 'Logging out...';
+  static const String settingsLoggedOut = 'Logged out successfully.';
+  static const String settingsLogoutFailed = 'Could not log out right now.';
+  static const String settingsSummaryError =
+      'Could not load local data summary';
+  static const String settingsSummaryErrorBody =
+      'Something went wrong. Please try again.';
+  static const String settingsSavedCvs = 'Saved CVs';
+  static const String settingsCoverLetters = 'Cover letters';
+  static const String settingsJobApplications = 'Job applications';
+  static const String settingsInterviewSessions = 'Interview sessions';
+  static const String settingsClearDataNote =
+      'Clear all local data removes saved CVs, cover letter drafts, job '
+      'applications, and interview prep sessions from this device.';
+  static const String settingsClearing = 'Clearing data...';
+  static const String settingsVersion = 'Version';
+  static const String settingsUnknownVersion = 'Unknown version';
+  static const String settingsAiDisclaimer = 'AI disclaimer';
+  static const String settingsAiDisclaimerTitle = 'AI Disclaimer';
+  static const String settingsAiDisclaimerBody =
+      'AI suggestions may contain mistakes.\n\nReview everything before '
+      'sending.\n\nDo not add false skills, false experience, or fake '
+      'achievements.';
+  static const String settingsAtsDisclaimer = 'ATS disclaimer';
+  static const String settingsAtsDisclaimerTitle = 'ATS Disclaimer';
+  static const String settingsAtsDisclaimerBody =
+      'ATS-friendly suggestions may improve readability and keyword coverage, '
+      'but they do not guarantee job selection, shortlist, or interview '
+      'success.';
+  static const String settingsSupportContact = 'Support / contact';
 
   // My CVs: delete
   static String cvDeleteBodyLocal(String title) =>
