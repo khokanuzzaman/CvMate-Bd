@@ -96,6 +96,8 @@ List<AnalyticsEvent> _everyEvent() => [
       AnalyticsEvent.feedbackSent(category, diagnostics: diagnostics),
   for (final choice in NextFeatureChoice.values)
     AnalyticsEvent.nextFeatureVote(choice),
+  for (final version in [0, 10000, 999999])
+    AnalyticsEvent.whatsNewShown(version),
   for (final account in AccountKind.values) ...[
     AnalyticsEvent.accountDeleteStart(account),
     for (final result in DeleteResult.values)

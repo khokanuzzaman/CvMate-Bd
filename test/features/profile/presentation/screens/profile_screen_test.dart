@@ -178,11 +178,12 @@ void main() {
       await _open(tester);
 
       expect(find.text(AppStrings.messageDeveloperNote), findsOneWidget);
-      final row = top(tester, AppStrings.messageDeveloper);
+      expect(find.text(AppStrings.developerInitial), findsOneWidget);
+      final row = top(tester, AppStrings.developerCardTitle);
       expect(row, greaterThan(top(tester, AppStrings.goProTitle)));
       expect(row, lessThan(top(tester, AppStrings.profileCloudBackup)));
 
-      await _tap(tester, find.text(AppStrings.messageDeveloper));
+      await _tap(tester, find.text(AppStrings.developerCardTitle));
 
       expect(
         find.text(placeholderFor(RouteNames.feedbackPath)),
@@ -194,7 +195,7 @@ void main() {
     testWidgets('a Pro user has it under the account card', (tester) async {
       await _open(tester, plan: proEntitlement);
 
-      final row = top(tester, AppStrings.messageDeveloper);
+      final row = top(tester, AppStrings.developerCardTitle);
       expect(row, greaterThan(top(tester, AppStrings.planPro)));
       expect(row, lessThan(top(tester, AppStrings.profileCloudBackup)));
     });

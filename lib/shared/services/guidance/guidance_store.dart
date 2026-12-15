@@ -22,6 +22,10 @@ enum GuidanceFlag {
   templatePicked,
   firstExport,
 
+  /// The Home card after the first export ("What would make CvMate
+  /// better?"), shown once ever.
+  firstExportAsked,
+
   // A `checklist_item_done` already logged, one per checklist item.
   loggedCreateCv,
   loggedFillSections,

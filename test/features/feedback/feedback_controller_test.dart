@@ -79,7 +79,7 @@ void main() {
     expect(app.read(feedbackControllerProvider).phase, FeedbackPhase.sent);
     expect(analytics.events.map((event) => event.$1), ['feedback_sent']);
     expect(analytics.paramsFor('feedback_sent').single, {
-      'category': 'ai_result',
+      'type': 'ai_result',
       'diagnostics': 'no',
     });
   });

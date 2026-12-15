@@ -291,7 +291,14 @@ enum FeedbackEntry implements AnalyticsValue {
   home,
   settings,
   aiError,
-  howToUse;
+  howToUse,
+
+  /// "Something went wrong? Tell me what happened" after an export, PDF,
+  /// share or save failure.
+  appError,
+
+  /// "Tell me" on the Home card after the first successful export.
+  firstExport;
 
   @override
   String get wire => _snake(name);

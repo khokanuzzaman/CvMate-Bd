@@ -5,9 +5,13 @@ import 'package:careermatebd/features/auth/presentation/controllers/auth_session
 import 'package:careermatebd/features/cv_builder/data/repositories/cv_repository_impl.dart';
 import 'package:careermatebd/features/feedback/data/feedback_repository.dart';
 import 'package:careermatebd/features/feedback/presentation/screens/feedback_screen.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/app_failure_feedback.dart';
 import 'package:careermatebd/features/home/presentation/screens/home_screen.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
+import 'package:careermatebd/shared/services/feedback/app_failure_report.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -90,5 +94,76 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repository.sent.single['category'], 'feature_idea');
+  });
+
+  testWidgets('an export failure offers "Tell me": a Problem '
+      'with the screen and error code, never CV text', (tester) async {
+    final repository = _FakeFeedbackRepository();
+    final analytics = RecordingAnalytics();
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showAppFailureSnackBar(
+                  context,
+                  'PDF export failed.',
+                  const AppFailureReport(
+                    screen: FailureScreen.cvPreview,
+                    code: AppFailureCodes.pdfShareFailed,
+                  ),
+                ),
+                child: const Text('export'),
+              ),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: RouteNames.feedbackPath,
+          builder: (context, state) => FeedbackScreen.fromExtra(state.extra),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          analyticsServiceProvider.overrideWithValue(analytics),
+          feedbackRepositoryProvider.overrideWithValue(repository),
+          currentAuthUserProvider.overrideWithValue(null),
+        ],
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+
+    await tester.tap(find.text('export'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.aiFailureTellUsShort));
+    await tester.pumpAndSettle();
+
+    expect(analytics.paramsFor('feedback_open').single, {'entry': 'app_error'});
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      AppStrings.feedbackAppFailurePrefill('cv_preview', 'pdf_share_failed'),
+    );
+    expect(
+      tester
+          .widget<ChoiceChip>(
+            find.widgetWithText(ChoiceChip, AppStrings.feedbackCategoryProblem),
+          )
+          .selected,
+      isTrue,
+    );
+    await tester.enterText(
+      find.byType(TextField),
+      '${AppStrings.feedbackAppFailurePrefill('cv_preview', 'pdf_share_failed')}'
+      'Nothing happened',
+    );
+    await tester.pump();
+    await tester.tap(find.text(AppStrings.feedbackSend));
+    await tester.pumpAndSettle();
+    expect(repository.sent.single['category'], 'bug');
   });
 }

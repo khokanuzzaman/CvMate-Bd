@@ -17,12 +17,14 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/first_export_ask_card.dart';
 import 'package:careermatebd/features/feedback/presentation/widgets/message_developer_link.dart';
 import 'package:careermatebd/features/feedback/presentation/widgets/next_feature_survey_sheet.dart';
 import 'package:careermatebd/features/guidance/domain/getting_started.dart';
 import 'package:careermatebd/features/guidance/presentation/controllers/getting_started_provider.dart';
 import 'package:careermatebd/features/guidance/presentation/widgets/getting_started_card.dart';
 import 'package:careermatebd/features/home/presentation/controllers/home_greeting_provider.dart';
+import 'package:careermatebd/features/whats_new/presentation/widgets/whats_new_prompt.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -93,11 +95,13 @@ class HomeScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const NextFeatureSurveyPrompt(),
+              const WhatsNewPrompt(),
               _HomeHeader(
                 greeting: ref.watch(homeGreetingProvider),
                 initial: avatarInitial,
                 onProfileTap: () => context.push(RouteNames.profilePath),
               ),
+              const FirstExportAskCard(),
               if (gettingStarted != null) ...[
                 const SizedBox(height: AppSpacing.s20),
                 GettingStartedCard(

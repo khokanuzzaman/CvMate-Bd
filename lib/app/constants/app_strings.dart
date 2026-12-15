@@ -1274,13 +1274,27 @@ abstract final class AppStrings {
   // The ways into the feedback form (Profile, Home, More settings).
   static const String messageDeveloper = 'Message the developer';
   static const String messageDeveloperNote =
-      'Found a problem or have an idea? Write here — it comes straight to me, '
-      'and I read every message.';
+      'Stuck, or missing something? Message me — I read every message.';
+  // The Profile card; the avatar shows the initial until a photo is added.
+  static const String developerInitial = 'K';
+  static const String developerCardTitle = "Hi, I'm Khokan — I build CvMate";
   static const String homeMessageDeveloper =
       'Got a problem or an idea? Tell the developer →';
+  // Home, once, after the first successful export.
+  static const String firstExportAskTitle =
+      'Your first CV is ready 🎉 What would make CvMate better for you?';
+  static const String firstExportAskTellMe = 'Tell me';
+  static const String firstExportAskClose = 'Close';
+  // Onboarding start screen footnote.
+  static const String onboardingDeveloperNote =
+      'Built by one developer in Dhaka. Tell me what you need anytime from '
+      'Profile.';
+  // After an update, once, when the version has release notes.
+  static const String whatsNewTitle = 'You asked, we built';
+  static const String whatsNewDone = 'Got it';
   static const String feedbackTitle = messageDeveloper;
   static const String feedbackIntro =
-      'This goes directly to the developer of CvMate. Tell us what went wrong '
+      'This goes directly to the developer of CvMate. Tell me what went wrong '
       "or what you'd like to see.";
   static const String feedbackCategoryLabel = 'What is it about?';
   static const String feedbackCategoryProblem = 'Problem';
@@ -1300,13 +1314,16 @@ abstract final class AppStrings {
   static const String feedbackSending = 'Sending…';
   static const String feedbackSendFailed =
       'Could not send your message. Please try again.';
-  static const String feedbackThanksTitle = 'Thank you!';
+  static const String feedbackThanksTitle = 'Got it — thanks!';
   static const String feedbackThanksBody =
-      'Your message reached us. It helps make CvMate better.';
+      "If you allowed replies, I'll write back by email.";
   static const String feedbackDone = 'Done';
   // Under an AI error; opens the form with the action and error code.
-  static const String aiFailureTellUs = 'Something went wrong? Tell us';
-  static const String aiFailureTellUsShort = 'Tell us';
+  static const String aiFailureTellUs = 'Tell me what happened';
+  static const String aiFailureTellUsShort = 'Tell me';
   static String feedbackAiFailurePrefill(String action, String code) =>
       'AI action: $action\nError code: $code\n\nWhat happened: ';
+  // After an export, PDF, share or save failure; no CV text.
+  static String feedbackAppFailurePrefill(String screen, String code) =>
+      'Screen: $screen\nError code: $code\n\nWhat happened: ';
 }

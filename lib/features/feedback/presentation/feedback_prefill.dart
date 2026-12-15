@@ -1,6 +1,7 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/shared/services/ai/last_ai_failure.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
+import 'package:careermatebd/shared/services/feedback/app_failure_report.dart';
 
 /// What the feedback form starts with when opened from somewhere specific.
 class FeedbackPrefill {
@@ -20,6 +21,18 @@ class FeedbackPrefill {
     ),
     entry: FeedbackEntry.aiError,
   );
+
+  /// After an export, PDF, share or save failure: a bug report with the
+  /// screen and the error code.
+  factory FeedbackPrefill.appFailure(AppFailureReport failure) =>
+      FeedbackPrefill(
+        category: FeedbackCategory.bug,
+        message: AppStrings.feedbackAppFailurePrefill(
+          failure.screen.wire,
+          failure.code,
+        ),
+        entry: FeedbackEntry.appError,
+      );
 
   final FeedbackCategory category;
   final String message;

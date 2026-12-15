@@ -120,6 +120,11 @@ class _OnboardingStartScreenState extends ConsumerState<OnboardingStartScreen> {
                     ),
                   ),
                 ],
+                const SizedBox(height: AppSpacing.s16),
+                Text(
+                  AppStrings.onboardingDeveloperNote,
+                  style: AppTextStyles.bodySm.copyWith(color: AppColors.muted2),
+                ),
               ],
             ),
           );
