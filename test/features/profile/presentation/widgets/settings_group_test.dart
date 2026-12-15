@@ -45,8 +45,8 @@ void main() {
     expect(_centerY(tester, find.byIcon(Icons.open_in_new_rounded)), rowCenter);
   });
 
-  testWidgets('rows are the same height with or without a trailing or icon; '
-      'a subtitle row keeps the same padding', (tester) async {
+  testWidgets('every row is 62 px: with or without a subtitle, trailing or '
+      'icon', (tester) async {
     await _pump(tester, [
       const SettingsRow(key: Key('none'), label: 'Restore purchases'),
       const SettingsRow(
@@ -72,21 +72,17 @@ void main() {
         tester.getTopLeft(find.text(label)).dy -
         tester.getTopLeft(find.byKey(Key(key))).dy;
 
-    expect(height('none'), SettingsRow.minHeight);
-    expect(height('chevron'), SettingsRow.minHeight);
-    expect(height('icon'), SettingsRow.minHeight);
-    // Label centred in the plain row; the subtitle row grows by its own line
-    // and keeps the same 12 px above and below.
+    expect(SettingsRow.minHeight, 62);
+    for (final key in ['none', 'chevron', 'icon', 'subtitle']) {
+      expect(height(key), 62, reason: key);
+    }
+    // One-line rows keep the label centred; the subtitle row keeps 12 px of
+    // padding above its label.
     expect(
       _centerY(tester, find.text('Restore purchases')),
       _centerY(tester, find.byKey(const Key('none'))),
     );
     expect(labelTop('subtitle', 'Cloud backup'), 12);
-    final subtitleBottom = tester.getBottomLeft(find.text('CVs backed up')).dy;
-    expect(
-      tester.getBottomLeft(find.byKey(const Key('subtitle'))).dy,
-      subtitleBottom + 12,
-    );
   });
 
   testWidgets('large text: trailing drops below the label, lined up with it', (
