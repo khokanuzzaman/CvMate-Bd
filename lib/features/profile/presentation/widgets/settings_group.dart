@@ -63,7 +63,9 @@ class SettingsRow extends StatelessWidget {
   final bool enabled;
   final bool destructive;
 
-  static const double minHeight = 52;
+  /// Every row is at least this tall, so a one-line row matches a row with
+  /// a one-line subtitle (12 + 19 + 2 + 17 + 12).
+  static const double minHeight = 62;
   static const double _iconSize = 20;
   static const double _gap = AppSpacing.s12;
 
