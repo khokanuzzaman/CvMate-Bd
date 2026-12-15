@@ -8,6 +8,7 @@ import 'package:careermatebd/shared/services/entitlement/ai_entitlement_reposito
 import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
 import 'package:careermatebd/shared/services/review/review_prompt_store.dart';
 import 'package:careermatebd/shared/services/survey/next_feature_survey_store.dart';
+import 'package:careermatebd/shared/services/whats_new/whats_new_store.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -38,6 +39,7 @@ Future<void> main() async {
   await HiveReviewPromptStore.openBox();
   await HivePaywallExitStore.openBox();
   await HiveGuidanceStore.openBox();
+  await HiveWhatsNewStore.openBox();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await activateAppCheck();

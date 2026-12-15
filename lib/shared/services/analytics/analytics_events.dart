@@ -159,18 +159,24 @@ class AnalyticsEvent {
   factory AnalyticsEvent.reviewPromptRequested(ReviewTrigger trigger) =>
       AnalyticsEvent._('review_prompt_requested', {'trigger': trigger.wire});
 
-  static const feedbackOpen = AnalyticsEvent._('feedback_open');
+  /// [entry] is null only when the form opens without one (a deep link).
+  factory AnalyticsEvent.feedbackOpen(FeedbackEntry? entry) =>
+      AnalyticsEvent._('feedback_open', {'entry': ?entry?.wire});
 
   factory AnalyticsEvent.nextFeatureVote(NextFeatureChoice choice) =>
       AnalyticsEvent._('next_feature_vote', {'choice': choice.wire});
 
   factory AnalyticsEvent.feedbackSent(
-    FeedbackCategory category, {
+    FeedbackCategory type, {
     required bool diagnostics,
   }) => AnalyticsEvent._('feedback_sent', {
-    'category': category.wire,
+    'type': type.wire,
     'diagnostics': YesNo.of(diagnostics).wire,
   });
+
+  /// [version]: the app version as a number (`1.2.3` is 10203).
+  factory AnalyticsEvent.whatsNewShown(int version) =>
+      AnalyticsEvent._('whats_new_shown', {'version': version});
 
   factory AnalyticsEvent.accountDeleteStart(AccountKind account) =>
       AnalyticsEvent._('account_delete_start', {'account': account.wire});
@@ -258,12 +264,13 @@ abstract final class AnalyticsSchema {
       'gate': _wires(ExportGate.values),
     },
     'review_prompt_requested': {'trigger': _wires(ReviewTrigger.values)},
-    'feedback_open': {},
+    'feedback_open': {'entry': _wires(FeedbackEntry.values)},
     'next_feature_vote': {'choice': _wires(NextFeatureChoice.values)},
     'feedback_sent': {
-      'category': _wires(FeedbackCategory.values),
+      'type': _wires(FeedbackCategory.values),
       'diagnostics': _wires(YesNo.values),
     },
+    'whats_new_shown': {'version': (0, 999999)},
     'account_delete_start': {'account': _wires(AccountKind.values)},
     'account_delete_result': {
       'account': _wires(AccountKind.values),

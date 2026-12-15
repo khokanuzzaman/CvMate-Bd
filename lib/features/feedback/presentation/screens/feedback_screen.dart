@@ -11,19 +11,29 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// Settings > Report a problem / Send feedback. [prefill] when opened from
-/// a specific place (e.g. "Something went wrong? Tell us" after an AI error).
+/// "Message the developer": the feedback form. Opened from [entry]
+/// (Profile, Home, More settings…), or with a [prefill] from a specific place
+/// (e.g. "Something went wrong? Tell us" after an AI error).
 class FeedbackScreen extends ConsumerStatefulWidget {
-  const FeedbackScreen({super.key, this.prefill});
+  const FeedbackScreen({super.key, this.prefill, this.entry});
+
+  /// The route's `extra`: a [FeedbackPrefill], a [FeedbackEntry] or nothing.
+  factory FeedbackScreen.fromExtra(Object? extra) => switch (extra) {
+    final FeedbackPrefill prefill => FeedbackScreen(prefill: prefill),
+    final FeedbackEntry entry => FeedbackScreen(entry: entry),
+    _ => const FeedbackScreen(),
+  };
 
   final FeedbackPrefill? prefill;
+  final FeedbackEntry? entry;
 
+  /// Plain words on the chips ([feedbackChoices]).
   static String categoryLabel(FeedbackCategory category) => switch (category) {
-    FeedbackCategory.bug => AppStrings.feedbackCategoryBug,
-    FeedbackCategory.aiResult => AppStrings.feedbackCategoryAi,
-    FeedbackCategory.payment => AppStrings.feedbackCategoryPayment,
-    FeedbackCategory.featureIdea => AppStrings.feedbackCategoryFeatureIdea,
+    FeedbackCategory.featureIdea => AppStrings.feedbackCategoryIdea,
     FeedbackCategory.other => AppStrings.feedbackCategoryOther,
+    FeedbackCategory.bug ||
+    FeedbackCategory.aiResult ||
+    FeedbackCategory.payment => AppStrings.feedbackCategoryProblem,
   };
 
   @override
@@ -38,13 +48,14 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.prefill case final prefill?) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          ref.read(feedbackControllerProvider.notifier).applyPrefill(prefill);
-        }
-      });
-    }
+    final prefill = widget.prefill;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        ref
+            .read(feedbackControllerProvider.notifier)
+            .opened(prefill?.entry ?? widget.entry, prefill: prefill);
+      }
+    });
   }
 
   @override
@@ -102,10 +113,10 @@ class _Form extends ConsumerWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final category in FeedbackCategory.values)
+            for (final category in feedbackChoices)
               ChoiceChip(
                 label: Text(FeedbackScreen.categoryLabel(category)),
-                selected: state.category == category,
+                selected: state.choice == category,
                 onSelected: sending
                     ? null
                     : (_) => controller.selectCategory(category),

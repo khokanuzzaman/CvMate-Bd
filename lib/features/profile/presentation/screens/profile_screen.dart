@@ -9,6 +9,7 @@ import 'package:careermatebd/core/widgets/section_label.dart';
 import 'package:careermatebd/features/auth/presentation/controllers/auth_session_provider.dart';
 import 'package:careermatebd/features/auth/presentation/controllers/logout_controller.dart';
 import 'package:careermatebd/features/cv_builder/data/cv_cloud_sync.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/message_developer_card.dart';
 import 'package:careermatebd/features/profile/presentation/controllers/profile_providers.dart';
 import 'package:careermatebd/features/profile/presentation/widgets/go_pro_banner.dart';
 import 'package:careermatebd/features/profile/presentation/widgets/profile_account_card.dart';
@@ -57,6 +58,9 @@ class ProfileScreen extends ConsumerWidget {
                     context.push('${RouteNames.paywallPath}?source=profile'),
               ),
             ],
+            // Under Go Pro, or under the account card for Pro users.
+            const SizedBox(height: AppSpacing.s14),
+            const MessageDeveloperCard(),
             const SizedBox(height: AppSpacing.s20),
             const SectionLabel(AppStrings.profileAccount),
             const SizedBox(height: AppSpacing.s8),

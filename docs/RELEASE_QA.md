@@ -147,7 +147,7 @@ Also check:
 
 ## 9. Feedback
 
-Settings > **Report a problem / Send feedback**:
+Profile, Home or More settings > **Message the developer**:
 
 - [ ] Send is disabled until you pick a category and write a message.
 - [ ] Send with **Attach diagnostics** off and **reply** off. The thank-you

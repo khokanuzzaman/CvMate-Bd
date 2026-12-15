@@ -12,6 +12,9 @@ String placeholderFor(String path) => 'page:$path';
 /// `uri:/paywall?source=profile`.
 String uriTextFor(String uri) => 'uri:$uri';
 
+/// Text a placeholder shows for the `extra` it was opened with, if any.
+String extraTextFor(Object extra) => 'extra:$extra';
+
 /// A container and router pumped by [pumpRoutedScreen].
 class RoutedScreen {
   RoutedScreen(this.container, this.router);
@@ -55,6 +58,7 @@ Future<RoutedScreen> pumpRoutedScreen(
     RouteNames.interviewPrepPath,
     RouteNames.tailoringPath,
     RouteNames.paywallPath,
+    RouteNames.feedbackPath,
   ];
 
   final pages = <String, GoRouterWidgetBuilder>{
@@ -66,6 +70,7 @@ Future<RoutedScreen> pumpRoutedScreen(
             children: [
               Text(placeholderFor(known)),
               Text(uriTextFor(state.uri.toString())),
+              if (state.extra case final extra?) Text(extraTextFor(extra)),
             ],
           ),
         ),

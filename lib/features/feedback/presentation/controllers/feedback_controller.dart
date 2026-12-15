@@ -33,6 +33,14 @@ class FeedbackState {
   final FeedbackPhase phase;
   final String? errorMessage;
 
+  /// The chip shown as selected. An AI-result or payment report (prefilled
+  /// after an AI error) shows as a Problem but keeps its own server type.
+  FeedbackCategory? get choice => switch (category) {
+    FeedbackCategory.aiResult ||
+    FeedbackCategory.payment => FeedbackCategory.bug,
+    final other => other,
+  };
+
   bool get canSend =>
       phase == FeedbackPhase.editing &&
       category != null &&
@@ -58,6 +66,13 @@ class FeedbackState {
   }
 }
 
+/// The form's chips, in order: Problem, Idea, Other.
+const List<FeedbackCategory> feedbackChoices = [
+  FeedbackCategory.bug,
+  FeedbackCategory.featureIdea,
+  FeedbackCategory.other,
+];
+
 /// Whether "You may reply to me" can be offered: signed in with an email
 /// (guests have no email to reply to).
 final feedbackCanReplyProvider = Provider.autoDispose<bool>((ref) {
@@ -70,21 +85,26 @@ final feedbackControllerProvider =
       FeedbackController.new,
     );
 
-/// Settings > Report a problem / Send feedback.
+/// "Message the developer": the feedback form.
 class FeedbackController extends Notifier<FeedbackState> {
   @override
-  FeedbackState build() {
-    unawaited(
-      ref.read(analyticsServiceProvider).log(AnalyticsEvent.feedbackOpen),
-    );
-    return const FeedbackState();
-  }
+  FeedbackState build() => const FeedbackState();
 
-  /// Opened from a specific place (e.g. after an AI error).
-  void applyPrefill(FeedbackPrefill prefill) => state = state.copyWith(
-    category: prefill.category,
-    message: prefill.message,
-  );
+  /// The form opened from [entry] (null for a deep link); [prefill] when
+  /// opened from a specific place (e.g. after an AI error).
+  void opened(FeedbackEntry? entry, {FeedbackPrefill? prefill}) {
+    unawaited(
+      ref
+          .read(analyticsServiceProvider)
+          .log(AnalyticsEvent.feedbackOpen(entry)),
+    );
+    if (prefill != null) {
+      state = state.copyWith(
+        category: prefill.category,
+        message: prefill.message,
+      );
+    }
+  }
 
   void selectCategory(FeedbackCategory category) =>
       state = state.copyWith(category: category);

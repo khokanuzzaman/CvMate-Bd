@@ -6,6 +6,7 @@ import 'package:careermatebd/features/auth/data/repositories/firebase_auth_repos
 import 'package:careermatebd/features/profile/presentation/screens/profile_screen.dart';
 import 'package:careermatebd/features/settings/data/repositories/settings_repository_impl.dart';
 import 'package:careermatebd/features/settings/presentation/controllers/settings_overview_controller.dart';
+import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:careermatebd/shared/services/entitlement/ai_entitlement.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_store.dart';
 import 'package:careermatebd/shared/services/links/url_opener.dart';
@@ -165,6 +166,38 @@ void main() {
         find.text(placeholderFor(RouteNames.registerPath)),
         findsOneWidget,
       );
+    });
+  });
+
+  group('Message the developer', () {
+    double top(WidgetTester tester, String text) =>
+        tester.getTopLeft(find.text(text)).dy;
+
+    testWidgets('sits right under Go Pro and opens the form, tagged with '
+        'its entry', (tester) async {
+      await _open(tester);
+
+      expect(find.text(AppStrings.messageDeveloperNote), findsOneWidget);
+      expect(find.text(AppStrings.developerInitial), findsOneWidget);
+      final row = top(tester, AppStrings.developerCardTitle);
+      expect(row, greaterThan(top(tester, AppStrings.goProTitle)));
+      expect(row, lessThan(top(tester, AppStrings.profileCloudBackup)));
+
+      await _tap(tester, find.text(AppStrings.developerCardTitle));
+
+      expect(
+        find.text(placeholderFor(RouteNames.feedbackPath)),
+        findsOneWidget,
+      );
+      expect(find.text(extraTextFor(FeedbackEntry.profile)), findsOneWidget);
+    });
+
+    testWidgets('a Pro user has it under the account card', (tester) async {
+      await _open(tester, plan: proEntitlement);
+
+      final row = top(tester, AppStrings.developerCardTitle);
+      expect(row, greaterThan(top(tester, AppStrings.planPro)));
+      expect(row, lessThan(top(tester, AppStrings.profileCloudBackup)));
     });
   });
 

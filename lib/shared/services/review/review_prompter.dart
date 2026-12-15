@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:careermatebd/app/constants/app_links.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
+import 'package:careermatebd/shared/services/review/prompt_session.dart';
 import 'package:careermatebd/shared/services/review/review_prompt_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_review/in_app_review.dart';
@@ -42,13 +43,16 @@ final reviewPrompterProvider = Provider<ReviewPrompter>((ref) {
     store: ref.watch(reviewPromptStoreProvider),
     platform: ref.watch(reviewPlatformProvider),
     analytics: ref.watch(analyticsServiceProvider),
+    session: ref.watch(promptSessionProvider),
   );
 });
 
 /// When CvMate asks for a rating. Only at success moments (the 2nd and later
 /// successful export, or applying an AI result to a CV), at most once every
 /// [minGap], never in the first launch, never in a launch that had an error
-/// ([recordError]) and never within [quietAfterSetback] of the paywall.
+/// ([recordError]), never within [quietAfterSetback] of the paywall and
+/// never in a launch that showed the satisfaction prompt or the Home
+/// "What would make CvMate better?" card ([PromptSession]).
 /// Everyone is asked the same way: there is no "Do you like CvMate?"
 /// pre-question (no review gating).
 class ReviewPrompter {
@@ -56,14 +60,17 @@ class ReviewPrompter {
     required this.store,
     required this.platform,
     required this.analytics,
+    PromptSession? session,
     DateTime Function()? now,
     this.minGap = const Duration(days: 60),
     this.quietAfterSetback = const Duration(minutes: 10),
-  }) : _now = now ?? DateTime.now;
+  }) : session = session ?? PromptSession(),
+       _now = now ?? DateTime.now;
 
   final ReviewPromptStore store;
   final ReviewPlatform platform;
   final AnalyticsService analytics;
+  final PromptSession session;
   final DateTime Function() _now;
   final Duration minGap;
   final Duration quietAfterSetback;
@@ -128,7 +135,10 @@ class ReviewPrompter {
 
   Future<bool> _allowed(ReviewPromptRecord record) async {
     final now = _now();
-    if (record.launches < 2 || _hadError) {
+    if (record.launches < 2 ||
+        _hadError ||
+        session.has(PromptKind.csat) ||
+        session.has(PromptKind.feedbackAsk)) {
       return false;
     }
     final last = record.lastRequestedAt;
@@ -150,6 +160,7 @@ class ReviewPrompter {
         return;
       }
       await store.save(record.copyWith(lastRequestedAt: _now()));
+      session.recordShown(PromptKind.rating);
       unawaited(analytics.log(AnalyticsEvent.reviewPromptRequested(trigger)));
       await platform.requestReview();
     } catch (_) {

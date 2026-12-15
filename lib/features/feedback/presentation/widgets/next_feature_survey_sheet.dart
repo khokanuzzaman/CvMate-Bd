@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:careermatebd/shared/services/review/prompt_session.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_radii.dart';
@@ -32,7 +33,16 @@ class _NextFeatureSurveyPromptState
 
   Future<void> _maybeAsk() async {
     final survey = ref.read(nextFeatureSurveyProvider);
-    if (!mounted || !await survey.claimTurn() || !mounted) {
+    // Not in a launch that already showed a prompt (it stays due). The
+    // claim comes after the due check, so a prompt that appeared meanwhile
+    // wins and the survey waits for another launch.
+    if (ref.read(promptSessionProvider).anyShown ||
+        !mounted ||
+        !await survey.isDue() ||
+        !mounted ||
+        !ref.read(promptSessionProvider).claim(PromptKind.nextFeatureSurvey) ||
+        !await survey.markShown() ||
+        !mounted) {
       return;
     }
     final answer = await showModalBottomSheet<NextFeatureAnswer>(

@@ -86,6 +86,8 @@ flutter:
     # Template picker thumbnails, drawn from the real PDF builder
     # (test/qa/template_thumbnails_test.dart).
     - assets/templates/
+    # "What's new" bullets per app version (lib/shared/services/whats_new/).
+    - assets/release_notes.json
 
   # Noto Sans Bengali (SIL OFL, see assets/fonts/README.md): fallback for ৳ and
   # Bangla text, used via AppTextStyles.bengaliFallback.
