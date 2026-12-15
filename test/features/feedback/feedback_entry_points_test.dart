@@ -56,7 +56,7 @@ void main() {
   });
 
   testWidgets('the form says who reads it, logs its entry, and sends Idea as '
-      'feature_idea', (tester) async {
+      'feature_request', (tester) async {
     final repository = _FakeFeedbackRepository();
     final analytics = RecordingAnalytics();
     await pumpRoutedScreen(
@@ -89,6 +89,6 @@ void main() {
     await tester.tap(find.text(AppStrings.feedbackSend));
     await tester.pumpAndSettle();
 
-    expect(repository.sent.single['category'], 'feature_idea');
+    expect(repository.sent.single['category'], 'feature_request');
   });
 }

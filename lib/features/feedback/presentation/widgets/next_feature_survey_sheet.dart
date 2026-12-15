@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:careermatebd/shared/services/review/prompt_session.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_radii.dart';
@@ -32,9 +33,14 @@ class _NextFeatureSurveyPromptState
 
   Future<void> _maybeAsk() async {
     final survey = ref.read(nextFeatureSurveyProvider);
-    if (!mounted || !await survey.claimTurn() || !mounted) {
+    // Not in a launch that already showed a prompt (it stays due).
+    if (ref.read(promptSessionProvider).anyShown ||
+        !mounted ||
+        !await survey.claimTurn() ||
+        !mounted) {
       return;
     }
+    ref.read(promptSessionProvider).recordShown(PromptKind.nextFeatureSurvey);
     final answer = await showModalBottomSheet<NextFeatureAnswer>(
       context: context,
       backgroundColor: AppColors.surface,

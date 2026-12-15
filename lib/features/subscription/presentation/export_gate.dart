@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:careermatebd/app/router/route_names.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/app_failure_feedback.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:careermatebd/shared/services/crash/crash_reporter.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_service.dart';
+import 'package:careermatebd/shared/services/feedback/app_failure_report.dart';
 import 'package:careermatebd/shared/services/guidance/guidance_controller.dart';
 import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
+import 'package:careermatebd/shared/services/review/csat_prompter.dart';
 import 'package:careermatebd/shared/services/review/review_prompter.dart';
 import 'package:careermatebd/shared/services/survey/next_feature_survey_store.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +28,9 @@ import 'package:go_router/go_router.dart';
 /// Analytics: `export_start`, then `export_result` with the gate that let it
 /// through. A success may ask for a rating (after a share, only at the next
 /// success: the share sheet may still be open); a failure is a setback and a
-/// non-fatal (code only).
+/// non-fatal (code only), and its message offers "Tell us" (a bug report
+/// with the screen and error code). From the 3rd success on, the
+/// satisfaction prompt may become due ([CsatPrompter]).
 ///
 /// The user's first successful export ever runs [onFirstExport] (the "Your
 /// CV is ready" sheet) when given. That export never asks for a rating
@@ -85,9 +90,20 @@ Future<void> runGatedExport({
     if (!context.mounted) {
       return;
     }
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('PDF export failed. $error')));
+    showAppFailureSnackBar(
+      context,
+      'PDF export failed. $error',
+      AppFailureReport(
+        screen: switch (source) {
+          ExportSource.cvPreview => FailureScreen.cvPreview,
+          ExportSource.tailoring => FailureScreen.tailoring,
+        },
+        code: switch (format) {
+          ExportFormat.share => AppFailureCodes.pdfShareFailed,
+          ExportFormat.print => AppFailureCodes.pdfPrintFailed,
+        },
+      ),
+    );
     return;
   }
 
@@ -114,6 +130,7 @@ Future<void> runGatedExport({
   unawaited(
     recordExportForNextFeatureSurvey(ref.read(nextFeatureSurveyStoreProvider)),
   );
+  unawaited(ref.read(csatPrompterProvider).onExportSucceeded());
   if (showFirstExport && context.mounted) {
     await onFirstExport();
   }

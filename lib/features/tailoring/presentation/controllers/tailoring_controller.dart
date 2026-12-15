@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:careermatebd/shared/services/feedback/app_failure_report.dart';
 import 'package:careermatebd/core/errors/failure.dart';
 import 'package:careermatebd/core/utils/skill_list_text.dart';
 import 'package:careermatebd/features/ats_checker/presentation/controllers/ats_checker_controller.dart';
@@ -306,7 +307,10 @@ class TailoringController extends Notifier<TailoringState> {
       unawaited(ref.read(reviewPrompterProvider).onAiResultApplied());
       return saved;
     } catch (_) {
-      _fail('Could not save the tailored CV. Please try again.');
+      _fail(
+        'Could not save the tailored CV. Please try again.',
+        code: AppFailureCodes.saveFailed,
+      );
       return null;
     }
   }
@@ -324,8 +328,8 @@ class TailoringController extends Notifier<TailoringState> {
     );
   }
 
-  void _fail(String message) {
-    state = state.copyWith(failure: Failure(message));
+  void _fail(String message, {String? code}) {
+    state = state.copyWith(failure: Failure(message, code: code));
   }
 
   CvProfile _applyTailoring(CvProfile cv, TailoringResult result) {

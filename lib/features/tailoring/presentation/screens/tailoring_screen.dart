@@ -1,3 +1,5 @@
+import 'package:careermatebd/features/feedback/presentation/widgets/app_failure_feedback.dart';
+import 'package:careermatebd/shared/services/feedback/app_failure_report.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
@@ -75,6 +77,17 @@ class _TailoringScreenState extends ConsumerState<TailoringScreen> {
     ref.listen<TailoringState>(tailoringControllerProvider, (previous, next) {
       final message = next.failure?.message;
       if (message != null && message != previous?.failure?.message) {
+        if (next.failure?.code == AppFailureCodes.saveFailed) {
+          showAppFailureSnackBar(
+            context,
+            message,
+            const AppFailureReport(
+              screen: FailureScreen.tailoring,
+              code: AppFailureCodes.saveFailed,
+            ),
+          );
+          return;
+        }
         final aiFailure = ref.read(lastAiFailureProvider);
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()

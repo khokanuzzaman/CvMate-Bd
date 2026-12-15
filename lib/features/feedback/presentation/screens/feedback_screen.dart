@@ -29,8 +29,10 @@ class FeedbackScreen extends ConsumerStatefulWidget {
 
   /// Plain words on the chips ([feedbackChoices]).
   static String categoryLabel(FeedbackCategory category) => switch (category) {
-    FeedbackCategory.featureIdea => AppStrings.feedbackCategoryIdea,
-    FeedbackCategory.other => AppStrings.feedbackCategoryOther,
+    FeedbackCategory.featureIdea ||
+    FeedbackCategory.featureRequest => AppStrings.feedbackCategoryIdea,
+    FeedbackCategory.other ||
+    FeedbackCategory.feedback => AppStrings.feedbackCategoryOther,
     FeedbackCategory.bug ||
     FeedbackCategory.aiResult ||
     FeedbackCategory.payment => AppStrings.feedbackCategoryProblem,

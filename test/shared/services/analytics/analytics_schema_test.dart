@@ -94,6 +94,8 @@ List<AnalyticsEvent> _everyEvent() => [
   for (final category in FeedbackCategory.values)
     for (final diagnostics in [true, false])
       AnalyticsEvent.feedbackSent(category, diagnostics: diagnostics),
+  for (var score = 1; score <= 5; score++) AnalyticsEvent.csatSubmitted(score),
+  for (final on in [true, false]) AnalyticsEvent.featureVote(42, on: on),
   for (final choice in NextFeatureChoice.values)
     AnalyticsEvent.nextFeatureVote(choice),
   for (final account in AccountKind.values) ...[

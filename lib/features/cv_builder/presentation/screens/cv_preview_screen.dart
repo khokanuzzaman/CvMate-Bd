@@ -1,3 +1,6 @@
+import 'package:careermatebd/features/feedback/presentation/widgets/app_failure_feedback.dart';
+import 'package:careermatebd/shared/services/feedback/app_failure_report.dart';
+import 'package:careermatebd/shared/services/review/prompt_session.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
@@ -180,9 +183,14 @@ class CvPreviewScreen extends ConsumerWidget {
 
     final state = ref.read(cvBuilderControllerProvider);
     if (state.errorMessage != null) {
-      ScaffoldMessenger.of(
+      showAppFailureSnackBar(
         context,
-      ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
+        state.errorMessage!,
+        const AppFailureReport(
+          screen: FailureScreen.cvPreview,
+          code: AppFailureCodes.saveFailed,
+        ),
+      );
       return;
     }
 
@@ -200,6 +208,7 @@ class CvPreviewScreen extends ConsumerWidget {
       },
       cvId: profile.id,
       onFirstExport: () async {
+        ref.read(promptSessionProvider).recordShown(PromptKind.firstExport);
         final choice = await showFirstExportSheet(context);
         if (!context.mounted) {
           return;

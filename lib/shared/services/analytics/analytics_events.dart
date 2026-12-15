@@ -167,12 +167,24 @@ class AnalyticsEvent {
       AnalyticsEvent._('next_feature_vote', {'choice': choice.wire});
 
   factory AnalyticsEvent.feedbackSent(
-    FeedbackCategory category, {
+    FeedbackCategory type, {
     required bool diagnostics,
   }) => AnalyticsEvent._('feedback_sent', {
-    'category': category.wire,
+    'type': type.wire,
     'diagnostics': YesNo.of(diagnostics).wire,
   });
+
+  /// [score]: 1-5, the one-question satisfaction prompt.
+  factory AnalyticsEvent.csatSubmitted(int score) =>
+      AnalyticsEvent._('csat_submitted', {'score': score});
+
+  /// [featureId]: the server's id of a listed feature; [on]: voted (true)
+  /// or took the vote back.
+  factory AnalyticsEvent.featureVote(int featureId, {required bool on}) =>
+      AnalyticsEvent._('feature_vote', {
+        'feature_id': featureId,
+        'on': YesNo.of(on).wire,
+      });
 
   factory AnalyticsEvent.accountDeleteStart(AccountKind account) =>
       AnalyticsEvent._('account_delete_start', {'account': account.wire});
@@ -263,9 +275,11 @@ abstract final class AnalyticsSchema {
     'feedback_open': {'entry': _wires(FeedbackEntry.values)},
     'next_feature_vote': {'choice': _wires(NextFeatureChoice.values)},
     'feedback_sent': {
-      'category': _wires(FeedbackCategory.values),
+      'type': _wires(FeedbackCategory.values),
       'diagnostics': _wires(YesNo.values),
     },
+    'csat_submitted': {'score': (1, 5)},
+    'feature_vote': {'feature_id': (1, 1000000), 'on': _wires(YesNo.values)},
     'account_delete_start': {'account': _wires(AccountKind.values)},
     'account_delete_result': {
       'account': _wires(AccountKind.values),

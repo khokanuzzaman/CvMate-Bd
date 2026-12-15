@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:careermatebd/features/feedback/presentation/widgets/app_failure_feedback.dart';
+import 'package:careermatebd/shared/services/feedback/app_failure_report.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
@@ -415,7 +417,14 @@ class _CvBuilderScreenState extends ConsumerState<CvBuilderScreen>
 
     final error = ref.read(cvBuilderControllerProvider).errorMessage;
     if (error != null) {
-      _showMessage(error);
+      showAppFailureSnackBar(
+        context,
+        error,
+        const AppFailureReport(
+          screen: FailureScreen.cvBuilder,
+          code: AppFailureCodes.saveFailed,
+        ),
+      );
       return;
     }
 
