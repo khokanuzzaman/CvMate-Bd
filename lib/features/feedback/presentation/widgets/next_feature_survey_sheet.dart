@@ -33,14 +33,18 @@ class _NextFeatureSurveyPromptState
 
   Future<void> _maybeAsk() async {
     final survey = ref.read(nextFeatureSurveyProvider);
-    // Not in a launch that already showed a prompt (it stays due).
+    // Not in a launch that already showed a prompt (it stays due). The
+    // claim comes after the due check, so a prompt that appeared meanwhile
+    // wins and the survey waits for another launch.
     if (ref.read(promptSessionProvider).anyShown ||
         !mounted ||
-        !await survey.claimTurn() ||
+        !await survey.isDue() ||
+        !mounted ||
+        !ref.read(promptSessionProvider).claim(PromptKind.nextFeatureSurvey) ||
+        !await survey.markShown() ||
         !mounted) {
       return;
     }
-    ref.read(promptSessionProvider).recordShown(PromptKind.nextFeatureSurvey);
     final answer = await showModalBottomSheet<NextFeatureAnswer>(
       context: context,
       backgroundColor: AppColors.surface,

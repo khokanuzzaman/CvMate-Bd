@@ -35,7 +35,11 @@ class NextFeatureSurvey {
   final DateTime Function() _now;
 
   /// True once, when the survey is due; it is then marked as shown.
-  Future<bool> claimTurn() async {
+  Future<bool> claimTurn() async => await isDue() && await markShown();
+
+  /// Whether the survey is due now. Changes nothing but the first check's
+  /// date.
+  Future<bool> isDue() async {
     try {
       var record = await store.load();
       if (record == null || record.shown) {
@@ -49,7 +53,17 @@ class NextFeatureSurvey {
       final due =
           record.exports >= exportsBeforeAsking ||
           now.difference(record.firstSeenAt!) >= daysBeforeAsking;
-      if (!due) {
+      return due;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Marks the survey as shown (never again). False if that failed.
+  Future<bool> markShown() async {
+    try {
+      final record = await store.load();
+      if (record == null || record.shown) {
         return false;
       }
       await store.save(record.copyWith(shown: true));

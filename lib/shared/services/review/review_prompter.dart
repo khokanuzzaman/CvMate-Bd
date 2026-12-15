@@ -51,7 +51,8 @@ final reviewPrompterProvider = Provider<ReviewPrompter>((ref) {
 /// successful export, or applying an AI result to a CV), at most once every
 /// [minGap], never in the first launch, never in a launch that had an error
 /// ([recordError]), never within [quietAfterSetback] of the paywall and
-/// never in a launch that showed the satisfaction prompt ([PromptSession]).
+/// never in a launch that showed the satisfaction prompt or the Home
+/// "What would make CvMate better?" card ([PromptSession]).
 /// Everyone is asked the same way: there is no "Do you like CvMate?"
 /// pre-question (no review gating).
 class ReviewPrompter {
@@ -134,7 +135,10 @@ class ReviewPrompter {
 
   Future<bool> _allowed(ReviewPromptRecord record) async {
     final now = _now();
-    if (record.launches < 2 || _hadError || session.has(PromptKind.csat)) {
+    if (record.launches < 2 ||
+        _hadError ||
+        session.has(PromptKind.csat) ||
+        session.has(PromptKind.feedbackAsk)) {
       return false;
     }
     final last = record.lastRequestedAt;

@@ -309,9 +309,11 @@ enum FeedbackEntry implements AnalyticsValue {
   /// The feedback form after a low satisfaction score (1-3).
   csat,
 
-  /// "Something went wrong? Tell us" after an export, PDF, share or save
-  /// failure.
-  appError;
+  /// "Tell me" after an export, PDF, share or save failure.
+  appError,
+
+  /// "Tell me" on the Home card after the first successful export.
+  firstExport;
 
   @override
   String get wire => _snake(name);

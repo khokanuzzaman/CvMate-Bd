@@ -5,7 +5,23 @@ final promptSessionProvider = Provider<PromptSession>((ref) {
 });
 
 /// The prompts that ask something of the user, apart from onboarding.
-enum PromptKind { rating, csat, paywallExit, nextFeatureSurvey, firstExport }
+enum PromptKind {
+  rating,
+  csat,
+  paywallExit,
+  nextFeatureSurvey,
+  firstExport,
+
+  /// The Home card asking what would make CvMate better, after the first
+  /// export.
+  feedbackAsk,
+
+  /// The "What's new" sheet after an update.
+  whatsNew,
+
+  /// A CV builder coach mark.
+  coachMark,
+}
 
 /// Which prompts appeared in this app launch, in memory on purpose. Each
 /// records itself ([recordShown]) so the satisfaction prompt never shows in

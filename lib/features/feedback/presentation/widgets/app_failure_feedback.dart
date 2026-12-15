@@ -13,7 +13,7 @@ void openAppFailureFeedback(BuildContext context, AppFailureReport failure) {
   );
 }
 
-/// Shows [message] with a "Tell us" action that opens "Report a bug"
+/// Shows [message] with a "Tell me" action that opens "Report a bug"
 /// prefilled with [failure] (like the link after an AI error).
 void showAppFailureSnackBar(
   BuildContext context,
