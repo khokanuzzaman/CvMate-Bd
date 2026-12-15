@@ -90,7 +90,7 @@ The server stays in **monitor** mode: a missing or bad App Check token is
 logged as `app_check_failed` but the request still goes through.
 
 - [ ] Use the app normally for a few minutes: one AI action, a purchase or
-      Restore, Report a problem.
+      Restore, Message the developer.
 - [ ] Server log: `docker compose logs api --since 30m | grep
       app_check_failed` shows **no** lines for this iPhone. (Lines from the
       simulator without a debug token are expected; check the time.)

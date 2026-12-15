@@ -89,7 +89,8 @@ List<AnalyticsEvent> _everyEvent() => [
       AnalyticsEvent.paywallExitReason(reason, source),
   for (final trigger in ReviewTrigger.values)
     AnalyticsEvent.reviewPromptRequested(trigger),
-  AnalyticsEvent.feedbackOpen,
+  AnalyticsEvent.feedbackOpen(null),
+  for (final entry in FeedbackEntry.values) AnalyticsEvent.feedbackOpen(entry),
   for (final category in FeedbackCategory.values)
     for (final diagnostics in [true, false])
       AnalyticsEvent.feedbackSent(category, diagnostics: diagnostics),
@@ -150,7 +151,7 @@ void main() {
     for (var i = 0; i < 25; i++) {
       await analytics.log(AnalyticsEvent.logout);
     }
-    await analytics.log(AnalyticsEvent.feedbackOpen);
+    await analytics.log(AnalyticsEvent.feedbackOpen(null));
 
     expect(sink.events, isEmpty);
     expect(analytics.recentEventNames, hasLength(20));

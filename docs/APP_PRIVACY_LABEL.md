@@ -27,7 +27,7 @@ than needed to answer the request in real time.
 | **Contact Info → Phone Number** | The CV backup, if the CV contains a phone number. | Yes | App Functionality |
 | **Contact Info → Physical Address** ⚠ | The CV backup, if the user types an address in the CV. | Yes | App Functionality |
 | **User Content → Photos or Videos** | The CV photo, in the backup, only if the user adds one. | Yes | App Functionality |
-| **User Content → Customer Support** | *Report a problem / Send feedback* messages, stored on our server under a hash of the user id. | Yes | Customer Support |
+| **User Content → Customer Support** | *Message the developer* (feedback form) messages, stored on our server under a hash of the user id. | Yes | Customer Support |
 | **User Content → Other User Content** | CV text in the Firestore backup. CV text and job posts sent for AI features. Anthropic keeps these for a limited time for abuse checks. | Yes | App Functionality |
 | **Sensitive Info** ⚠ | Optional CV fields (date of birth, nationality, marital status, religion, gender, passport) are in the CV backup when the user fills them in. They are never sent to the AI. Declare this if any of those fields can hold religion or similar data. | Yes | App Functionality |
 | **Identifiers → User ID** | Firebase uid: sign-in, CV backup, server quota and plan, and the RevenueCat app user id. Crashlytics gets a SHA-256 hash of it. | Yes | App Functionality, Analytics |

@@ -46,7 +46,7 @@ enforces it is in `lib/shared/services/analytics/`:
   - The user id is a SHA-256 hash of the Firebase uid, never the email.
 - **Account deletion** resets the Analytics instance id
   (`resetAnalyticsData`), so the device becomes a new, unlinked user.
-- **"Report a problem" diagnostics** can include the names of the last 20
+- **"Message the developer" diagnostics** can include the names of the last 20
   events, never their parameters. This is only sent when the user ticks
   *Attach diagnostics*.
 
@@ -151,7 +151,7 @@ generated from the ATS check's AI sheet; the builder's are
 | Event | Params | Fires when | Question it answers |
 |---|---|---|---|
 | `review_prompt_requested` | `trigger`: `export` \| `ai_applied` | CvMate asks iOS or Android for the rating sheet. The OS decides whether it actually appears, and does not tell us. | How often do we ask, and after which success? |
-| `feedback_open` | – | *Report a problem* opens | How many people look for help? |
+| `feedback_open` | `entry`: `profile` \| `home` \| `settings` \| `ai_error` \| `how_to_use` (left out for a deep link) | *Message the developer* (the feedback form) opens; `entry` is the way in: the Profile card, the Home link, More settings, "Something went wrong? Tell us" after an AI error, or How to use CvMate | How many people look for help, and which way in do they use? |
 | `feedback_sent` | `category`: `bug` \| `ai_result` \| `payment` \| `feature_idea` \| `other`, `diagnostics`: `yes` \| `no` | Feedback is stored on the server | What do people report most? |
 
 ## Rating rules

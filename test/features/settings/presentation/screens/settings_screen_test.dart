@@ -108,7 +108,7 @@ void main() {
       AppStrings.settingsAtsDisclaimer,
       AppStrings.settingsSectionSupport,
       AppStrings.settingsSupportContact,
-      AppStrings.feedbackEntry,
+      AppStrings.messageDeveloper,
       AppStrings.rateCvMate,
     ]) {
       expect(

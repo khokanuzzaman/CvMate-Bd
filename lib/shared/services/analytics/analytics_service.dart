@@ -16,7 +16,7 @@ final analyticsServiceProvider = Provider<AnalyticsService>((ref) {
 /// - Sends nothing while [enabled] is false: debug builds (unless
 ///   `ANALYTICS_DEBUG=true`) and when "Share usage analytics" is off.
 /// - Keeps the last [recentLimit] event *names* for the optional diagnostics
-///   in "Report a problem"; never parameters.
+///   in "Message the developer"; never parameters.
 /// - Every call is best-effort: analytics can never crash or block the app.
 class AnalyticsService {
   AnalyticsService({

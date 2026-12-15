@@ -2,7 +2,6 @@ import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/errors/failure.dart';
 import 'package:careermatebd/features/auth/presentation/controllers/auth_session_provider.dart';
 import 'package:careermatebd/features/feedback/data/feedback_repository.dart';
-import 'package:careermatebd/features/feedback/presentation/feedback_prefill.dart';
 import 'package:careermatebd/features/feedback/presentation/screens/feedback_screen.dart';
 import 'package:careermatebd/features/feedback/presentation/widgets/ai_failure_feedback_link.dart';
 import 'package:careermatebd/shared/services/ai/ai_server_client.dart';
@@ -78,8 +77,8 @@ void main() {
     expect(container.read(lastAiFailureProvider), isNull);
   });
 
-  testWidgets('"Tell us" opens the form with the action and error code; '
-      'Feature idea is a category', (tester) async {
+  testWidgets('"Tell us" opens the form with the action and error code, '
+      'shown as a Problem', (tester) async {
     final repository = _FakeFeedbackRepository();
     final router = GoRouter(
       routes: [
@@ -90,14 +89,14 @@ void main() {
         ),
         GoRoute(
           path: '/feedback',
-          builder: (context, state) =>
-              FeedbackScreen(prefill: state.extra as FeedbackPrefill?),
+          builder: (context, state) => FeedbackScreen.fromExtra(state.extra),
         ),
       ],
     );
+    final analytics = RecordingAnalytics();
     final container = ProviderContainer(
       overrides: [
-        analyticsServiceProvider.overrideWithValue(RecordingAnalytics()),
+        analyticsServiceProvider.overrideWithValue(analytics),
         feedbackRepositoryProvider.overrideWithValue(repository),
         currentAuthUserProvider.overrideWithValue(null),
       ],
@@ -123,11 +122,11 @@ void main() {
     await tester.tap(find.text(AppStrings.aiFailureTellUs));
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.feedbackCategoryFeatureIdea), findsOneWidget);
-    final aiChip = tester.widget<ChoiceChip>(
-      find.widgetWithText(ChoiceChip, AppStrings.feedbackCategoryAi),
+    expect(analytics.paramsFor('feedback_open').single, {'entry': 'ai_error'});
+    final problemChip = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, AppStrings.feedbackCategoryProblem),
     );
-    expect(aiChip.selected, isTrue);
+    expect(problemChip.selected, isTrue);
 
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller!.text,

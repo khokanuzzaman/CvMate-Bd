@@ -329,8 +329,9 @@ class SettingsSupportGroup extends StatelessWidget {
           onTap: onSupport,
         ),
         SettingsRow(
-          leading: Icons.bug_report_outlined,
-          label: AppStrings.feedbackEntry,
+          leading: Icons.forum_outlined,
+          label: AppStrings.messageDeveloper,
+          subtitle: AppStrings.messageDeveloperNote,
           trailing: SettingsRow.chevron,
           onTap: onFeedback,
         ),

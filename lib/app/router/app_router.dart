@@ -33,7 +33,6 @@ import 'package:careermatebd/features/settings/presentation/screens/settings_scr
 import 'package:careermatebd/features/splash/presentation/screens/splash_screen.dart';
 import 'package:careermatebd/features/subscription/presentation/screens/paywall_screen.dart';
 import 'package:careermatebd/features/tailoring/presentation/screens/tailoring_screen.dart';
-import 'package:careermatebd/features/feedback/presentation/feedback_prefill.dart';
 import 'package:careermatebd/features/feedback/presentation/screens/feedback_screen.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_route_observer.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
@@ -258,11 +257,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.feedbackPath,
         name: RouteNames.feedback,
-        builder: (context, state) => FeedbackScreen(
-          prefill: state.extra is FeedbackPrefill
-              ? state.extra! as FeedbackPrefill
-              : null,
-        ),
+        builder: (context, state) => FeedbackScreen.fromExtra(state.extra),
       ),
       GoRoute(
         path: RouteNames.paywallPath,

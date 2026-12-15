@@ -285,6 +285,18 @@ enum FeedbackCategory implements AnalyticsValue {
   String get wire => _snake(name);
 }
 
+/// Where the feedback form was opened from (`feedback_open.entry`).
+enum FeedbackEntry implements AnalyticsValue {
+  profile,
+  home,
+  settings,
+  aiError,
+  howToUse;
+
+  @override
+  String get wire => _snake(name);
+}
+
 /// Whether something was included.
 enum YesNo implements AnalyticsValue {
   yes,

@@ -159,7 +159,9 @@ class AnalyticsEvent {
   factory AnalyticsEvent.reviewPromptRequested(ReviewTrigger trigger) =>
       AnalyticsEvent._('review_prompt_requested', {'trigger': trigger.wire});
 
-  static const feedbackOpen = AnalyticsEvent._('feedback_open');
+  /// [entry] is null only when the form opens without one (a deep link).
+  factory AnalyticsEvent.feedbackOpen(FeedbackEntry? entry) =>
+      AnalyticsEvent._('feedback_open', {'entry': ?entry?.wire});
 
   factory AnalyticsEvent.nextFeatureVote(NextFeatureChoice choice) =>
       AnalyticsEvent._('next_feature_vote', {'choice': choice.wire});
@@ -258,7 +260,7 @@ abstract final class AnalyticsSchema {
       'gate': _wires(ExportGate.values),
     },
     'review_prompt_requested': {'trigger': _wires(ReviewTrigger.values)},
-    'feedback_open': {},
+    'feedback_open': {'entry': _wires(FeedbackEntry.values)},
     'next_feature_vote': {'choice': _wires(NextFeatureChoice.values)},
     'feedback_sent': {
       'category': _wires(FeedbackCategory.values),

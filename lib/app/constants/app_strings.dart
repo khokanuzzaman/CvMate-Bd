@@ -1095,7 +1095,7 @@ abstract final class AppStrings {
   static String aboutVersion(String version) => 'Version: $version';
   static const String supportTitle = 'Support';
   static const String supportBody =
-      'Need help? Use "Report a problem / Send feedback" below. We read every '
+      'Need help? Use "Message the developer" below. We read every '
       'message, and if you allow it we reply to your sign-in email.';
   static const String settingsLogOutBody =
       'Log out of CvMate now? Your CVs stay on this device but are hidden '
@@ -1271,16 +1271,20 @@ abstract final class AppStrings {
       'CV, job posts or messages. Turning this off stops it right away.';
   static const String rateCvMate = 'Rate CvMate';
   static const String rateCvMateFailed = 'Could not open the App Store.';
-  static const String feedbackEntry = 'Report a problem / Send feedback';
-  static const String feedbackTitle = 'Report a problem';
+  // The ways into the feedback form (Profile, Home, More settings).
+  static const String messageDeveloper = 'Message the developer';
+  static const String messageDeveloperNote =
+      'Found a problem or have an idea? Write here — it comes straight to me, '
+      'and I read every message.';
+  static const String homeMessageDeveloper =
+      'Got a problem or an idea? Tell the developer →';
+  static const String feedbackTitle = messageDeveloper;
   static const String feedbackIntro =
-      'Tell us what went wrong or what we could do better. We read every '
-      'message.';
+      'This goes directly to the developer of CvMate. Tell us what went wrong '
+      "or what you'd like to see.";
   static const String feedbackCategoryLabel = 'What is it about?';
-  static const String feedbackCategoryBug = 'Bug';
-  static const String feedbackCategoryAi = 'AI result';
-  static const String feedbackCategoryPayment = 'Payment';
-  static const String feedbackCategoryFeatureIdea = 'Feature idea';
+  static const String feedbackCategoryProblem = 'Problem';
+  static const String feedbackCategoryIdea = 'Idea';
   static const String feedbackCategoryOther = 'Other';
   static const String feedbackMessageLabel = 'Your message';
   static const String feedbackMessageHint =

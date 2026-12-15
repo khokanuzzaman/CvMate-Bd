@@ -7,7 +7,9 @@ import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
+import 'package:careermatebd/features/feedback/presentation/open_feedback.dart';
 import 'package:careermatebd/features/profile/presentation/widgets/settings_group.dart';
+import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -100,7 +102,8 @@ class HowToUseScreen extends StatelessWidget {
                       SettingsRow(
                         label: AppStrings.howToSendFeedback,
                         trailing: SettingsRow.chevron,
-                        onTap: () => context.push(RouteNames.feedbackPath),
+                        onTap: () =>
+                            openFeedback(context, FeedbackEntry.howToUse),
                       ),
                     ],
                   ),
