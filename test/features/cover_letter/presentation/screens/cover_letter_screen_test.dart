@@ -86,7 +86,7 @@ void main() {
       expect(find.text(AppStrings.coverLetterAlignedTo('x')), findsNothing);
     });
 
-    testWidgets('Generate needs company, title and job details', (
+    testWidgets('Generate needs a job title and job details, not a company', (
       tester,
     ) async {
       final app = await _open(tester);
@@ -95,8 +95,22 @@ void main() {
 
       expect(app.ai.coverLetterCalls, 0);
       // Inline on the form and in the snackbar.
-      expect(find.text('Target company name is required.'), findsWidgets);
+      expect(find.text('Job title is required.'), findsWidgets);
+      expect(find.text('Target company name is required.'), findsNothing);
       expect(find.text(AppStrings.coverLetterGenerate), findsOneWidget);
+    });
+
+    testWidgets('a blank company still writes the letter', (tester) async {
+      final app = await _open(tester);
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(1), 'Frontend Developer');
+      await tester.enterText(fields.at(2), _jobPost);
+      await tester.pumpAndSettle();
+
+      await _tap(tester, find.text(AppStrings.coverLetterGenerate));
+
+      expect(app.ai.coverLetterCalls, 1);
+      expect(app.ai.lastCoverLetterCompany, unnamedCompanyForAi);
     });
 
     testWidgets('a failed Generate is announced and Generate stays reachable', (

@@ -19,6 +19,12 @@ class _MemoryCache implements AiEntitlementCache {
       values[uid] = entitlement;
 
   @override
+  Future<DateTime?> readCheckedAt(String uid) async => null;
+
+  @override
+  Future<void> writeCheckedAt(String uid, DateTime at) async {}
+
+  @override
   Future<void> clear() async => values.clear();
 }
 

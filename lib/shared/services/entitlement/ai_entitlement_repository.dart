@@ -36,6 +36,13 @@ class AiEntitlementRepository {
   Future<void> saveCached(String uid, AiEntitlement entitlement) =>
       cache.write(uid, entitlement);
 
+  /// When the server last re-read this user's purchases ([sync]) for the
+  /// start/sign-in check; null when it never did on this device.
+  Future<DateTime?> lastChecked(String uid) => cache.readCheckedAt(uid);
+
+  Future<void> markChecked(String uid, DateTime at) =>
+      cache.writeCheckedAt(uid, at);
+
   /// The current value from the server (also cached). Throws [AppException].
   Future<AiEntitlement> fetch(String uid) async {
     final entitlement = AiEntitlement.fromJson(
@@ -102,6 +109,10 @@ abstract class AiEntitlementCache {
   Future<AiEntitlement?> read(String uid);
   Future<void> write(String uid, AiEntitlement entitlement);
 
+  /// When the start/sign-in purchase check last succeeded for [uid].
+  Future<DateTime?> readCheckedAt(String uid);
+  Future<void> writeCheckedAt(String uid, DateTime at);
+
   /// Forgets every cached value (account deletion).
   Future<void> clear();
 }
@@ -131,6 +142,21 @@ class HiveAiEntitlementCache implements AiEntitlementCache {
   @override
   Future<void> write(String uid, AiEntitlement entitlement) async {
     await _box?.put(uid, jsonEncode(entitlement.toJson()));
+  }
+
+  static String _checkedKey(String uid) => 'checked:$uid';
+
+  @override
+  Future<DateTime?> readCheckedAt(String uid) async {
+    final millis = int.tryParse(_box?.get(_checkedKey(uid)) ?? '');
+    return millis == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(millis, isUtc: true);
+  }
+
+  @override
+  Future<void> writeCheckedAt(String uid, DateTime at) async {
+    await _box?.put(_checkedKey(uid), at.millisecondsSinceEpoch.toString());
   }
 
   @override

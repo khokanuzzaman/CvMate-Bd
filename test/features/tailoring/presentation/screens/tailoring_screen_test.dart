@@ -305,6 +305,26 @@ void main() {
       expect(find.text(homePlaceholder), findsOneWidget);
     });
 
+    testWidgets('leaving the flow, done or not, drops the job post draft', (
+      tester,
+    ) async {
+      final app = await _open(tester);
+      await _toMatch(tester);
+      expect(
+        app.container.read(tailoringControllerProvider).jobPostText,
+        _jobPost,
+      );
+
+      await _tap(tester, find.byIcon(Icons.chevron_left_rounded));
+      await _tap(tester, find.byIcon(Icons.chevron_left_rounded));
+      expect(find.text(homePlaceholder), findsOneWidget);
+
+      final state = app.container.read(tailoringControllerProvider);
+      expect(state.jobPostText, isEmpty);
+      expect(state.hasMatchReport, isFalse);
+      expect(state.selectedCv, isNotNull, reason: 'the chosen CV stays');
+    });
+
     testWidgets('the saves-as-a-copy note is shown', (tester) async {
       await _open(tester);
       await _toResult(tester);
@@ -501,41 +521,22 @@ void main() {
       expect(letters.usesTailoredProfile, isTrue);
     });
 
-    testWidgets('without a company it is one tap from generating', (
+    testWidgets('the company is optional: the letter is written without it', (
       tester,
     ) async {
       final app = await toResultWith(tester, title: 'Frontend Developer');
 
       await _tap(tester, find.text(AppStrings.tailorCoverLetter));
 
-      // Nothing is generated yet, but the form already holds the job and the
-      // tailored CV, and the company field has the cursor.
-      expect(app.ai.coverLetterCalls, 0);
-      expect(find.text(_jobPost), findsOneWidget);
-      expect(find.text('Frontend Developer'), findsOneWidget);
-      expect(
-        find.text(AppStrings.coverLetterTailoredCv('Frontend Developer CV')),
-        findsOneWidget,
-      );
-      final company = tester.widget<EditableText>(
-        find.byType(EditableText).first,
-      );
-      expect(company.focusNode.hasFocus, isTrue);
-
-      // Type only the company, tap Generate.
-      await tester.enterText(find.byType(TextField).first, 'Acme');
-      await tester.pumpAndSettle();
-      await _tap(tester, find.text(AppStrings.coverLetterGenerate));
-
       expect(app.ai.coverLetterCalls, 1);
-      expect(app.ai.lastCoverLetterCompany, 'Acme');
+      expect(app.ai.lastCoverLetterCompany, unnamedCompanyForAi);
       expect(app.ai.lastCoverLetterJobTitle, 'Frontend Developer');
       expect(
         app.ai.lastCoverLetterProfile!.professionalSummary,
         FakeAiCareerService.tailoredSummary,
       );
       expect(
-        find.text(AppStrings.coverLetterAlignedTo('Frontend Developer · Acme')),
+        find.text(AppStrings.coverLetterAlignedTo('Frontend Developer')),
         findsOneWidget,
       );
     });
