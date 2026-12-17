@@ -69,7 +69,7 @@ enforces it is in `lib/shared/services/analytics/`:
 | `onboarding_skip` | `at_card`: 1–3 | Skip on a welcome card | Is the intro too long? |
 | `onboarding_goal` | `goal`: `first_job` \| `better_job` \| `job_abroad` \| `exploring` | Leaving Personalize (Continue or Skip) with a goal picked | Who are new users? |
 | `onboarding_market` | `market`: `bangladesh` \| `gulf` \| `international` | Leaving Personalize with a market picked | Which CV style do they start with? |
-| `onboarding_complete` | `path`: `create` \| `explore` \| `log_in` | "Create my first CV", "Look around first" or Log in on the Start screen | Do new users start building right away? |
+| `onboarding_complete` | `path`: `create` \| `explore` \| `log_in` \| `import_cv` | "Create my first CV", "Look around first", Log in or "I already have a CV" on the Start screen | Do new users start building right away? |
 | `screen_view` | `screen_name` (route name) | Every page route shown (not dialogs or sheets) | Where do users spend time and drop off? |
 
 ### First-run guidance
@@ -109,6 +109,9 @@ never in widget tests (no Hive box). Their one-time flags live in the
 | `cv_created` | `style`: `international` \| `gulf` \| `south_asia` | A new CV's market style is chosen (or its first step is completed) | Which markets do users write CVs for? |
 | `cv_section_completed` | `section`: `personal_info` \| `summary_objective` \| `education` \| `experience` \| `skills` \| `projects` \| `training` \| `languages` \| `template` \| `preview` | A builder step passes validation and *Next* is tapped (once per step per CV in a session) | Where in the builder do people give up? |
 | `template_selected` | `template_id`: `classic` \| `modern` \| `minimal` \| `professional` \| `fresher` | A template is confirmed | Which templates are worth keeping? |
+| `cv_import_start` | `entry`: `onboarding` \| `cv_list` \| `home`, `account`: `guest` \| `signed_in` | *Import my CV (PDF)* opens (a guest sees the sign-in step) | Do people come with a CV already, and from where? |
+| `cv_import_file` | `result`: `read` \| `too_large` \| `picture` \| `unreadable` | A picked PDF has been checked and its text read on the device | How many CV PDFs can we read, and how many are scans? |
+| `cv_import_saved` | `entry` | The reviewed import is saved as a new CV | How many imports end in a CV? |
 | `ats_check_run` | `kind`: `cv` \| `job_match`, `score_bucket`: `0_39` \| `40_59` \| `60_79` \| `80_100` | The ATS screen opens or the CV changes (`cv`), or *Check job match* is tapped (`job_match`) | How good are users' CVs, and does the score improve? |
 
 ### AI
@@ -125,7 +128,7 @@ never in widget tests (no Hive box). Their one-time flags live in the
 `experience_bullet`, `project_description`, `suggest_skills`, `cover_letter`,
 `application_email`, `linkedin_message`, `interview_questions`,
 `ats_suggestions`, `analyze_job_post`, `cv_job_match`, `tailor_cv`,
-`ats_summary` or `ats_objective`. The last two are the summary and objective
+`import_cv`, `ats_summary` or `ats_objective`. The last two are the summary and objective
 generated from the ATS check's AI sheet; the builder's are
 `professional_summary` and `career_objective`.
 

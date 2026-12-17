@@ -73,6 +73,22 @@ class AnalyticsEvent {
   factory AnalyticsEvent.cvCreated(CvStyle style) =>
       AnalyticsEvent._('cv_created', {'style': _snake(style.name)});
 
+  /// The import screen opened; a guest sees the sign-in step.
+  factory AnalyticsEvent.cvImportStart(
+    CvImportEntry entry,
+    AccountKind account,
+  ) => AnalyticsEvent._('cv_import_start', {
+    'entry': entry.wire,
+    'account': account.wire,
+  });
+
+  factory AnalyticsEvent.cvImportFile(CvImportFileResult result) =>
+      AnalyticsEvent._('cv_import_file', {'result': result.wire});
+
+  /// The reviewed CV was saved as a new CV.
+  factory AnalyticsEvent.cvImportSaved(CvImportEntry entry) =>
+      AnalyticsEvent._('cv_import_saved', {'entry': entry.wire});
+
   factory AnalyticsEvent.cvSectionCompleted(CvBuilderStep section) =>
       AnalyticsEvent._('cv_section_completed', {
         'section': _snake(section.name),
@@ -239,6 +255,12 @@ abstract final class AnalyticsSchema {
     'login': {'method': _wires(AuthMethod.values)},
     'logout': {},
     'cv_created': {'style': _names(CvStyle.values)},
+    'cv_import_start': {
+      'entry': _wires(CvImportEntry.values),
+      'account': _wires(AccountKind.values),
+    },
+    'cv_import_file': {'result': _wires(CvImportFileResult.values)},
+    'cv_import_saved': {'entry': _wires(CvImportEntry.values)},
     'cv_section_completed': {'section': _names(CvBuilderStep.values)},
     'template_selected': {'template_id': _names(CvTemplate.values)},
     'ats_check_run': {
