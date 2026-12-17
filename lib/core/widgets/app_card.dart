@@ -30,11 +30,7 @@ class AppCard extends StatelessWidget {
     );
 
     if (onTap == null) {
-      return Container(
-        padding: padding,
-        decoration: decoration,
-        child: child,
-      );
+      return Container(padding: padding, decoration: decoration, child: child);
     }
 
     return DecoratedBox(

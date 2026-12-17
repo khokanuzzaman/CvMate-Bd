@@ -193,7 +193,9 @@ class CvRepositoryImpl implements CvRepository {
       for (final cv in await _localDataSource.getAllCvs())
         if (_isVisibleTo(cv, owner)) cv.dto.profile.id: cv.dto.profile,
     };
-    final remoteById = {for (final dto in remoteDtos) dto.profile.id: dto.profile};
+    final remoteById = {
+      for (final dto in remoteDtos) dto.profile.id: dto.profile,
+    };
 
     // Remote -> local: adopt remote entries that are new or newer locally.
     for (final remote in remoteById.values) {

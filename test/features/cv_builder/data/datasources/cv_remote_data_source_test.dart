@@ -2,7 +2,6 @@
 // is not a dependency); they are never used outside this file.
 // ignore_for_file: subtype_of_sealed_class
 
-
 import 'package:careermatebd/features/cv_builder/data/datasources/cv_remote_data_source.dart';
 import 'package:careermatebd/features/cv_builder/data/dtos/cv_profile_dto.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';

@@ -10,11 +10,14 @@ import 'package:careermatebd/features/cv_builder/domain/entities/experience_info
 import 'package:careermatebd/features/cv_builder/domain/entities/skill_info.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
+import 'package:careermatebd/features/tailoring/domain/entities/tailor_outcome.dart';
 import 'package:careermatebd/features/tailoring/domain/entities/tailoring_result.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_stage.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_state.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:careermatebd/shared/services/ai/mock_ai_career_service.dart';
+import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
+import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:careermatebd/shared/services/review/review_prompter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -202,10 +205,47 @@ class TailoringController extends Notifier<TailoringState> {
           clearSavedCvId: true,
           clearFailure: true,
         );
+        _logTailorResult();
       },
       failure: (failure) {
         state = state.copyWith(stage: TailoringStage.error, failure: failure);
       },
+    );
+  }
+
+  /// The job match before and after tailoring: the first analysis of the
+  /// selected CV against the job post, and the same scorer run on the tailored
+  /// CV (with the user's edits). Null until there is a result, and for a job
+  /// post the scorer cannot read.
+  TailorOutcome? tailorOutcome() {
+    final before = state.matchReport;
+    final tailored = state.result == null ? null : buildTailoredCv();
+    if (before == null || tailored == null) {
+      return null;
+    }
+    final after = ref
+        .read(atsRuleEngineProvider)
+        .analyzeJobPost(
+          profile: tailored,
+          jobPostText: state.jobPostText.trim(),
+        );
+    return TailorOutcome.compare(before: before, after: after);
+  }
+
+  void _logTailorResult() {
+    final match = tailorOutcome()?.match;
+    if (match == null) {
+      return;
+    }
+    unawaited(
+      ref
+          .read(analyticsServiceProvider)
+          .log(
+            AnalyticsEvent.tailorResult(
+              before: match.before,
+              after: match.after,
+            ),
+          ),
     );
   }
 
@@ -283,6 +323,7 @@ class TailoringController extends Notifier<TailoringState> {
 
     final now = DateTime.now();
     final copy = _applyTailoring(cv, result).copyWith(
+      tailorMatch: tailorOutcome()?.match,
       id: now.microsecondsSinceEpoch.toString(),
       title: _tailoredTitle(cv),
       createdAt: now,
