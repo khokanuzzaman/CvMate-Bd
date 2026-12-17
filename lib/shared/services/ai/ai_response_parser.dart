@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:careermatebd/core/errors/app_exception.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
+import 'package:careermatebd/shared/models/ai/cv_import_result.dart';
+import 'package:careermatebd/shared/services/ai/cv_import_json.dart';
 
 class AiResponseParser {
   const AiResponseParser();
@@ -153,6 +155,9 @@ class AiResponseParser {
       language: _parseLanguage(_readString(map, 'language')),
     );
   }
+
+  CvImportResult parseCvImport(String rawResponse) =>
+      CvImportJson.parse(_decodeMap(rawResponse));
 
   Map<String, dynamic> _decodeMap(String rawResponse) {
     try {

@@ -72,6 +72,113 @@ abstract final class AppStrings {
   static const String onboardingCreateFirstCv = 'Create my first CV';
   static const String onboardingLookAround = 'Look around first';
 
+  static const String onboardingHaveCv = 'I already have a CV';
+
+  // Import my CV (PDF)
+  static const String importCvTitle = 'Import my CV (PDF)';
+  static const String importCvAction = 'Import CV';
+  static const String importCvHeadline = 'Start from the CV you already have';
+  static const String importCvBody =
+      'Pick your CV as a PDF. We read the text on your phone and AI puts it '
+      'into the right sections. You check everything before it is saved.';
+  static const String importCvPoint1 = 'PDF only, up to 5 MB';
+  static const String importCvPoint2 =
+      'Nothing is added: fields we cannot find stay empty';
+  static const String importCvPoint3 =
+      'Your PDF is not uploaded, and we do not keep your CV text';
+  static const String importCvCost =
+      'Your first import is free. After that, each import uses 1 AI use.';
+  static const String importCvChoose = 'Choose PDF';
+  static const String importCvChooseAnother = 'Choose another PDF';
+  static const String importCvBuildInstead = 'Build my CV instead';
+  static const String importCvReading = 'Reading your PDF…';
+  static const String importCvImporting = 'Putting your CV into sections…';
+  static const String importCvImportingNote = 'This can take up to a minute.';
+  static const String importCvTooLargeTitle = 'This PDF is too big';
+  static const String importCvTooLargeBody =
+      'Pick a PDF of 5 MB or less. Saving it again from Word or Google Docs '
+      'usually makes it much smaller.';
+  static const String importCvPictureTitle =
+      "This PDF is a picture, we can't read it yet";
+  static const String importCvPictureBody =
+      'It looks like a scan or a photo of a CV, so there is no text in it. '
+      'Export your CV as a PDF from Word or Google Docs, or build it here.';
+  static const String importCvUnreadableTitle = "We couldn't open this PDF";
+  static const String importCvUnreadableBody =
+      'It may be damaged or locked with a password. Try another copy of '
+      'your CV.';
+  static const String importCvFailedTitle = "We couldn't import your CV";
+  static const String importCvTryAgain = 'Try again';
+  static const String importCvSignInTitle = 'Sign in to import your CV';
+  static const String importCvSignInBody =
+      'Importing uses AI, and AI needs a free account. Your first import is '
+      'free.';
+  static const String importCvCreateAccount = 'Create free account';
+  static const String importCvLogIn = 'Log in';
+  static const String importCvReviewTitle = 'Check your CV';
+  static const String importCvReviewIntro =
+      'We copied your CV into these sections. Fix anything that looks '
+      'wrong, then save.';
+  static String importCvReviewFlags(int count) => count == 1
+      ? '1 field is highlighted. Please check it.'
+      : '$count fields are highlighted. Please check them.';
+  static const String importCvReviewTruncated =
+      'Your CV is long, so we read only its first part. Check that the last '
+      'sections are complete.';
+  static const String importCvCheckThis = 'Please check this';
+  static const String importCvSave = 'Save CV';
+  static const String importCvSaveFailed =
+      'Could not save this CV. Please try again.';
+  static const String importCvRemove = 'Remove';
+  static const String importCvEmptySection = 'Nothing found in your CV.';
+  static String importCvSavedTitle(String name) =>
+      name.trim().isEmpty ? 'Imported CV' : '${name.trim()} CV';
+
+  // Import review — sections and fields
+  static const String importSectionPersonal = 'Personal details';
+  static const String importSectionAboutMe = 'About me';
+  static const String importSectionObjective = 'Career objective';
+  static const String importSectionExperience = 'Experience';
+  static const String importSectionEducation = 'Education';
+  static const String importSectionSkills = 'Skills';
+  static const String importSectionProjects = 'Projects';
+  static const String importSectionTraining = 'Training & certificates';
+  static const String importSectionLanguages = 'Languages';
+  static String importItemJob(int n) => 'Job $n';
+  static String importItemEducation(int n) => 'Education $n';
+  static String importItemProject(int n) => 'Project $n';
+  static String importItemTraining(int n) => 'Training $n';
+  static String importItemLanguage(int n) => 'Language $n';
+  static const String importFieldFullName = 'Full name';
+  static const String importFieldJobTitle = 'Job title';
+  static const String importFieldEmail = 'Email';
+  static const String importFieldPhone = 'Phone';
+  static const String importFieldAddress = 'Location';
+  static const String importFieldLinkedIn = 'LinkedIn';
+  static const String importFieldWebsite = 'Website / portfolio';
+  static const String importFieldCompany = 'Company';
+  static const String importFieldLocation = 'Location';
+  static const String importFieldStart = 'Start';
+  static const String importFieldEnd = 'End';
+  static const String importFieldPresent = 'Present';
+  static const String importFieldBullets = 'What you did (one per line)';
+  static const String importFieldDegree = 'Degree';
+  static const String importFieldFieldOfStudy = 'Field of study';
+  static const String importFieldInstitution = 'Institution';
+  static const String importFieldResult = 'Result';
+  static const String importFieldSkills = 'Skills (comma separated)';
+  static const String importFieldProjectName = 'Project name';
+  static const String importFieldRole = 'Your role';
+  static const String importFieldDescription = 'Description';
+  static const String importFieldTech = 'Tools (comma separated)';
+  static const String importFieldLink = 'Link';
+  static const String importFieldTrainingTitle = 'Title';
+  static const String importFieldOrganization = 'Organisation';
+  static const String importFieldYear = 'Year';
+  static const String importFieldDetails = 'Details';
+  static const String importFieldLanguage = 'Language';
+  static const String importFieldProficiency = 'Level';
+
   // Auth — shared
   static const String authEmailLabel = 'Email';
   static const String authEmailHint = 'you@email.com';
@@ -147,7 +254,6 @@ abstract final class AppStrings {
   static const String actionCoverLetter = 'Cover Letter';
   static const String actionImproveCv = 'Improve CV';
   static const String actionInterview = 'Interview';
-  static const String actionTrackJob = 'Track Job';
 
   static const String settings = 'Settings';
 

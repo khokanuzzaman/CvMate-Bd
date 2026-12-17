@@ -8,6 +8,8 @@ import 'package:careermatebd/core/utils/result.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/project_info.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
+import 'package:careermatebd/shared/models/ai/cv_import_result.dart';
+import 'package:careermatebd/shared/services/ai/mock_cv_import.dart';
 import 'package:careermatebd/shared/services/ai/ai_career_service.dart';
 import 'package:careermatebd/shared/services/ai/ai_prompt_builder.dart';
 import 'package:careermatebd/shared/services/ai/ai_response_parser.dart';
@@ -1322,6 +1324,16 @@ class MockAiCareerService implements AiCareerService {
           'language': language.code,
         });
       },
+    );
+  }
+
+  @override
+  Future<Result<CvImportResult>> importCv({required String cvText}) {
+    return _runRequest(
+      prompt: cvText,
+      parser: responseParser.parseCvImport,
+      failureMessage: 'AI generation failed. Please try again.',
+      rawResponseBuilder: () => jsonEncode(mockCvImportJson(cvText)),
     );
   }
 

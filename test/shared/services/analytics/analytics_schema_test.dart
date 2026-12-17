@@ -100,6 +100,13 @@ List<AnalyticsEvent> _everyEvent() => [
     AnalyticsEvent.nextFeatureVote(choice),
   for (final version in [0, 10000, 999999])
     AnalyticsEvent.whatsNewShown(version),
+  for (final entry in CvImportEntry.values) ...[
+    for (final account in AccountKind.values)
+      AnalyticsEvent.cvImportStart(entry, account),
+    AnalyticsEvent.cvImportSaved(entry),
+  ],
+  for (final result in CvImportFileResult.values)
+    AnalyticsEvent.cvImportFile(result),
   for (final account in AccountKind.values) ...[
     AnalyticsEvent.accountDeleteStart(account),
     for (final result in DeleteResult.values)

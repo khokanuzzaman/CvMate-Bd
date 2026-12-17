@@ -10,6 +10,11 @@ abstract final class AiInputLimits {
   /// description).
   static const int inputTextMaxChars = 4000;
 
+  /// Max characters of CV text sent for import (cvmate-api
+  /// `IMPORT_TEXT_MAX_CHARS`): 3-byte Bangla stays inside the body limit.
+  /// A longer CV is cut to this length and the user is told.
+  static const int cvImportMaxChars = 15000;
+
   /// The AI server's whole-request limit (cvmate-api `bodyLimit`,
   /// src/app.ts).
   static const int serverBodyLimitKb = 64;
