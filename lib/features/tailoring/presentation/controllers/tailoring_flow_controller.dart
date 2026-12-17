@@ -66,10 +66,16 @@ class TailoringFlowController extends Notifier<TailoringPage> {
     return true;
   }
 
+  /// The flow ends, finished or abandoned (the screen is left): the pasted job
+  /// post, its title and company, the match and the result are not kept for
+  /// the next visit. They live in [TailoringController]'s state, so that is
+  /// what is cleared; the selected CV stays.
+  void leave() => ref.read(tailoringControllerProvider.notifier).reset();
+
   /// Hands the job context to the cover-letter feature (company, title, post and
-  /// the tailored CV) so its screen opens already aligned to this
-  /// job. Generation starts straight away when a company name (and the
-  /// candidate's name) is known; otherwise the screen opens on its form.
+  /// the tailored CV) so its screen opens already aligned to this job.
+  /// Generation starts straight away when the candidate's name is known (the
+  /// company is optional); otherwise the screen opens on its form.
   Future<void> prepareCoverLetter() async {
     final tailoring = ref.read(tailoringControllerProvider);
     final cv = tailoring.selectedCv;
@@ -100,7 +106,7 @@ class TailoringFlowController extends Notifier<TailoringPage> {
     );
 
     // Without a name on the CV, the screen asks for it on Generate.
-    if (company.isNotEmpty && !letters.needsCandidateName) {
+    if (!letters.needsCandidateName) {
       unawaited(letters.generateContent());
     }
   }

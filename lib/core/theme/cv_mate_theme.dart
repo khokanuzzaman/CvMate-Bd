@@ -51,6 +51,9 @@ abstract final class CvMateTheme {
           side: const BorderSide(color: AppColors.line),
         ),
       ),
+      // Every dialog title (there is no shared dialog helper) uses the
+      // theme's headlineSmall.
+      dialogTheme: DialogThemeData(titleTextStyle: textTheme.headlineSmall),
       dividerTheme: const DividerThemeData(color: AppColors.lineStrong),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

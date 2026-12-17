@@ -31,7 +31,7 @@ abstract final class AccountDeletionMessages {
       "Couldn't finish deleting your account. Check your connection and try "
       'again; it continues from where it stopped.';
   static const String reauthFailed =
-      "Couldn't confirm your sign-in. Please sign out, sign in again and "
+      "Couldn't confirm your sign-in. Please log out, log in again and "
       'then delete your account.';
 }
 

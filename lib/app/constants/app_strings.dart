@@ -645,7 +645,7 @@ abstract final class AppStrings {
   static const String coverLetterEnglish = 'English';
   static const String coverLetterBangla = 'Bangla';
   static const String coverLetterJobDetails = 'Job details';
-  static const String coverLetterCompanyLabel = 'Target company name';
+  static const String coverLetterCompanyLabel = 'Company (optional)';
   static const String coverLetterCompanyHint = 'BRAC Bank, DataPath, Shohoz';
   static const String coverLetterJobTitleLabel = 'Job title';
   static const String coverLetterJobTitleHint =
@@ -1119,7 +1119,7 @@ abstract final class AppStrings {
   static const String settingsResetSent = 'Password reset email sent.';
   static const String settingsResetFailed =
       'Could not send a reset email right now.';
-  static const String settingsLogout = 'Logout';
+  static const String settingsLogout = 'Log out';
   static const String settingsLoggingOut = 'Logging out...';
   static const String settingsLoggedOut = 'Logged out successfully.';
   static const String settingsLogoutFailed = 'Could not log out right now.';

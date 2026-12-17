@@ -259,7 +259,7 @@ class SettingsScreen extends ConsumerWidget {
           title: const Text(AppStrings.settingsLogout),
           content: const Text(AppStrings.settingsLogOutBody),
           actions: [
-            TextButton(
+            OutlinedButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
               child: const Text(AppStrings.logOutCancel),
             ),
