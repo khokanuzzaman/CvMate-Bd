@@ -20,13 +20,15 @@ IconData goalIcon(OnboardingGoal goal) => switch (goal) {
 String marketLabel(OnboardingMarket market) => switch (market) {
   OnboardingMarket.bangladesh => AppStrings.onboardingMarketBangladesh,
   OnboardingMarket.gulf => AppStrings.onboardingMarketGulf,
-  OnboardingMarket.international => AppStrings.onboardingMarketInternational,
+  OnboardingMarket.europe => AppStrings.onboardingMarketEurope,
+  OnboardingMarket.other => AppStrings.onboardingMarketOther,
 };
 
 IconData marketIcon(OnboardingMarket market) => switch (market) {
   OnboardingMarket.bangladesh => Icons.description_outlined,
   OnboardingMarket.gulf => Icons.home_work_outlined,
-  OnboardingMarket.international => Icons.public_rounded,
+  OnboardingMarket.europe => Icons.euro_rounded,
+  OnboardingMarket.other => Icons.public_rounded,
 };
 
 /// The CV style a market starts with, named as the builder names it

@@ -45,7 +45,10 @@ void main() {
     for (final template in CvTemplate.values) {
       expect(find.text(template.label), findsWidgets, reason: template.label);
     }
-    expect(find.text(AppStrings.templateAtsBadge), findsNWidgets(5));
+    expect(
+      find.text(AppStrings.templateAtsBadge),
+      findsNWidgets(CvTemplate.values.length),
+    );
     expect(find.text('Use Modern template'), findsOneWidget);
   });
 

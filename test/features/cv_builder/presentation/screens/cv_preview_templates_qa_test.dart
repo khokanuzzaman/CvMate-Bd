@@ -136,7 +136,12 @@ void main() {
         final original = data(cv.profile);
 
         final path = everyOrderedPair(CvTemplate.values);
-        expect(path.length, 21, reason: '20 switches, back to the start');
+        final count = CvTemplate.values.length;
+        expect(
+          path.length,
+          count * (count - 1) + 1,
+          reason: 'every ordered pair once, back to the start',
+        );
         for (final template in path.skip(1)) {
           await tester.tap(
             find.text(

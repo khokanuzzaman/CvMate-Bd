@@ -48,140 +48,171 @@ class _PersonalDetailsCardState extends ConsumerState<PersonalDetailsCard> {
     bool shown(PersonalField field) => draft.isFieldShown(field);
     void toggle(PersonalField field, bool value) =>
         _notifier.setFieldShown(field, value);
+    // The style decides which fields exist at all (Europe hides religion,
+    // marital status, ...): a hidden field has no row and is never printed.
+    final style = draft.style;
+    final hasMore =
+        style.allows(PersonalField.religion) ||
+        style.allows(PersonalField.gender) ||
+        style.allowsCustomRows;
 
     final rows = <Widget>[
-      _SwitchRow(
-        label: AppStrings.personalFieldPhoto,
-        value: shown(PersonalField.photo),
-        onChanged: (v) => toggle(PersonalField.photo, v),
-        child: _StaticValue(
-          text: draft.photo == null
-              ? AppStrings.personalNotAdded
-              : AppStrings.photoPassportTitle,
-          muted: draft.photo == null,
+      if (style.allows(PersonalField.photo))
+        _SwitchRow(
+          label: AppStrings.personalFieldPhoto,
+          value: shown(PersonalField.photo),
+          onChanged: (v) => toggle(PersonalField.photo, v),
+          child: _StaticValue(
+            text: draft.photo == null
+                ? AppStrings.personalNotAdded
+                : AppStrings.photoPassportTitle,
+            muted: draft.photo == null,
+          ),
         ),
-      ),
-      _fieldRow(
-        PersonalField.dateOfBirth,
-        AppStrings.personalFieldDob,
-        shown,
-        toggle,
-        _InlineField(
-          initial: details.dateOfBirth,
-          hint: AppStrings.personalDobHint,
-          onChanged: (v) => _update((d) => d.copyWith(dateOfBirth: v)),
+      if (style.allows(PersonalField.dateOfBirth))
+        _fieldRow(
+          PersonalField.dateOfBirth,
+          AppStrings.personalFieldDob,
+          shown,
+          toggle,
+          _InlineField(
+            initial: details.dateOfBirth,
+            hint: AppStrings.personalDobHint,
+            onChanged: (v) => _update((d) => d.copyWith(dateOfBirth: v)),
+          ),
         ),
-      ),
-      _fieldRow(
-        PersonalField.nationality,
-        AppStrings.personalFieldNationality,
-        shown,
-        toggle,
-        _InlineField(
-          initial: details.nationality,
-          hint: AppStrings.personalNationalityHint,
-          capitalization: TextCapitalization.words,
-          onChanged: (v) => _update((d) => d.copyWith(nationality: v)),
+      if (style.allows(PersonalField.nationality))
+        _fieldRow(
+          PersonalField.nationality,
+          AppStrings.personalFieldNationality,
+          shown,
+          toggle,
+          _InlineField(
+            initial: details.nationality,
+            hint: AppStrings.personalNationalityHint,
+            capitalization: TextCapitalization.words,
+            onChanged: (v) => _update((d) => d.copyWith(nationality: v)),
+          ),
         ),
-      ),
-      _fieldRow(
-        PersonalField.passport,
-        AppStrings.personalFieldPassport,
-        shown,
-        toggle,
-        Row(
-          children: [
-            Expanded(
-              flex: 3,
-              child: _InlineField(
-                initial: details.passportNumber,
-                hint: AppStrings.personalPassportNumberHint,
-                capitalization: TextCapitalization.characters,
-                onChanged: (v) => _update((d) => d.copyWith(passportNumber: v)),
+      if (style.allows(PersonalField.passport))
+        _fieldRow(
+          PersonalField.passport,
+          AppStrings.personalFieldPassport,
+          shown,
+          toggle,
+          Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: _InlineField(
+                  initial: details.passportNumber,
+                  hint: AppStrings.personalPassportNumberHint,
+                  capitalization: TextCapitalization.characters,
+                  onChanged: (v) =>
+                      _update((d) => d.copyWith(passportNumber: v)),
+                ),
               ),
-            ),
-            const SizedBox(width: AppSpacing.s8),
-            Expanded(
-              flex: 2,
-              child: _InlineField(
-                initial: details.passportExpiry,
-                hint: AppStrings.personalPassportExpiryHint,
-                onChanged: (v) => _update((d) => d.copyWith(passportExpiry: v)),
+              const SizedBox(width: AppSpacing.s8),
+              Expanded(
+                flex: 2,
+                child: _InlineField(
+                  initial: details.passportExpiry,
+                  hint: AppStrings.personalPassportExpiryHint,
+                  onChanged: (v) =>
+                      _update((d) => d.copyWith(passportExpiry: v)),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-      _fieldRow(
-        PersonalField.visaStatus,
-        AppStrings.personalFieldVisa,
-        shown,
-        toggle,
-        _InlineField(
-          initial: details.visaStatus,
-          hint: AppStrings.personalVisaHint,
-          onChanged: (v) => _update((d) => d.copyWith(visaStatus: v)),
+      if (style.allows(PersonalField.visaStatus))
+        _fieldRow(
+          PersonalField.visaStatus,
+          AppStrings.personalFieldVisa,
+          shown,
+          toggle,
+          _InlineField(
+            initial: details.visaStatus,
+            hint: AppStrings.personalVisaHint,
+            onChanged: (v) => _update((d) => d.copyWith(visaStatus: v)),
+          ),
         ),
-      ),
-      _fieldRow(
-        PersonalField.drivingLicence,
-        AppStrings.personalFieldLicence,
-        shown,
-        toggle,
-        _InlineField(
-          initial: details.drivingLicence,
-          hint: AppStrings.personalLicenceHint,
-          onChanged: (v) => _update((d) => d.copyWith(drivingLicence: v)),
+      if (style.allows(PersonalField.drivingLicence))
+        _fieldRow(
+          PersonalField.drivingLicence,
+          AppStrings.personalFieldLicence,
+          shown,
+          toggle,
+          _InlineField(
+            initial: details.drivingLicence,
+            hint: AppStrings.personalLicenceHint,
+            onChanged: (v) => _update((d) => d.copyWith(drivingLicence: v)),
+          ),
         ),
-      ),
-      _fieldRow(
-        PersonalField.maritalStatus,
-        AppStrings.personalFieldMarital,
-        shown,
-        toggle,
-        _InlineField(
-          initial: details.maritalStatus,
-          hint: AppStrings.personalMaritalHint,
-          onChanged: (v) => _update((d) => d.copyWith(maritalStatus: v)),
+      if (style.allows(PersonalField.maritalStatus))
+        _fieldRow(
+          PersonalField.maritalStatus,
+          AppStrings.personalFieldMarital,
+          shown,
+          toggle,
+          _InlineField(
+            initial: details.maritalStatus,
+            hint: AppStrings.personalMaritalHint,
+            onChanged: (v) => _update((d) => d.copyWith(maritalStatus: v)),
+          ),
         ),
-      ),
+      if (style.allows(PersonalField.workPermit))
+        _fieldRow(
+          PersonalField.workPermit,
+          AppStrings.personalFieldWorkPermit,
+          shown,
+          toggle,
+          _InlineField(
+            initial: details.workPermit,
+            hint: AppStrings.personalWorkPermitHint,
+            onChanged: (v) => _update((d) => d.copyWith(workPermit: v)),
+          ),
+        ),
       if (_more) ...[
-        _fieldRow(
-          PersonalField.religion,
-          AppStrings.personalFieldReligion,
-          shown,
-          toggle,
-          _InlineField(
-            initial: details.religion,
-            hint: AppStrings.personalReligionHint,
-            onChanged: (v) => _update((d) => d.copyWith(religion: v)),
-          ),
-        ),
-        _fieldRow(
-          PersonalField.gender,
-          AppStrings.personalFieldGender,
-          shown,
-          toggle,
-          _InlineField(
-            initial: details.gender,
-            hint: AppStrings.personalGenderHint,
-            onChanged: (v) => _update((d) => d.copyWith(gender: v)),
-          ),
-        ),
-        for (final row in details.customRows)
-          _CustomRowTile(
-            key: ValueKey(row.id),
-            row: row,
-            onChanged: _updateRow,
-            onRemove: () => _update(
-              (d) => d.copyWith(
-                customRows: [
-                  for (final r in d.customRows)
-                    if (r.id != row.id) r,
-                ],
-              ),
+        if (style.allows(PersonalField.religion))
+          _fieldRow(
+            PersonalField.religion,
+            AppStrings.personalFieldReligion,
+            shown,
+            toggle,
+            _InlineField(
+              initial: details.religion,
+              hint: AppStrings.personalReligionHint,
+              onChanged: (v) => _update((d) => d.copyWith(religion: v)),
             ),
           ),
+        if (style.allows(PersonalField.gender))
+          _fieldRow(
+            PersonalField.gender,
+            AppStrings.personalFieldGender,
+            shown,
+            toggle,
+            _InlineField(
+              initial: details.gender,
+              hint: AppStrings.personalGenderHint,
+              onChanged: (v) => _update((d) => d.copyWith(gender: v)),
+            ),
+          ),
+        if (style.allowsCustomRows)
+          for (final row in details.customRows)
+            _CustomRowTile(
+              key: ValueKey(row.id),
+              row: row,
+              onChanged: _updateRow,
+              onRemove: () => _update(
+                (d) => d.copyWith(
+                  customRows: [
+                    for (final r in d.customRows)
+                      if (r.id != row.id) r,
+                  ],
+                ),
+              ),
+            ),
       ],
     ];
 
@@ -219,21 +250,22 @@ class _PersonalDetailsCardState extends ConsumerState<PersonalDetailsCard> {
           ),
         ),
         const SizedBox(height: AppSpacing.s10),
-        TextButton.icon(
-          style: TextButton.styleFrom(
-            alignment: Alignment.centerLeft,
-            minimumSize: const Size.fromHeight(AppSpacing.minTouchTarget),
+        if (hasMore)
+          TextButton.icon(
+            style: TextButton.styleFrom(
+              alignment: Alignment.centerLeft,
+              minimumSize: const Size.fromHeight(AppSpacing.minTouchTarget),
+            ),
+            onPressed: () => setState(() => _more = !_more),
+            icon: Icon(_more ? Icons.remove_rounded : Icons.add_rounded),
+            label: Text(
+              _more
+                  ? AppStrings.personalFewerFields
+                  : AppStrings.personalMoreFields,
+              textAlign: TextAlign.start,
+            ),
           ),
-          onPressed: () => setState(() => _more = !_more),
-          icon: Icon(_more ? Icons.remove_rounded : Icons.add_rounded),
-          label: Text(
-            _more
-                ? AppStrings.personalFewerFields
-                : AppStrings.personalMoreFields,
-            textAlign: TextAlign.start,
-          ),
-        ),
-        if (_more)
+        if (_more && style.allowsCustomRows)
           TextButton.icon(
             style: TextButton.styleFrom(
               alignment: Alignment.centerLeft,
@@ -247,9 +279,15 @@ class _PersonalDetailsCardState extends ConsumerState<PersonalDetailsCard> {
             label: const Text(AppStrings.personalAddRow),
           ),
         const SizedBox(height: AppSpacing.s6),
-        const _PrivacyNote(),
-        const SizedBox(height: AppSpacing.s16),
-        _DeclarationTile(draft: draft),
+        _PrivacyNote(
+          text: style == CvStyle.europe
+              ? AppStrings.personalEuropeNote
+              : AppStrings.personalPrivacyNote,
+        ),
+        if (style.allows(PersonalField.declaration)) ...[
+          const SizedBox(height: AppSpacing.s16),
+          _DeclarationTile(draft: draft),
+        ],
       ],
     );
   }
@@ -432,7 +470,9 @@ class _CustomRowTile extends StatelessWidget {
 }
 
 class _PrivacyNote extends StatelessWidget {
-  const _PrivacyNote();
+  const _PrivacyNote({required this.text});
+
+  final String text;
 
   @override
   Widget build(BuildContext context) {
@@ -450,7 +490,7 @@ class _PrivacyNote extends StatelessWidget {
           const SizedBox(width: AppSpacing.s10),
           Expanded(
             child: Text(
-              AppStrings.personalPrivacyNote,
+              text,
               style: AppTextStyles.bodySm.copyWith(color: AppColors.onAccent),
             ),
           ),

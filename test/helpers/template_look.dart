@@ -4,9 +4,10 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dar
 import 'package:image/image.dart' as img;
 
 /// What makes each template look like itself, read from the pixels of a
-/// rendered page 1 (the preview image or a rasterized PDF page). All five are
-/// single column, Helvetica (Noto Sans Bengali for Bangla), greyscale, with
-/// the photo top right when there is one. See docs/qa/templates/IDENTITY.md.
+/// rendered page 1 (the preview image or a rasterized PDF page). All six are
+/// Helvetica (Noto Sans Bengali for Bangla), greyscale, with the photo top
+/// right when there is one; five are single column, Europe puts the dates in
+/// a left column beside each entry. See docs/qa/templates/IDENTITY.md.
 ///
 /// | template     | header                         | section titles            |
 /// |--------------|--------------------------------|---------------------------|
@@ -15,6 +16,7 @@ import 'package:image/image.dart' as img;
 /// | minimal      | name centred, grey700 0.9 rule | UPPERCASE, no rule        |
 /// | professional | name left, grey900 1.6pt rule  | UPPERCASE, grey900 1pt    |
 /// | fresher      | name left, grey600 0.9 rule    | UPPERCASE, grey500 rule   |
+/// | europe       | name left, grey800 2pt rule    | UPPERCASE, small bar, no rule |
 ///
 /// Fresher also puts Education and Projects before Experience; that order is
 /// checked on the PDF text, not here.
@@ -52,6 +54,10 @@ class TemplateLook {
     bool within(int? value, int low, int high) =>
         value != null && value >= low && value <= high;
 
+    if (nameLeft <= 40 && rules.length == 1 && within(header, 40, 100)) {
+      // A header rule and nothing under the section titles but a short bar.
+      return CvTemplate.europe;
+    }
     if (nameLeft > 40) {
       // Centred name: only Minimal, whose titles have no rule.
       return section == null && within(header, 70, 125)

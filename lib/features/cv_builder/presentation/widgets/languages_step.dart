@@ -8,6 +8,8 @@ import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/core/widgets/app_text_field.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
+import 'package:careermatebd/features/cv_builder/domain/entities/cefr_level.dart';
+import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/language_info.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,7 +30,10 @@ class LanguagesStep extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final languages = ref.watch(cvBuilderControllerProvider).draft.languages;
+    final draft = ref.watch(cvBuilderControllerProvider).draft;
+    final languages = draft.languages;
+    // The Europe style asks for CEFR levels (A1-C2) instead of free words.
+    final cefr = draft.style == CvStyle.europe;
     final notifier = ref.read(cvBuilderControllerProvider.notifier);
 
     return Column(
@@ -55,6 +60,7 @@ class LanguagesStep extends ConsumerWidget {
                     language: languages[i],
                     onTap: () => _openSheet(
                       context,
+                      cefr: cefr,
                       initial: languages[i],
                       onSave: notifier.updateLanguage,
                       onDelete: () => notifier.removeLanguage(languages[i].id),
@@ -68,7 +74,8 @@ class LanguagesStep extends ConsumerWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
-            onPressed: () => _openSheet(context, onSave: notifier.addLanguage),
+            onPressed: () =>
+                _openSheet(context, cefr: cefr, onSave: notifier.addLanguage),
             style: TextButton.styleFrom(
               minimumSize: const Size(0, AppSpacing.minTouchTarget),
               foregroundColor: AppColors.primary,
@@ -89,6 +96,7 @@ class LanguagesStep extends ConsumerWidget {
 
   Future<void> _openSheet(
     BuildContext context, {
+    required bool cefr,
     LanguageInfo? initial,
     required ValueChanged<LanguageInfo> onSave,
     VoidCallback? onDelete,
@@ -97,8 +105,12 @@ class LanguagesStep extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (context) =>
-          _LanguageSheet(initial: initial, onSave: onSave, onDelete: onDelete),
+      builder: (context) => _LanguageSheet(
+        cefr: cefr,
+        initial: initial,
+        onSave: onSave,
+        onDelete: onDelete,
+      ),
     );
   }
 }
@@ -149,8 +161,14 @@ class _LanguageRow extends StatelessWidget {
 }
 
 class _LanguageSheet extends StatefulWidget {
-  const _LanguageSheet({this.initial, required this.onSave, this.onDelete});
+  const _LanguageSheet({
+    required this.cefr,
+    this.initial,
+    required this.onSave,
+    this.onDelete,
+  });
 
+  final bool cefr;
   final LanguageInfo? initial;
   final ValueChanged<LanguageInfo> onSave;
   final VoidCallback? onDelete;
@@ -169,7 +187,9 @@ class _LanguageSheetState extends State<_LanguageSheet> {
     super.initState();
     _name = TextEditingController(text: widget.initial?.name ?? '');
     final saved = widget.initial?.proficiency ?? '';
-    _proficiency = LanguagesStep.levels.contains(saved)
+    _proficiency = widget.cefr
+        ? (CefrLevel.fromProficiency(saved) ?? CefrLevel.b2).code
+        : LanguagesStep.levels.contains(saved)
         ? saved
         : LanguagesStep.levels.first;
   }
@@ -231,17 +251,32 @@ class _LanguageSheetState extends State<_LanguageSheet> {
               ),
               const SizedBox(height: AppSpacing.s14),
               DropdownButtonFormField<String>(
+                // CEFR labels ("B2 - Upper intermediate") are long.
+                isExpanded: true,
                 initialValue: _proficiency,
-                decoration: const InputDecoration(
-                  labelText: AppStrings.builderProficiency,
+                decoration: InputDecoration(
+                  labelText: widget.cefr
+                      ? AppStrings.builderLanguageLevel
+                      : AppStrings.builderProficiency,
                 ),
-                items: [
-                  for (final level in LanguagesStep.levels)
-                    DropdownMenuItem<String>(value: level, child: Text(level)),
-                ],
+                items: widget.cefr
+                    ? [
+                        for (final level in CefrLevel.values)
+                          DropdownMenuItem<String>(
+                            value: level.code,
+                            child: Text(level.label),
+                          ),
+                      ]
+                    : [
+                        for (final level in LanguagesStep.levels)
+                          DropdownMenuItem<String>(
+                            value: level,
+                            child: Text(level),
+                          ),
+                      ],
                 onChanged: (value) {
                   setState(() {
-                    _proficiency = value ?? LanguagesStep.levels.first;
+                    _proficiency = value ?? _proficiency;
                   });
                 },
               ),
