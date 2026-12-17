@@ -1,3 +1,4 @@
+import 'dart:convert' show latin1;
 import 'dart:typed_data';
 
 import 'package:careermatebd/app/constants/app_strings.dart';
@@ -5,6 +6,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/shared/services/pdf/bangla_word_rasterizer.dart';
+import 'package:careermatebd/shared/services/pdf/cv_pdf_europe_builder.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_market_blocks.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_template_builders.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_text.dart';
@@ -42,7 +44,7 @@ class CvPdfService {
   }) async {
     final fonts = await _banglaFonts();
 
-    pw.Document build(CvPdfText text) {
+    pw.Document build(CvPdfText text, {required bool compact}) {
       final document = pw.Document(
         compress: compress,
         title: profile.displayTitle,
@@ -54,6 +56,7 @@ class CvPdfService {
         fallbackFonts: [?fonts?.regular],
         text: text,
         exportDate: exportDate,
+        compact: compact,
       );
       document.addPage(
         _buildPage(
@@ -66,32 +69,51 @@ class CvPdfService {
       return document;
     }
 
-    if (fonts == null) {
-      return build(CvPdfText.plain).save();
-    }
-    CvPdfText shaped() =>
-        CvPdfText(rasterizer: _bangla, textLayerFont: fonts.regular);
-
-    var text = shaped();
-    var document = build(text);
-    // A CV without Bangla (or whose words are all drawn already) is done in
-    // one pass. Otherwise draw the new words and lay the CV out again.
-    if (text.missing.isNotEmpty) {
-      try {
-        await _bangla.rasterize(
-          text.missing,
-          regular: fonts.regularData,
-          bold: fonts.boldData,
-        );
-        text = shaped();
-        document = build(text);
-      } catch (error, stack) {
-        // Keep the export working: the Bangla prints unshaped, as before.
-        debugPrint('Bangla shaping failed: $error\n$stack');
+    Future<Uint8List> render({required bool compact}) async {
+      if (fonts == null) {
+        return build(CvPdfText.plain, compact: compact).save();
       }
+      CvPdfText shaped() =>
+          CvPdfText(rasterizer: _bangla, textLayerFont: fonts.regular);
+
+      var text = shaped();
+      var document = build(text, compact: compact);
+      // A CV without Bangla (or whose words are all drawn already) is done in
+      // one pass. Otherwise draw the new words and lay the CV out again.
+      if (text.missing.isNotEmpty) {
+        try {
+          await _bangla.rasterize(
+            text.missing,
+            regular: fonts.regularData,
+            bold: fonts.boldData,
+          );
+          text = shaped();
+          document = build(text, compact: compact);
+        } catch (error, stack) {
+          // Keep the export working: the Bangla prints unshaped, as before.
+          debugPrint('Bangla shaping failed: $error\n$stack');
+        }
+      }
+      return document.save();
     }
-    return document.save();
+
+    final bytes = await render(compact: false);
+    // The Europe design promises one or two pages: a CV that runs longer is
+    // laid out again with tighter margins, type and spacing.
+    if (profile.template == CvTemplate.europe &&
+        pageCount(bytes) > europeMaxPages) {
+      return render(compact: true);
+    }
+    return bytes;
   }
+
+  /// The most pages the Europe design aims for.
+  static const int europeMaxPages = 2;
+
+  /// Pages in a saved PDF: the page objects (not the page tree, `/Pages`) are
+  /// written uncompressed.
+  static int pageCount(Uint8List pdf) =>
+      RegExp(r'/Type\s*/Page\b').allMatches(latin1.decode(pdf)).length;
 
   static PdfPageFormat pageFormatFor(PaperSize size) =>
       size == PaperSize.letter ? PdfPageFormat.letter : PdfPageFormat.a4;
@@ -139,6 +161,9 @@ class CvPdfService {
         profile: profile,
         pageFormat: pageFormat,
       ),
+      CvTemplate.europe => CvPdfEuropeBuilder(
+        extras,
+      ).build(profile: profile, pageFormat: pageFormat),
     };
   }
 

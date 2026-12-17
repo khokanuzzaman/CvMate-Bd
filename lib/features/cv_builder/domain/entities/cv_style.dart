@@ -4,7 +4,8 @@
 enum CvStyle {
   international,
   gulf,
-  southAsia;
+  southAsia,
+  europe;
 
   static CvStyle? tryParse(Object? raw) {
     for (final value in values) {
@@ -35,7 +36,32 @@ enum CvStyle {
       PersonalField.declaration,
       PersonalField.signature,
     },
+    // Europe keeps personal details to a minimum: all optional, all off.
+    CvStyle.europe => const {},
   };
+
+  /// The personal fields this style offers in the builder and may print. A
+  /// field outside this set is hidden from the form and never printed, even if
+  /// data for it is stored (it is kept, not deleted). Europe leaves out
+  /// religion, marital status, date of birth, gender, passport, declaration and
+  /// signature on purpose: they are not expected on a European CV.
+  Set<PersonalField> get availableFields => switch (this) {
+    CvStyle.europe => const {
+      PersonalField.photo,
+      PersonalField.nationality,
+      PersonalField.workPermit,
+    },
+    _ => {
+      for (final field in PersonalField.values)
+        if (field != PersonalField.workPermit) field,
+    },
+  };
+
+  bool allows(PersonalField field) => availableFields.contains(field);
+
+  /// Europe prints no free-form detail rows either, so nothing from another
+  /// style's rows (for example a "Father's name" row) can reach the PDF.
+  bool get allowsCustomRows => this != CvStyle.europe;
 }
 
 enum PaperSize {
@@ -64,7 +90,10 @@ enum PersonalField {
   religion,
   gender,
   declaration,
-  signature;
+  signature,
+  // Europe only: "Work permit: EU Blue Card". Added last: fields are stored by
+  // name, so the order does not matter, but keep old ones first.
+  workPermit;
 
   static PersonalField? tryParse(Object? raw) {
     for (final value in values) {

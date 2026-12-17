@@ -167,6 +167,11 @@ class _StyleCard extends StatelessWidget {
         AppColors.primary,
         Icons.description_outlined,
       ),
+      CvStyle.europe => (
+        AppColors.primarySoft,
+        AppColors.primary,
+        Icons.euro_rounded,
+      ),
     };
 
     return Semantics(

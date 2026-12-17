@@ -386,7 +386,8 @@ enum GoalProperty implements AnalyticsValue {
 enum MarketProperty implements AnalyticsValue {
   bangladesh,
   gulf,
-  international;
+  europe,
+  other;
 
   @override
   String get wire => _snake(name);

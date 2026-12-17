@@ -1,4 +1,4 @@
-enum CvTemplate { classic, modern, minimal, professional, fresher }
+enum CvTemplate { classic, modern, minimal, professional, fresher, europe }
 
 extension CvTemplateX on CvTemplate {
   String get label => switch (this) {
@@ -7,6 +7,7 @@ extension CvTemplateX on CvTemplate {
     CvTemplate.minimal => 'Minimal',
     CvTemplate.professional => 'Professional',
     CvTemplate.fresher => 'Fresher',
+    CvTemplate.europe => 'Europe',
   };
 
   String get description => switch (this) {
@@ -15,5 +16,7 @@ extension CvTemplateX on CvTemplate {
     CvTemplate.minimal => 'Compact, text-first layout for ATS readability.',
     CvTemplate.professional => 'Formal structure for corporate applications.',
     CvTemplate.fresher => 'Highlights projects and education over experience.',
+    CvTemplate.europe =>
+      'Europass-style: dates on the left, languages with CEFR levels.',
   };
 }

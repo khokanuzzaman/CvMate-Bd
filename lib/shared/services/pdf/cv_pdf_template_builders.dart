@@ -30,8 +30,8 @@ final class CvPdfTemplateBuilders {
     required PdfPageFormat pageFormat,
   }) {
     return pw.MultiPage(
-      pageTheme: _pageTheme(pageFormat, extras),
-      footer: _pageFooter,
+      pageTheme: pageTheme(pageFormat, extras),
+      footer: pageFooter,
       build: (context) => [
         CvPdfMarketBlocks.headerWithPhoto(profile, _classicHeader(profile)),
         pw.SizedBox(height: 18),
@@ -54,8 +54,8 @@ final class CvPdfTemplateBuilders {
     required PdfPageFormat pageFormat,
   }) {
     return pw.MultiPage(
-      pageTheme: _pageTheme(pageFormat, extras),
-      footer: _pageFooter,
+      pageTheme: pageTheme(pageFormat, extras),
+      footer: pageFooter,
       build: (context) => [
         CvPdfMarketBlocks.headerWithPhoto(profile, _modernHeader(profile)),
         pw.SizedBox(height: 18),
@@ -78,8 +78,8 @@ final class CvPdfTemplateBuilders {
     required PdfPageFormat pageFormat,
   }) {
     return pw.MultiPage(
-      pageTheme: _pageTheme(pageFormat, extras),
-      footer: _pageFooter,
+      pageTheme: pageTheme(pageFormat, extras),
+      footer: pageFooter,
       build: (context) => [
         CvPdfMarketBlocks.headerWithPhoto(profile, _minimalHeader(profile)),
         pw.SizedBox(height: 18),
@@ -102,8 +102,8 @@ final class CvPdfTemplateBuilders {
     required PdfPageFormat pageFormat,
   }) {
     return pw.MultiPage(
-      pageTheme: _pageTheme(pageFormat, extras),
-      footer: _pageFooter,
+      pageTheme: pageTheme(pageFormat, extras),
+      footer: pageFooter,
       build: (context) => [
         CvPdfMarketBlocks.headerWithPhoto(
           profile,
@@ -129,8 +129,8 @@ final class CvPdfTemplateBuilders {
     required PdfPageFormat pageFormat,
   }) {
     return pw.MultiPage(
-      pageTheme: _pageTheme(pageFormat, extras),
-      footer: _pageFooter,
+      pageTheme: pageTheme(pageFormat, extras),
+      footer: pageFooter,
       build: (context) => [
         CvPdfMarketBlocks.headerWithPhoto(profile, _fresherHeader(profile)),
         pw.SizedBox(height: 18),
@@ -150,13 +150,16 @@ final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.PageTheme _pageTheme(
+  /// The page setup every design shares. [margin] lets the Europe design
+  /// tighten it when a CV would run past two pages.
+  static pw.PageTheme pageTheme(
     PdfPageFormat pageFormat,
-    CvPdfContext extras,
-  ) {
+    CvPdfContext extras, {
+    pw.EdgeInsets margin = const pw.EdgeInsets.fromLTRB(30, 28, 30, 28),
+  }) {
     return pw.PageTheme(
       pageFormat: pageFormat,
-      margin: const pw.EdgeInsets.fromLTRB(30, 28, 30, 28),
+      margin: margin,
       theme: pw.ThemeData.withFont(
         base: pw.Font.helvetica(),
         bold: pw.Font.helveticaBold(),
@@ -169,7 +172,8 @@ final class CvPdfTemplateBuilders {
     );
   }
 
-  static pw.Widget _pageFooter(pw.Context context) {
+  /// "Page 1 of 2", bottom right.
+  static pw.Widget pageFooter(pw.Context context) {
     return pw.Align(
       alignment: pw.Alignment.centerRight,
       child: pw.Text(
@@ -411,7 +415,7 @@ final class CvPdfTemplateBuilders {
     final widgets = <pw.Widget>[];
 
     for (final section in profile.visibleSections) {
-      final title = section.titleOr(_defaultTitle(section.kind));
+      final title = section.titleOr(defaultSectionTitle(section.kind));
       switch (section.kind) {
         case CvSectionKind.summary:
           _appendSimpleSection(
@@ -484,7 +488,7 @@ final class CvPdfTemplateBuilders {
   }
 
   /// What a section is called in the PDF unless the user renamed it.
-  static String _defaultTitle(CvSectionKind kind) => switch (kind) {
+  static String defaultSectionTitle(CvSectionKind kind) => switch (kind) {
     CvSectionKind.summary => 'Professional Summary',
     CvSectionKind.objective => 'Career Objective',
     CvSectionKind.education => 'Education',

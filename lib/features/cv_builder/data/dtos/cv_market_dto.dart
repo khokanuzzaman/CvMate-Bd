@@ -80,6 +80,7 @@ abstract final class CvMarketDto {
     'maritalStatus': details.maritalStatus,
     'religion': details.religion,
     'gender': details.gender,
+    'workPermit': details.workPermit,
     'customRows': [
       for (final row in details.customRows)
         {
@@ -124,6 +125,7 @@ abstract final class CvMarketDto {
       maritalStatus: _string(map['maritalStatus']),
       religion: _string(map['religion']),
       gender: _string(map['gender']),
+      workPermit: _string(map['workPermit']),
       customRows: rows,
     );
   }

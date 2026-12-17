@@ -81,7 +81,16 @@ class CvProfile {
   final Uint8List? photo;
   final Uint8List? signature;
 
-  bool isFieldShown(PersonalField field) => shownFields.contains(field);
+  /// What is actually printed: the switched-on fields the CV's [style] allows.
+  /// A style's hidden fields (Europe: religion, marital status, ...) never
+  /// print, even when their data or an old switch is still stored.
+  Set<PersonalField> get printedFields => {
+    for (final field in shownFields)
+      if (style.allows(field)) field,
+  };
+
+  bool isFieldShown(PersonalField field) =>
+      shownFields.contains(field) && style.allows(field);
 
   /// The photo, only when it is both added and switched on.
   Uint8List? get photoToShow =>
