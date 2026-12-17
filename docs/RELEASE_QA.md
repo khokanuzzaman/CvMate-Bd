@@ -84,6 +84,12 @@ Also check:
 
 - [ ] As a **free** user, use all 5 AI actions. The 6th shows "You've used all
       your AI actions" and opens the paywall (source `ai_quota`).
+- [ ] The paywall opened by the AI limit keeps its own title, "You've used
+      your free AI uses". Opened from anywhere else, its title is "A tailored
+      CV and cover letter for every job you apply to".
+- [ ] The paywall lists only what Pro gives: "Unlimited PDF downloads",
+      "100 AI uses a month", "Match every CV to a job". "Just this CV" is
+      visible without scrolling, tagged *No subscription*.
 - [ ] The paywall shows store prices (not hard-coded), with no plan
       pre-selected.
 - [ ] Close the paywall without buying: a sheet asks "Before you go: what

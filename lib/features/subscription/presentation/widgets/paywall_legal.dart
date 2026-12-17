@@ -6,6 +6,7 @@ import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/features/profile/presentation/widgets/profile_dialogs.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_plans.dart';
 import 'package:careermatebd/shared/services/billing/billing_models.dart';
+import 'package:careermatebd/shared/services/entitlement/free_tier.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -89,6 +90,7 @@ class PaywallLegal extends StatelessWidget {
       return AppStrings.paywallOneTimeTerms(
         price: package.priceLabel,
         account: account,
+        aiUses: FreeTier.oneCvAiActions,
       );
     }
     final trial = package.freeTrial;
