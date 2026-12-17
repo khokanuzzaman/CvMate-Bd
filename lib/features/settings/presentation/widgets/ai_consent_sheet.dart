@@ -42,7 +42,10 @@ class AiConsentSheet extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.auto_awesome_outlined, color: AppColors.primary),
+                const Icon(
+                  Icons.auto_awesome_outlined,
+                  color: AppColors.primary,
+                ),
                 const SizedBox(width: AppSpacing.s8),
                 Expanded(
                   child: Text(

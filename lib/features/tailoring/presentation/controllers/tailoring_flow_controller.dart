@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:careermatebd/features/ats_checker/presentation/controllers/ats_checker_controller.dart';
 import 'package:careermatebd/features/cover_letter/presentation/controllers/cover_letter_controller.dart';
+import 'package:careermatebd/features/tailoring/domain/entities/tailor_outcome.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -106,23 +106,10 @@ class TailoringFlowController extends Notifier<TailoringPage> {
   }
 }
 
-/// Keyword coverage of the tailored CV (with the user's edits applied) against
-/// the job post, from the same offline ATS engine as the first analysis.
-/// Null until there is a tailoring result, and for a job post the keyword
-/// matcher cannot read (mostly non-Latin script).
-final tailoredMatchPercentProvider = Provider.autoDispose<int?>((ref) {
-  final state = ref.watch(tailoringControllerProvider);
-  if (state.result == null) {
-    return null;
-  }
-  final tailored = ref
-      .read(tailoringControllerProvider.notifier)
-      .buildTailoredCv();
-  if (tailored == null) {
-    return null;
-  }
-  final report = ref
-      .read(atsRuleEngineProvider)
-      .analyzeJobPost(profile: tailored, jobPostText: state.jobPostText.trim());
-  return report.keywordMatchSupported ? report.matchPercentage : null;
+/// The job match before and after tailoring, live with the user's edits on
+/// the result page. Null until there is a result, and for a job post the
+/// scorer cannot read.
+final tailorOutcomeProvider = Provider.autoDispose<TailorOutcome?>((ref) {
+  ref.watch(tailoringControllerProvider);
+  return ref.read(tailoringControllerProvider.notifier).tailorOutcome();
 });

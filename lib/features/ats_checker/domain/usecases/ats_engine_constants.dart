@@ -63,7 +63,16 @@ const Set<String> atsStopWords = {
   'than', 'then', 'because', 'while', 'during', 'after', 'before', 'up', 'off',
   // Auxiliary / common verbs
   'is', 'am', 'are', 'was', 'were', 'be', 'been', 'being', 'has', 'have', 'had',
-  'do', 'does', 'did', 'will', 'would', 'shall', 'should', 'can', 'could', 'may',
+  'do',
+  'does',
+  'did',
+  'will',
+  'would',
+  'shall',
+  'should',
+  'can',
+  'could',
+  'may',
   'might', 'must', 'get', 'got', 'using', 'use', 'used', 'include', 'includes',
   'including', 'ensure', 'ensuring', 'help', 'helping',
   // Generic filler
@@ -113,7 +122,21 @@ const Map<String, String> atsKeywordDisplayOverrides = {
 /// Keywords that a "Training / Certifications" section can plausibly cover.
 /// Kept small and role-agnostic (extend as new certifiable skills come up).
 const Set<String> atsTrainableKeywords = {
-  'excel', 'firebase', 'flutter', 'git', 'github', 'power bi', 'rest api',
-  'sql', 'ui/ux', 'first aid', 'cpr', 'accounting', 'bookkeeping', 'quickbooks',
-  'photoshop', 'illustrator', 'autocad',
+  'excel',
+  'firebase',
+  'flutter',
+  'git',
+  'github',
+  'power bi',
+  'rest api',
+  'sql',
+  'ui/ux',
+  'first aid',
+  'cpr',
+  'accounting',
+  'bookkeeping',
+  'quickbooks',
+  'photoshop',
+  'illustrator',
+  'autocad',
 };

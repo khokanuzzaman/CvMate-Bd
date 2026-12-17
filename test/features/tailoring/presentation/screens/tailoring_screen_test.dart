@@ -9,6 +9,9 @@ import 'package:careermatebd/core/widgets/score_ring.dart';
 import 'package:careermatebd/features/cover_letter/presentation/controllers/cover_letter_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_flow_controller.dart';
+import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_outcome_panel.dart';
+import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_result_cards.dart';
+import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_record.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_service.dart';
 import 'package:material_ui/material_ui.dart';
@@ -70,6 +73,23 @@ VoidCallback? _onPressed(WidgetTester tester, String label) => tester
 
 AppChipVariant _chipVariant(WidgetTester tester, String label) =>
     tester.widget<AppChip>(find.widgetWithText(AppChip, label)).variant;
+
+/// A chip in the result page's skills card (the match panel above may repeat
+/// the keyword).
+AppChipVariant _skillChipVariant(WidgetTester tester, String label) => tester
+    .widget<AppChip>(
+      find.descendant(
+        of: find.byType(TailoredSkillsCard),
+        matching: find.widgetWithText(AppChip, label),
+      ),
+    )
+    .variant;
+
+/// A chip in the before/after panel.
+Finder _panelChip(String label) => find.descendant(
+  of: find.byType(TailorOutcomePanel),
+  matching: find.widgetWithText(AppChip, label),
+);
 
 void main() {
   testWidgets('an AI error snackbar does not cover "Tailor my CV"', (
@@ -232,8 +252,8 @@ void main() {
       expect(find.text(AppStrings.tailorAiTailored), findsOneWidget);
 
       // Skills the CV does not list are filled; ones it has are outlined.
-      expect(_chipVariant(tester, 'Next.js'), AppChipVariant.selected);
-      expect(_chipVariant(tester, 'React'), AppChipVariant.neutral);
+      expect(_skillChipVariant(tester, 'Next.js'), AppChipVariant.selected);
+      expect(_skillChipVariant(tester, 'React'), AppChipVariant.neutral);
 
       // Before / after: the original is struck through, the new one keeps its
       // [add %] placeholder highlighted.
@@ -250,15 +270,50 @@ void main() {
       );
     });
 
-    testWidgets('the badge is the real match of the tailored CV', (
+    testWidgets('shows "Job match before → after" with the keywords gained', (
       tester,
     ) async {
       final app = await _open(tester);
       await _toResult(tester);
 
-      final percent = app.container.read(tailoredMatchPercentProvider);
-      expect(percent, isNotNull);
-      expect(find.text(AppStrings.tailorMatchBadge(percent!)), findsOneWidget);
+      final outcome = app.container.read(tailorOutcomeProvider)!;
+      expect(outcome.improved, isTrue);
+      expect(
+        find.text('${outcome.match.before}% → ${outcome.match.after}%'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(AppStrings.tailorOutcomeGained.toUpperCase()),
+        findsOneWidget,
+      );
+      expect(_panelChip(outcome.gainedKeywords.first), findsOneWidget);
+    });
+
+    testWidgets('says so when the match did not rise, and lists what is '
+        'still missing', (tester) async {
+      final app = await _open(tester);
+      final cv = designCv();
+      app.ai.tailorSuggestion = CvTailoringSuggestion(
+        tailoredSummary: cv.professionalSummary,
+        emphasizedSkills: const [],
+        rewrittenBullets: const [],
+        language: AiOutputLanguage.english,
+      );
+      await _toResult(tester);
+
+      final outcome = app.container.read(tailorOutcomeProvider)!;
+      expect(outcome.match.after, outcome.match.before);
+      expect(find.text(AppStrings.tailorOutcomeSame), findsOneWidget);
+      expect(find.text(AppStrings.tailorOutcomeNoGainBody), findsOneWidget);
+      expect(
+        find.text(AppStrings.tailorOutcomeGained.toUpperCase()),
+        findsNothing,
+      );
+      expect(
+        find.text(AppStrings.tailorOutcomeStillMissing.toUpperCase()),
+        findsOneWidget,
+      );
+      expect(_panelChip(outcome.stillMissing.first), findsOneWidget);
     });
 
     testWidgets('Edit changes the tailoring state (summary, skills, bullet)', (

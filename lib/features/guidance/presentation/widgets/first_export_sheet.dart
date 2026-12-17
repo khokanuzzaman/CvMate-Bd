@@ -4,14 +4,20 @@ import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
+import 'package:careermatebd/core/widgets/job_match_change.dart';
+import 'package:careermatebd/features/cv_builder/domain/entities/tailor_match.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the user picked on the first-export sheet.
 enum FirstExportChoice { share, tailor }
 
 /// "Your CV is ready", once, after the first successful export: Share, or
-/// "Tailor it to a job post next". Null when closed.
-Future<FirstExportChoice?> showFirstExportSheet(BuildContext context) {
+/// "Tailor it to a job post next". Null when closed. For a tailored CV,
+/// [tailorMatch] adds its job match before and after.
+Future<FirstExportChoice?> showFirstExportSheet(
+  BuildContext context, {
+  TailorMatch? tailorMatch,
+}) {
   return showModalBottomSheet<FirstExportChoice>(
     context: context,
     isScrollControlled: true,
@@ -19,12 +25,14 @@ Future<FirstExportChoice?> showFirstExportSheet(BuildContext context) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadii.card)),
     ),
-    builder: (context) => const _FirstExportSheet(),
+    builder: (context) => _FirstExportSheet(tailorMatch: tailorMatch),
   );
 }
 
 class _FirstExportSheet extends StatelessWidget {
-  const _FirstExportSheet();
+  const _FirstExportSheet({this.tailorMatch});
+
+  final TailorMatch? tailorMatch;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +66,14 @@ class _FirstExportSheet extends StatelessWidget {
               AppStrings.firstExportBody,
               style: AppTextStyles.body.copyWith(color: AppColors.muted),
             ),
+            if (tailorMatch case final match?) ...[
+              const SizedBox(height: AppSpacing.s14),
+              JobMatchChange(
+                before: match.before,
+                after: match.after,
+                animate: true,
+              ),
+            ],
             const SizedBox(height: AppSpacing.s20),
             PrimaryButton(
               label: AppStrings.firstExportShare,

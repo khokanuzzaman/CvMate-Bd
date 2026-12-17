@@ -8,6 +8,7 @@ import 'package:careermatebd/core/widgets/custom_card.dart';
 import 'package:careermatebd/core/widgets/custom_empty_state.dart';
 import 'package:careermatebd/core/widgets/custom_error_view.dart';
 import 'package:careermatebd/core/widgets/custom_loading_view.dart';
+import 'package:careermatebd/core/widgets/job_match_change.dart';
 import 'package:careermatebd/features/auth/presentation/controllers/auth_session_provider.dart';
 import 'package:careermatebd/features/cv_builder/data/cv_cloud_sync.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
@@ -358,6 +359,10 @@ class _CvListCard extends StatelessWidget {
               if (isActiveDraft) const Chip(label: Text('Current draft')),
             ],
           ),
+          if (cv.tailorMatch case final match?) ...[
+            const SizedBox(height: 12),
+            JobMatchChange(before: match.before, after: match.after),
+          ],
           const SizedBox(height: 16),
           Row(
             children: [

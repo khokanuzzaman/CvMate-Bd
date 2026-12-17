@@ -23,12 +23,14 @@ class CvProfileDto {
   /// - 3: adds the market style: `style`, `paperSize`, `shownFields`,
   ///   `personalDetails`, `declaration`, `photo`, `signature` (see
   ///   [CvMarketDto]). Older CVs read as international with nothing shown.
+  /// - 4: adds `tailorMatch` (`before`, `after`: the job match percentages of a
+  ///   tailored CV). Older CVs have none.
   ///
   /// Changes are additive: every field older versions read is still written
   /// unchanged, and unknown keys are ignored on read, so an older app reading a
   /// newer document still sees a complete CV (it just won't show the custom
   /// sections or the custom order).
-  static const int schemaVersion = 3;
+  static const int schemaVersion = 4;
 
   final CvProfile profile;
 

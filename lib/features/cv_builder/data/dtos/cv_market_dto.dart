@@ -5,6 +5,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_declaration.
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/personal_details.dart';
+import 'package:careermatebd/features/cv_builder/domain/entities/tailor_match.dart';
 
 /// The market-style part of a stored CV (schema 3): style, paper size, which
 /// personal fields are shown, the details, declaration, photo and signature.
@@ -31,6 +32,8 @@ abstract final class CvMarketDto {
       if (profile.photo != null) 'photo': base64Encode(profile.photo!),
       if (profile.signature != null)
         'signature': base64Encode(profile.signature!),
+      if (profile.tailorMatch case final match?)
+        'tailorMatch': {'before': match.before, 'after': match.after},
     };
   }
 
@@ -67,6 +70,7 @@ abstract final class CvMarketDto {
       ),
       photo: _bytes(map['photo']),
       signature: _bytes(map['signature']),
+      tailorMatch: _tailorMatch(map['tailorMatch']),
     );
   }
 
@@ -133,6 +137,19 @@ abstract final class CvMarketDto {
       return const {};
     }
     return {for (final entry in raw) ?PersonalField.tryParse(entry)};
+  }
+
+  static TailorMatch? _tailorMatch(Object? raw) {
+    final map = _map(raw);
+    final before = map?['before'];
+    final after = map?['after'];
+    if (before is! int || after is! int) {
+      return null;
+    }
+    return TailorMatch(
+      before: before.clamp(0, 100),
+      after: after.clamp(0, 100),
+    );
   }
 
   static String _string(Object? value) => value is String ? value : '';

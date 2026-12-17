@@ -117,37 +117,38 @@ void main() {
     expect(app.settings.preferences.aiConsent, isFalse);
   });
 
-  testWidgets('"Allow AI" is remembered, and an empty quota opens the paywall', (
-    tester,
-  ) async {
-    final app = await _pump(
-      tester,
-      replies: [
-        FakeAiReply(200, aiSuccessBody('x', _summary)),
-        FakeAiReply(402, aiErrorBody('ai_quota')),
-      ],
-    );
+  testWidgets(
+    '"Allow AI" is remembered, and an empty quota opens the paywall',
+    (tester) async {
+      final app = await _pump(
+        tester,
+        replies: [
+          FakeAiReply(200, aiSuccessBody('x', _summary)),
+          FakeAiReply(402, aiErrorBody('ai_quota')),
+        ],
+      );
 
-    final first = app.improveSummary();
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(AppStrings.aiConsentAllow));
-    await tester.pumpAndSettle();
-    expect((await first).isSuccess, isTrue);
-    expect(app.settings.preferences.aiConsent, isTrue);
-    expect(app.server.requests, hasLength(1));
+      final first = app.improveSummary();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppStrings.aiConsentAllow));
+      await tester.pumpAndSettle();
+      expect((await first).isSuccess, isTrue);
+      expect(app.settings.preferences.aiConsent, isTrue);
+      expect(app.server.requests, hasLength(1));
 
-    // Consent is stored: no sheet the second time.
-    final second = app.improveSummary();
-    await tester.pumpAndSettle();
-    expect(find.text(AppStrings.aiConsentTitle), findsNothing);
-    final quota = await second;
+      // Consent is stored: no sheet the second time.
+      final second = app.improveSummary();
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.aiConsentTitle), findsNothing);
+      final quota = await second;
 
-    expect(
-      quota.when(success: (_) => null, failure: (f) => f.code),
-      AiFailureCodes.quotaExceeded,
-    );
-    expect(app.pushed, ['/paywall?source=ai_quota']);
-  });
+      expect(
+        quota.when(success: (_) => null, failure: (f) => f.code),
+        AiFailureCodes.quotaExceeded,
+      );
+      expect(app.pushed, ['/paywall?source=ai_quota']);
+    },
+  );
 
   testWidgets('logs consent, each AI action with its result, and an empty '
       'quota, with no text from the CV', (tester) async {
