@@ -11,7 +11,7 @@ void main() {
     })!;
     expect(free.isPro, isFalse);
     expect(free.resetsAt, isNull);
-    expect(free.actionsLeftLabel, 'AI actions left: 3');
+    expect(free.actionsLeftLabel, 'AI uses left: 3');
 
     final pro = AiEntitlement.fromJson({
       'plan': 'pro',
@@ -22,11 +22,11 @@ void main() {
     expect(pro.isPro, isTrue);
     expect(pro.proExpiresAt, DateTime.utc(2027));
     expect(pro.resetsAt, DateTime.utc(2026, 12));
-    expect(pro.actionsLeftLabel, 'AI actions left: 87');
+    expect(pro.actionsLeftLabel, 'AI uses left: 87');
 
     // remainingActions from an AI response; round-trips through the cache.
     final afterCall = AiEntitlement.fromJson(pro.withActionsLeft(86).toJson())!;
-    expect(afterCall.actionsLeftLabel, 'AI actions left: 86');
+    expect(afterCall.actionsLeftLabel, 'AI uses left: 86');
     expect(afterCall.resetsAt, pro.resetsAt);
   });
 

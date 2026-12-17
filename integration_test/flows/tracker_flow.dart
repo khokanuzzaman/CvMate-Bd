@@ -39,7 +39,7 @@ void registerTrackerFlow() {
   ) async {
     await launchSignedIn(tester);
     await seedCv(tester, nurseCv());
-    await tapText(tester, 'Tracker');
+    await tapText(tester, 'Applications');
     await waitFor(tester, find.text(AppStrings.trackerEmptyTitle));
     await shot(tester, 'tracker', 'empty');
 

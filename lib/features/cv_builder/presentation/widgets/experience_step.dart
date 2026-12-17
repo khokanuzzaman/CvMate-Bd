@@ -182,6 +182,7 @@ class _ExperienceCardState extends State<_ExperienceCard> {
           AppTextField(
             controller: _location,
             label: AppStrings.builderLocationOpt,
+            hintText: AppStrings.builderPlaceHint,
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.done,
             onChanged: (_) => _emit(),

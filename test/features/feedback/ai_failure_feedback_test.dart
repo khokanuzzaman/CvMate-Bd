@@ -144,7 +144,7 @@ void main() {
     expect(repository.sent.single['category'], 'ai_result');
     expect(
       repository.sent.single['message'],
-      'AI action: tailor_cv\nError code: ai_unavailable\n\n'
+      'AI use: tailor_cv\nError code: ai_unavailable\n\n'
       'What happened: It spun forever',
     );
     expect(FeedbackCategory.featureIdea.wire, 'feature_idea');

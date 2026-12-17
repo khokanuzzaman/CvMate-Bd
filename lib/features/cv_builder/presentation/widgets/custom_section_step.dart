@@ -239,6 +239,9 @@ class _ItemCardState extends State<_ItemCard> {
             label: widget.isRows
                 ? AppStrings.customSectionRowDescription
                 : AppStrings.customSectionBulletDetails,
+            hintText: widget.isRows
+                ? AppStrings.customSectionRowDescriptionHint
+                : AppStrings.customSectionBulletDetailsHint,
             minLines: 2,
             maxLines: 6,
             onChanged: (_) => _emit(),

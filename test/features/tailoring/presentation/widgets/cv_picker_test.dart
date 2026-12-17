@@ -13,7 +13,7 @@ void main() {
     await _pump(tester, CvPickerCard(cv: designCv(), onTap: () {}));
 
     expect(find.text('Frontend Developer CV'), findsOneWidget);
-    expect(find.text('Modern template'), findsOneWidget);
+    expect(find.text('Modern design'), findsOneWidget);
   });
 
   testWidgets('a subtitle replaces the template line', (tester) async {
@@ -23,7 +23,7 @@ void main() {
     );
 
     expect(find.text('Checked just now'), findsOneWidget);
-    expect(find.text('Modern template'), findsNothing);
+    expect(find.text('Modern design'), findsNothing);
   });
 
   testWidgets('with no CV it shows the empty label', (tester) async {

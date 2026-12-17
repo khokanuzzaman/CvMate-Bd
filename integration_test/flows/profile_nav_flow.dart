@@ -111,14 +111,14 @@ void registerProfileNavFlow() {
     await waitFor(tester, find.text(AppStrings.homeTitle));
 
     // Tailor (pushed) → back.
-    await tapText(tester, 'Tailor');
+    await tapText(tester, 'Match my CV');
     await waitFor(tester, find.text(AppStrings.tailorStepPill(1)));
     await shot(tester, 'nav', 'tailor-tab');
     await goBack(tester);
     await waitFor(tester, find.text(AppStrings.homeTitle));
 
     // Tracker and Profile are tabs: switching replaces.
-    await tapText(tester, 'Tracker');
+    await tapText(tester, 'Applications');
     await waitFor(tester, find.text(AppStrings.trackerEmptyTitle));
     await shot(tester, 'nav', 'tracker-tab');
     await tapText(tester, 'Profile');
@@ -128,7 +128,7 @@ void registerProfileNavFlow() {
     await waitFor(tester, find.text(AppStrings.homeTitle));
 
     // Tracker → CVs → back stays on Tracker.
-    await tapText(tester, 'Tracker');
+    await tapText(tester, 'Applications');
     await waitFor(tester, find.text(AppStrings.trackerEmptyTitle));
     await tapText(tester, 'CVs');
     await waitFor(tester, find.text('Edit saved CV'));

@@ -9,6 +9,7 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/ai_imp
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/utils/suggested_skills.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/ai_action_pill.dart';
+import 'package:careermatebd/features/cv_builder/presentation/widgets/bangla_helper.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/skill_chips.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -71,6 +72,7 @@ class _SkillsStepState extends ConsumerState<SkillsStep> {
             ),
           ],
         ),
+        const BanglaHelper(AppStrings.banglaHelperSkills),
         const SizedBox(height: AppSpacing.s10),
         _SkillInput(
           controller: _controller,

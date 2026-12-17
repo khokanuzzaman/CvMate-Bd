@@ -333,7 +333,7 @@ void main() {
       final copy = repository.store.values.firstWhere(
         (cv) => cv.id != 'cv-frontend',
       );
-      expect(copy.title, contains('Tailored'));
+      expect(copy.title, contains('Matched'));
       expect(copy.professionalSummary, FakeAiCareerService.tailoredSummary);
       expect(
         repository.store['cv-frontend']!.professionalSummary,

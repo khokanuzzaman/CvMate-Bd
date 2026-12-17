@@ -72,7 +72,7 @@ class InterviewPrepController extends Notifier<InterviewPrepState> {
       state = state.copyWith(
         hasInitialized: true,
         isLoading: false,
-        errorMessage: 'Could not load interview preparation data.',
+        errorMessage: 'Could not load interview practice.',
       );
     }
   }
@@ -370,12 +370,12 @@ class InterviewPrepController extends Notifier<InterviewPrepState> {
         clearErrorMessage: true,
       );
       return wasEditing
-          ? 'Interview prep session updated.'
-          : 'Interview prep session saved.';
+          ? 'Interview practice session updated.'
+          : 'Interview practice session saved.';
     } catch (_) {
       state = state.copyWith(
         isSavingSession: false,
-        errorMessage: 'Could not save this interview prep session.',
+        errorMessage: 'Could not save this interview practice session.',
       );
       return state.errorMessage;
     }
@@ -392,7 +392,7 @@ class InterviewPrepController extends Notifier<InterviewPrepState> {
 
     if (session == null) {
       state = state.copyWith(
-        errorMessage: 'Could not open this saved interview prep session.',
+        errorMessage: 'Could not open this saved interview practice session.',
       );
       return;
     }
@@ -474,7 +474,7 @@ class InterviewPrepController extends Notifier<InterviewPrepState> {
     }
 
     return CvProfile.empty().copyWith(
-      title: role.isEmpty ? 'Manual Interview Prep' : role,
+      title: role.isEmpty ? 'Manual Interview Practice' : role,
       personalInfo: PersonalInfo(
         desiredRole: role,
         fullName: '',

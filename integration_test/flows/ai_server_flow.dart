@@ -59,7 +59,7 @@ void registerAiServerFlow() {
       );
       await seedCv(tester, nurseCv());
 
-      await tapText(tester, 'Tailor');
+      await tapText(tester, 'Match my CV');
       await waitFor(tester, find.text(AppStrings.tailorStepPill(1)));
       final fields = find.byType(TextField);
       await typeInto(tester, fields.at(0), nurseJobPost);

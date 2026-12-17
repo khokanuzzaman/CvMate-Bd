@@ -138,7 +138,7 @@ class ComponentGalleryScreen extends StatelessWidget {
     return Column(
       children: [
         PrimaryButton(
-          label: 'Tailor my CV',
+          label: 'Match my CV',
           trailingIcon: Icons.arrow_forward_rounded,
           onPressed: () {},
         ),
@@ -146,7 +146,7 @@ class ComponentGalleryScreen extends StatelessWidget {
         SecondaryButton(label: 'Back', onPressed: () {}),
         const SizedBox(height: AppSpacing.s12),
         AmberCtaButton(
-          label: 'Start tailoring',
+          label: 'Match my CV',
           trailingIcon: Icons.arrow_forward_rounded,
           onPressed: () {},
         ),
@@ -161,10 +161,7 @@ class ComponentGalleryScreen extends StatelessWidget {
       children: [
         const AppCard(child: Text('Plain AppCard (1px line border)')),
         const SizedBox(height: AppSpacing.s12),
-        const AppCard(
-          shadow: true,
-          child: Text('AppCard with soft shadow'),
-        ),
+        const AppCard(shadow: true, child: Text('AppCard with soft shadow')),
       ],
     );
   }
@@ -208,7 +205,7 @@ class ComponentGalleryScreen extends StatelessWidget {
         Expanded(
           child: QuickActionTile(
             icon: Icons.verified_user_outlined,
-            label: 'ATS Check',
+            label: 'Check my CV',
             onTap: () {},
           ),
         ),
@@ -248,10 +245,7 @@ class ComponentGalleryScreen extends StatelessWidget {
         children: [
           AppTextField(label: 'Job title', hintText: 'Frontend Developer'),
           SizedBox(height: AppSpacing.s16),
-          AppTextArea(
-            label: 'What you did',
-            hintText: 'Describe your impact…',
-          ),
+          AppTextArea(label: 'What you did', hintText: 'Describe your impact…'),
         ],
       ),
     );
@@ -273,9 +267,7 @@ class ComponentGalleryScreen extends StatelessWidget {
   }
 
   Widget _scoreRing() {
-    return const AppCard(
-      child: Center(child: ScoreRing(percent: 62)),
-    );
+    return const AppCard(child: Center(child: ScoreRing(percent: 62)));
   }
 
   Widget _bottomNav() {

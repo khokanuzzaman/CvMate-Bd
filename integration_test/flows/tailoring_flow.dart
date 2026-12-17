@@ -17,7 +17,7 @@ void registerTailoringFlow() {
       await seedCv(tester, nurseCv());
       await shot(tester, 'tailoring', 'home-with-cv');
 
-      await tapText(tester, 'Tailor');
+      await tapText(tester, 'Match my CV');
       await waitFor(tester, find.text(AppStrings.tailorStepPill(1)));
       await shot(tester, 'tailoring', 'step1-empty');
       expect(find.text('Staff Nurse CV'), findsWidgets);
@@ -134,7 +134,7 @@ void registerTailoringFlow() {
     (tester) async {
       await launchSignedIn(tester);
       await seedCv(tester, nurseCv());
-      await tapText(tester, 'Tailor');
+      await tapText(tester, 'Match my CV');
       await waitFor(tester, find.text(AppStrings.tailorStepPill(1)));
       await typeInto(tester, find.byType(TextField).first, nurseJobPost);
       await tapText(

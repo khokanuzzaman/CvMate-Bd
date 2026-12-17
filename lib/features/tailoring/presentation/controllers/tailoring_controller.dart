@@ -129,7 +129,7 @@ class TailoringController extends Notifier<TailoringState> {
       return;
     }
     if (!state.hasJobPost) {
-      _fail('Paste a longer job post with role details and keywords first.');
+      _fail('Paste a longer job post first, with what the job involves.');
       return;
     }
 
@@ -149,11 +149,11 @@ class TailoringController extends Notifier<TailoringState> {
   Future<void> tailor() async {
     final cv = state.selectedCv;
     if (cv == null) {
-      _fail('Create or select a CV first before tailoring.');
+      _fail('Choose or create a CV first.');
       return;
     }
     if (!state.hasJobPost) {
-      _fail('Paste a longer job post with role details and keywords first.');
+      _fail('Paste a longer job post first, with what the job involves.');
       return;
     }
 
@@ -277,7 +277,7 @@ class TailoringController extends Notifier<TailoringState> {
 
     final result = state.result;
     if (result == null || !result.hasTailoredContent) {
-      _fail('Tailor the CV first before saving a copy.');
+      _fail('Match your CV to the job first, then save a copy.');
       return null;
     }
 
@@ -308,7 +308,7 @@ class TailoringController extends Notifier<TailoringState> {
       return saved;
     } catch (_) {
       _fail(
-        'Could not save the tailored CV. Please try again.',
+        'Could not save your CV for this job. Please try again.',
         code: AppFailureCodes.saveFailed,
       );
       return null;
@@ -424,9 +424,9 @@ class TailoringController extends Notifier<TailoringState> {
     final company = state.company.trim();
     final base = cv.displayTitle;
     if (company.isEmpty) {
-      return '$base — Tailored';
+      return '$base — Matched';
     }
-    return '$base — Tailored for $company';
+    return '$base — Matched for $company';
   }
 
   String? _resolveInitialCvId(
