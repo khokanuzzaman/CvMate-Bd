@@ -5,6 +5,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dar
 import 'package:careermatebd/features/subscription/presentation/screens/paywall_screen.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_plan_card.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_service.dart';
+import 'package:careermatebd/shared/services/entitlement/free_tier.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -221,7 +222,13 @@ void registerCvBuilderFlow() {
           );
         }
         expect(
-          tester.getRect(find.text(AppStrings.paywallOneTimeSubtitle)).bottom,
+          tester
+              .getRect(
+                find.text(
+                  AppStrings.paywallOneTimeSubtitle(FreeTier.oneCvAiActions),
+                ),
+              )
+              .bottom,
           lessThanOrEqualTo(cta.top),
         );
       }

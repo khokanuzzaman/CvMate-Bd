@@ -4,14 +4,13 @@ import 'package:careermatebd/shared/services/review/prompt_session.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
-import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
-import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
-import 'package:careermatebd/core/widgets/app_card.dart';
 import 'package:careermatebd/features/subscription/presentation/controllers/paywall_controller.dart';
 import 'package:careermatebd/features/subscription/presentation/controllers/paywall_exit_survey.dart';
+import 'package:careermatebd/features/subscription/presentation/widgets/paywall_benefits.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_exit_sheet.dart';
+import 'package:careermatebd/features/subscription/presentation/widgets/paywall_header.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_legal.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_plans.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_events.dart';
@@ -107,51 +106,56 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.screen,
-                  AppSpacing.s4,
-                  AppSpacing.screen,
-                  0,
-                ),
-                child: _CloseButton(
-                  onTap: state.isBusy ? null : _closeWithoutPurchase,
-                ),
-              ),
-            ),
             Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.screen,
-                  AppSpacing.s4,
-                  AppSpacing.screen,
-                  AppSpacing.s16,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _Header(
-                      compact: compact,
-                      source: PaywallSource.parse(widget.source),
+              // The close button floats over the top corner, beside the
+              // drawing, so it costs no row of its own.
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: SingleChildScrollView(
+                      padding: EdgeInsets.fromLTRB(
+                        AppSpacing.screen,
+                        // With no drawing (short screens) the title starts
+                        // below the button.
+                        compact
+                            ? AppSpacing.s4 + AppSpacing.minTouchTarget
+                            : AppSpacing.s12,
+                        AppSpacing.screen,
+                        AppSpacing.s16,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          PaywallHeader(
+                            compact: compact,
+                            source: PaywallSource.parse(widget.source),
+                          ),
+                          PaywallBenefits(compact: compact),
+                          PaywallPlans(
+                            offering: state.offering,
+                            selected: state.selected,
+                            onSelect: canSell ? controller.select : null,
+                            onRetry: controller.load,
+                            compact: compact,
+                          ),
+                          PaywallLegal(
+                            selected: state.selectedPackage,
+                            notice: state.notice,
+                            noticeIsError: state.noticeIsError,
+                            onRestore: canSell ? controller.restore : null,
+                          ),
+                        ],
+                      ),
                     ),
-                    _Benefits(compact: compact),
-                    PaywallPlans(
-                      offering: state.offering,
-                      selected: state.selected,
-                      onSelect: canSell ? controller.select : null,
-                      onRetry: controller.load,
-                      compact: compact,
+                  ),
+                  Positioned(
+                    top: AppSpacing.s4,
+                    right: AppSpacing.screen,
+                    child: _CloseButton(
+                      onTap: state.isBusy ? null : _closeWithoutPurchase,
                     ),
-                    PaywallLegal(
-                      selected: state.selectedPackage,
-                      notice: state.notice,
-                      noticeIsError: state.noticeIsError,
-                      onRestore: canSell ? controller.restore : null,
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
             _CtaBar(state: state, onBuy: controller.buy),
@@ -196,137 +200,6 @@ class _CloseButton extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  const _Header({required this.compact, required this.source});
-
-  final bool compact;
-
-  /// Picks the copy: "You've used your free export" only when an export was
-  /// blocked, the AI-actions copy only when the AI quota ran out.
-  final PaywallSource source;
-
-  @override
-  Widget build(BuildContext context) {
-    final body = AppTextStyles.body.copyWith(
-      color: AppColors.muted,
-      fontSize: compact ? 13.5 : 15,
-      height: compact ? 1.35 : 1.45,
-    );
-    final iconSize = compact ? 44.0 : 60.0;
-    return Column(
-      children: [
-        Container(
-          width: iconSize,
-          height: iconSize,
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(
-              compact ? AppRadii.button : AppRadii.card,
-            ),
-          ),
-          child: Icon(
-            Icons.lock_outline_rounded,
-            color: AppColors.onPrimary,
-            size: compact ? 22 : 28,
-          ),
-        ),
-        SizedBox(height: compact ? AppSpacing.s10 : AppSpacing.s20),
-        Text(
-          source == PaywallSource.aiQuota
-              ? AppStrings.paywallTitleAiQuota
-              : AppStrings.paywallTitle,
-          textAlign: TextAlign.center,
-          style: compact ? AppTextStyles.h2 : AppTextStyles.h1,
-        ),
-        SizedBox(height: compact ? AppSpacing.s8 : AppSpacing.s12),
-        if (source.isExportGate)
-          Text.rich(
-            TextSpan(
-              style: body,
-              children: [
-                const TextSpan(text: AppStrings.paywallBodyPrefix),
-                TextSpan(
-                  text: AppStrings.paywallBodyEmphasis,
-                  style: body.copyWith(
-                    color: AppColors.ink,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const TextSpan(text: AppStrings.paywallBodySuffix),
-              ],
-            ),
-            textAlign: TextAlign.center,
-          )
-        else
-          Text(
-            source == PaywallSource.aiQuota
-                ? AppStrings.paywallBodyAiQuota
-                : AppStrings.paywallBodyNeutral,
-            textAlign: TextAlign.center,
-            style: body,
-          ),
-        SizedBox(height: compact ? AppSpacing.s12 : AppSpacing.s22),
-      ],
-    );
-  }
-}
-
-class _Benefits extends StatelessWidget {
-  const _Benefits({required this.compact});
-
-  final bool compact;
-
-  static const List<String> _items = [
-    AppStrings.paywallBenefitTailoring,
-    AppStrings.paywallBenefitTemplates,
-    AppStrings.paywallBenefitCloud,
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return AppCard(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSpacing.s16,
-        vertical: compact ? AppSpacing.s12 : AppSpacing.s16,
-      ),
-      child: Column(
-        children: [
-          for (var i = 0; i < _items.length; i++) ...[
-            if (i > 0)
-              SizedBox(height: compact ? AppSpacing.s8 : AppSpacing.s14),
-            Row(
-              children: [
-                Container(
-                  width: 24,
-                  height: 24,
-                  decoration: const BoxDecoration(
-                    color: AppColors.successSoft,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.check_rounded,
-                    size: 16,
-                    color: AppColors.successText,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.s12),
-                Expanded(
-                  child: Text(
-                    _items[i],
-                    style: AppTextStyles.bodySm.copyWith(
-                      color: AppColors.inkSoft,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ],
       ),
     );
   }

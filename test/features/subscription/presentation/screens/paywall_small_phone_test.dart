@@ -3,6 +3,7 @@ import 'package:careermatebd/core/theme/cv_mate_theme.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/features/subscription/presentation/screens/paywall_screen.dart';
 import 'package:careermatebd/features/subscription/presentation/widgets/paywall_plan_card.dart';
+import 'package:careermatebd/shared/services/entitlement/free_tier.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -61,7 +62,7 @@ void main() {
 
     // The one-time option too.
     final oneTime = tester.getRect(
-      find.text(AppStrings.paywallOneTimeSubtitle),
+      find.text(AppStrings.paywallOneTimeSubtitle(FreeTier.oneCvAiActions)),
     );
     expect(oneTime.bottom, lessThanOrEqualTo(cta.top));
     expect(cta.bottom, lessThanOrEqualTo(screen.height));
@@ -100,7 +101,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     await tester.scrollUntilVisible(
-      find.text(AppStrings.paywallOneTimeSubtitle),
+      find.text(AppStrings.paywallOneTimeSubtitle(FreeTier.oneCvAiActions)),
       100,
       scrollable: find.byType(Scrollable).first,
     );

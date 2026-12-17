@@ -63,3 +63,27 @@ The paywall's Terms and Privacy links default to
 https://api.khokan.me/cvmate/terms and https://api.khokan.me/cvmate/privacy
 (cvmate-api serves them); `--dart-define=TERMS_URL=…` /
 `PRIVACY_POLICY_URL=…` override them. Deploy those pages before release.
+
+## App Review screenshots (in-app purchases)
+
+App Store Connect asks for one review screenshot per in-app purchase,
+showing where it is sold. All three are sold on the paywall, so the
+screenshots are its variants. Render them with
+
+```sh
+fvm flutter test test/screenshots/app_screenshots_test.dart --plain-name paywall
+```
+
+(780×1688 PNGs in `build/screenshots/`, above Apple's 640×920 minimum).
+Those use the fake offering, so the prices read "(test)": before uploading,
+take the same screens from a sandbox build so the store prices show.
+
+| Product | Screenshot | What it shows |
+| --- | --- | --- |
+| `cvmate_pro_monthly` | `20_paywall.png` | Monthly card and the Pro benefits: unlimited PDF downloads, 100 AI uses a month, match every CV to a job |
+| `cvmate_pro_yearly` | `20_paywall.png` | Yearly card with its 7-day free trial badge |
+| `cvmate_one_cv` | `20b_paywall_download_limit.png` | "Just this CV", tagged *No subscription*: one CV's PDF downloads plus 5 AI uses, one-time price. This is where it is usually bought: after the 2 free PDF downloads |
+
+`20c_paywall_ai_limit.png` is the same paywall when the AI uses run out
+(its own title); it sells the same three products and needs no upload of its
+own. Retake all three whenever the paywall copy or layout changes.
