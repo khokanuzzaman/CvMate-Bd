@@ -59,6 +59,12 @@ Future<RoutedScreen> pumpRoutedScreen(
     RouteNames.tailoringPath,
     RouteNames.paywallPath,
     RouteNames.feedbackPath,
+    RouteNames.helpFeedbackPath,
+    RouteNames.reportBugPath,
+    RouteNames.requestFeaturePath,
+    RouteNames.shareFeedbackPath,
+    RouteNames.voteFeaturesPath,
+    RouteNames.howToUsePath,
   ];
 
   final pages = <String, GoRouterWidgetBuilder>{

@@ -151,8 +151,10 @@ generated from the ATS check's AI sheet; the builder's are
 | Event | Params | Fires when | Question it answers |
 |---|---|---|---|
 | `review_prompt_requested` | `trigger`: `export` \| `ai_applied` | CvMate asks iOS or Android for the rating sheet. The OS decides whether it actually appears, and does not tell us. | How often do we ask, and after which success? |
-| `feedback_open` | `entry`: `profile` \| `home` \| `settings` \| `ai_error` \| `how_to_use` \| `app_error` \| `first_export` (left out for a deep link) | *Message the developer* (the feedback form) opens; `entry` is the way in: the Profile card, the Home link, More settings, "Tell me what happened" after an AI error, How to use CvMate, "Tell me what happened" after an export, PDF, share or save failure (`app_error`), or *Tell me* on the Home card after the first export (`first_export`) | How many people look for help, and which way in do they use? |
-| `feedback_sent` | `type`: `bug` \| `ai_result` \| `payment` \| `feature_idea` \| `other`, `diagnostics`: `yes` \| `no` | Feedback is stored on the server. The form's chips send `bug` (Problem), `feature_idea` (Idea) or `other`; `ai_result` after an AI error | What do people report most? |
+| `feedback_open` | `entry`: `profile` \| `home` \| `settings` \| `ai_error` \| `how_to_use` \| `hub` \| `bug` \| `feature_request` \| `feedback` \| `voting` \| `csat` \| `app_error` \| `first_export` (left out for a deep link) | A user-voice screen opens; `entry` is the way in. *Message the developer*: the Profile card, the Home link, More settings, "Tell me what happened" after an AI error, or How to use CvMate. `first_export`: *Tell me* on the Home card after the first export. `hub`: Profile > *Help & feedback* opens. `bug` / `feature_request` / `feedback` / `voting`: that hub row's screen opens. `csat`: *Share feedback* after a satisfaction score of 1-3. `app_error`: *Report a bug* from "Tell me" after an export, PDF, share or save failure | How many people look for help, and which way in do they use? |
+| `feedback_sent` | `type`: `bug` \| `feature_request` \| `feedback` \| `ai_result` \| `payment` \| `feature_idea` \| `other`, `diagnostics`: `yes` \| `no` | Feedback is stored on the server. The hub forms send `bug`, `feature_request` and `feedback`; *Message the developer* sends `bug`, `feature_request` (Idea) or `other`, or `ai_result` after an AI error; `feature_idea` only came from older builds | What do people report most? |
+| `csat_submitted` | `score`: 1-5 | The user taps a score in the one-question "How satisfied are you with CvMate?" sheet (see Satisfaction prompt) | How satisfied are users, over time? |
+| `feature_vote` | `feature_id`: the server's feature id (int), `on`: `yes` \| `no` | A signed-in user votes for a listed feature (`yes`) or takes the vote back (`no`) on *Vote on features*, and the server stored it | Which planned features do people want? |
 | `whats_new_shown` | `version`: the app version as a number, `1.2.3` = 10203 | The one-time "You asked, we built" sheet appears after an update to a version that has notes in `assets/release_notes.json` (never on a fresh install) | Do people see what changed? |
 
 ## Rating rules
@@ -174,7 +176,25 @@ generated from the ATS check's AI sheet; the builder's are
   on screen, so that export waits for the next success moment, the same way
   an export that opened the share sheet does.
 
-*Settings > Rate CvMate* always opens the App Store page (id 6835302052).
+*Settings > Rate CvMate* (and Profile > Help & feedback > Rate CvMate)
+always opens the App Store page (id 6835302052).
+
+It is also never asked in a launch that showed the satisfaction prompt.
+
+## Satisfaction prompt
+
+`CsatPrompter` asks "How satisfied are you with CvMate?" (1 to 5) on Home
+only when all of these hold:
+
+- The user just made their 3rd or a later successful export, and is back on
+  Home in the same launch.
+- It was not asked in the last 30 days.
+- No other prompt appeared in this launch: the rating request, the paywall
+  exit sheet, the next-feature survey or the "Your CV is ready" sheet.
+
+A score of 1 to 3 opens *Share feedback* with that score filled in; 4 or 5
+shows a thank-you. The score never decides whether the store rating is
+asked for (no review gating), and only the score goes to analytics.
 
 ## Surveys
 
@@ -189,7 +209,7 @@ These were renamed or folded into the events above before launch:
 | Old event | Replaced by |
 |---|---|
 | `cv_exported` | `export_start` / `export_result` |
-| `feedback_sent {category}` | `feedback_sent {type}` (same values). Filter dashboards by app version across the change. |
+| `feedback_sent {category}` | `feedback_sent {type}` (same values, plus `feature_request` and `feedback`). Filter dashboards by app version across the change. |
 | `tailoring_started` / `tailoring_completed` | `ai_action_start` / `ai_action_result` with `action=tailor_cv` |
 | `ai_action_used` | `ai_action_result` |
 | `paywall_viewed` | `paywall_view` |

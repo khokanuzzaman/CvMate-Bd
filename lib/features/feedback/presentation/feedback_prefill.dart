@@ -9,6 +9,7 @@ class FeedbackPrefill {
     required this.category,
     required this.message,
     required this.entry,
+    this.score,
   });
 
   /// After a failed AI action: the action name and error code, nothing the
@@ -34,7 +35,18 @@ class FeedbackPrefill {
         entry: FeedbackEntry.appError,
       );
 
+  /// After a satisfaction score of 1-3: the feedback form with that score.
+  factory FeedbackPrefill.lowScore(int score) => FeedbackPrefill(
+    category: FeedbackCategory.feedback,
+    message: '',
+    entry: FeedbackEntry.csat,
+    score: score,
+  );
+
   final FeedbackCategory category;
   final String message;
   final FeedbackEntry entry;
+
+  /// The satisfaction score already given (feedback only).
+  final int? score;
 }

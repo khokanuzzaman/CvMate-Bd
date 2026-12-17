@@ -29,6 +29,11 @@ abstract final class RouteNames {
   static const String componentGallery = 'component-gallery';
   static const String paywall = 'paywall';
   static const String feedback = 'feedback';
+  static const String helpFeedback = 'help-feedback';
+  static const String reportBug = 'report-bug';
+  static const String requestFeature = 'request-feature';
+  static const String shareFeedback = 'share-feedback';
+  static const String voteFeatures = 'vote-features';
 
   static const String splashPath = '/';
   static const String onboardingPath = '/onboarding';
@@ -64,4 +69,11 @@ abstract final class RouteNames {
   static const String componentGalleryPath = '/dev/gallery';
   static const String paywallPath = '/paywall';
   static const String feedbackPath = '/feedback';
+
+  /// Profile > Help & feedback, and its forms and voting screen.
+  static const String helpFeedbackPath = '/help-feedback';
+  static const String reportBugPath = '/report-bug';
+  static const String requestFeaturePath = '/request-feature';
+  static const String shareFeedbackPath = '/share-feedback';
+  static const String voteFeaturesPath = '/vote-features';
 }

@@ -174,6 +174,18 @@ class AnalyticsEvent {
     'diagnostics': YesNo.of(diagnostics).wire,
   });
 
+  /// [score]: 1-5, the one-question satisfaction prompt.
+  factory AnalyticsEvent.csatSubmitted(int score) =>
+      AnalyticsEvent._('csat_submitted', {'score': score});
+
+  /// [featureId]: the server's id of a listed feature; [on]: voted (true)
+  /// or took the vote back.
+  factory AnalyticsEvent.featureVote(int featureId, {required bool on}) =>
+      AnalyticsEvent._('feature_vote', {
+        'feature_id': featureId,
+        'on': YesNo.of(on).wire,
+      });
+
   /// [version]: the app version as a number (`1.2.3` is 10203).
   factory AnalyticsEvent.whatsNewShown(int version) =>
       AnalyticsEvent._('whats_new_shown', {'version': version});
@@ -270,6 +282,8 @@ abstract final class AnalyticsSchema {
       'type': _wires(FeedbackCategory.values),
       'diagnostics': _wires(YesNo.values),
     },
+    'csat_submitted': {'score': (1, 5)},
+    'feature_vote': {'feature_id': (1, 1000000), 'on': _wires(YesNo.values)},
     'whats_new_shown': {'version': (0, 999999)},
     'account_delete_start': {'account': _wires(AccountKind.values)},
     'account_delete_result': {

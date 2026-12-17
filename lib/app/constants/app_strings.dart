@@ -1323,7 +1323,85 @@ abstract final class AppStrings {
   static const String aiFailureTellUsShort = 'Tell me';
   static String feedbackAiFailurePrefill(String action, String code) =>
       'AI action: $action\nError code: $code\n\nWhat happened: ';
-  // After an export, PDF, share or save failure; no CV text.
+  // After an export, PDF, share or save failure: screen and error code only.
   static String feedbackAppFailurePrefill(String screen, String code) =>
       'Screen: $screen\nError code: $code\n\nWhat happened: ';
+
+  // Profile > Help & feedback.
+  static const String helpFeedbackTitle = 'Help & feedback';
+  static const String helpFeedbackNote =
+      'Report a bug, ask for a feature or vote on what comes next.';
+  static const String helpFeedbackIntro =
+      'Everything here goes straight to the developer of CvMate.';
+  static const String helpReportBug = 'Report a bug';
+  static const String helpReportBugNote = 'Something broke or looks wrong';
+  static const String helpRequestFeature = 'Request a feature';
+  static const String helpRequestFeatureNote = 'Tell us what CvMate should do';
+  static const String helpShareFeedback = 'Share feedback';
+  static const String helpShareFeedbackNote = 'Rate CvMate from 1 to 5';
+  static const String helpVoteFeatures = 'Vote on features';
+  static const String helpVoteFeaturesNote = "See what's planned and vote";
+  static const String helpRateNote = 'Leave a rating on the store';
+  static const String helpHowToNote = 'Short guides for every feature';
+
+  // Report a bug.
+  static const String bugIntro =
+      'Tell us what went wrong. Please leave out passwords and personal '
+      'details.';
+  static const String bugWhatLabel = 'What happened?';
+  static const String bugWhatHint =
+      'E.g. The PDF was blank after I tapped Share.';
+  static const String bugStepsLabel = 'Steps to reproduce (optional)';
+  static const String bugStepsHint = '1. Open …\n2. Tap …';
+  static const String feedbackStepsHeading = 'Steps:';
+  static const String screenshotAdd = 'Add a screenshot';
+  static const String screenshotNote =
+      'One image, up to 2 MB. We remove hidden details such as location '
+      'before storing it.';
+  static const String screenshotRemove = 'Remove screenshot';
+  static const String screenshotTooLarge =
+      'That image is larger than 2 MB. Please pick a smaller one.';
+  static const String screenshotFailed = 'Could not open that image.';
+
+  // Request a feature.
+  static const String featureIntro =
+      'What should CvMate do for you? One idea per message helps us most.';
+  static const String featureLabel = 'Your idea';
+  static const String featureHint = 'E.g. A CV template for jobs in the Gulf.';
+
+  // Share feedback and the one-question satisfaction prompt.
+  static const String csatQuestion = 'How satisfied are you with CvMate?';
+  static const String csatLowLabel = 'Not at all';
+  static const String csatHighLabel = 'Very';
+  static String csatScoreLabel(int score) => '$score out of 5';
+  static const String shareFeedbackLabel = 'Anything to add? (optional)';
+  static const String shareFeedbackHint =
+      'What would make CvMate better for you?';
+  static const String feedbackRatingOnly = 'No comment.';
+  static const String csatNotNow = 'Not now';
+  static const String csatThanksTitle = 'Thank you!';
+  static const String csatThanksBody =
+      'Glad CvMate helps. Good luck with your applications.';
+
+  // Vote on features.
+  static const String votingIntro =
+      'Vote for what you want next. You can take your vote back any time.';
+  static const String votingSignInTitle = 'Sign in to vote';
+  static const String votingSignInBody =
+      'Anyone can see the list. Voting needs an account, so each person '
+      'counts once.';
+  static const String votingSignIn = 'Sign in';
+  static const String votingStatusPlanned = 'Planned';
+  static const String votingStatusInProgress = 'In progress';
+  static const String votingStatusShipped = 'Shipped';
+  static String votingVotes(int votes) =>
+      votes == 1 ? '1 vote' : '$votes votes';
+  static const String votingVote = 'Vote';
+  static const String votingVoted = 'Voted';
+  static const String votingEmptyTitle = 'Nothing to vote on yet';
+  static const String votingEmptyBody =
+      'Check back soon, or tell us what you would like.';
+  static const String votingLoadFailed = "Couldn't load the list.";
+  static const String votingFailed =
+      'Could not save your vote. Please try again.';
 }

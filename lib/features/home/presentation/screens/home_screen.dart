@@ -17,6 +17,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
+import 'package:careermatebd/features/feedback/presentation/widgets/csat_prompt.dart';
 import 'package:careermatebd/features/feedback/presentation/widgets/first_export_ask_card.dart';
 import 'package:careermatebd/features/feedback/presentation/widgets/message_developer_link.dart';
 import 'package:careermatebd/features/feedback/presentation/widgets/next_feature_survey_sheet.dart';
@@ -95,6 +96,7 @@ class HomeScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const NextFeatureSurveyPrompt(),
+              const CsatPrompt(),
               const WhatsNewPrompt(),
               _HomeHeader(
                 greeting: ref.watch(homeGreetingProvider),

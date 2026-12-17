@@ -121,6 +121,12 @@ class ProfileScreen extends ConsumerWidget {
             SettingsGroup(
               children: [
                 SettingsRow(
+                  label: AppStrings.helpFeedbackTitle,
+                  subtitle: AppStrings.helpFeedbackNote,
+                  trailing: SettingsRow.chevron,
+                  onTap: () => context.push(RouteNames.helpFeedbackPath),
+                ),
+                SettingsRow(
                   label: AppStrings.howToTitle,
                   trailing: SettingsRow.chevron,
                   onTap: () => context.push(RouteNames.howToUsePath),

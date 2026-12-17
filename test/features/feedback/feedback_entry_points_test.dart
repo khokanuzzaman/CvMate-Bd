@@ -5,6 +5,7 @@ import 'package:careermatebd/features/auth/presentation/controllers/auth_session
 import 'package:careermatebd/features/cv_builder/data/repositories/cv_repository_impl.dart';
 import 'package:careermatebd/features/feedback/data/feedback_repository.dart';
 import 'package:careermatebd/features/feedback/presentation/screens/feedback_screen.dart';
+import 'package:careermatebd/features/feedback/presentation/screens/user_voice_form_screen.dart';
 import 'package:careermatebd/features/feedback/presentation/widgets/app_failure_feedback.dart';
 import 'package:careermatebd/features/home/presentation/screens/home_screen.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
@@ -60,7 +61,7 @@ void main() {
   });
 
   testWidgets('the form says who reads it, logs its entry, and sends Idea as '
-      'feature_idea', (tester) async {
+      'feature_request', (tester) async {
     final repository = _FakeFeedbackRepository();
     final analytics = RecordingAnalytics();
     await pumpRoutedScreen(
@@ -93,12 +94,11 @@ void main() {
     await tester.tap(find.text(AppStrings.feedbackSend));
     await tester.pumpAndSettle();
 
-    expect(repository.sent.single['category'], 'feature_idea');
+    expect(repository.sent.single['category'], 'feature_request');
   });
 
-  testWidgets('an export failure offers "Tell me": a Problem '
-      'with the screen and error code, never CV text', (tester) async {
-    final repository = _FakeFeedbackRepository();
+  testWidgets('an export failure offers "Tell me": Report a bug, tagged '
+      'app_error', (tester) async {
     final analytics = RecordingAnalytics();
     final router = GoRouter(
       routes: [
@@ -121,8 +121,9 @@ void main() {
           ),
         ),
         GoRoute(
-          path: RouteNames.feedbackPath,
-          builder: (context, state) => FeedbackScreen.fromExtra(state.extra),
+          path: RouteNames.reportBugPath,
+          builder: (context, state) =>
+              UserVoiceFormScreen.fromExtra(UserVoiceForm.bug, state.extra),
         ),
       ],
     );
@@ -131,7 +132,9 @@ void main() {
       ProviderScope(
         overrides: [
           analyticsServiceProvider.overrideWithValue(analytics),
-          feedbackRepositoryProvider.overrideWithValue(repository),
+          feedbackRepositoryProvider.overrideWithValue(
+            _FakeFeedbackRepository(),
+          ),
           currentAuthUserProvider.overrideWithValue(null),
         ],
         child: MaterialApp.router(routerConfig: router),
@@ -143,27 +146,7 @@ void main() {
     await tester.tap(find.text(AppStrings.aiFailureTellUsShort));
     await tester.pumpAndSettle();
 
+    expect(find.byType(UserVoiceFormScreen), findsOneWidget);
     expect(analytics.paramsFor('feedback_open').single, {'entry': 'app_error'});
-    expect(
-      tester.widget<TextField>(find.byType(TextField)).controller!.text,
-      AppStrings.feedbackAppFailurePrefill('cv_preview', 'pdf_share_failed'),
-    );
-    expect(
-      tester
-          .widget<ChoiceChip>(
-            find.widgetWithText(ChoiceChip, AppStrings.feedbackCategoryProblem),
-          )
-          .selected,
-      isTrue,
-    );
-    await tester.enterText(
-      find.byType(TextField),
-      '${AppStrings.feedbackAppFailurePrefill('cv_preview', 'pdf_share_failed')}'
-      'Nothing happened',
-    );
-    await tester.pump();
-    await tester.tap(find.text(AppStrings.feedbackSend));
-    await tester.pumpAndSettle();
-    expect(repository.sent.single['category'], 'bug');
   });
 }

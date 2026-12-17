@@ -5,17 +5,16 @@ import 'package:careermatebd/shared/services/feedback/app_failure_report.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Opens the feedback form as a Problem with the screen and error code of
-/// [failure].
+/// Opens "Report a bug" with the screen and error code of [failure].
 void openAppFailureFeedback(BuildContext context, AppFailureReport failure) {
   context.push(
-    RouteNames.feedbackPath,
+    RouteNames.reportBugPath,
     extra: FeedbackPrefill.appFailure(failure),
   );
 }
 
-/// Shows [message] with a "Tell me" action that opens the
-/// feedback form prefilled with [failure] (like the link after an AI error).
+/// Shows [message] with a "Tell me" action that opens "Report a bug"
+/// prefilled with [failure] (like the link after an AI error).
 void showAppFailureSnackBar(
   BuildContext context,
   String message,

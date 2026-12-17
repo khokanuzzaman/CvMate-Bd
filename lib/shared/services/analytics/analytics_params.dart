@@ -273,9 +273,13 @@ enum ReviewTrigger implements AnalyticsValue {
   String get wire => _snake(name);
 }
 
-/// The feedback form's category.
+/// The feedback message's type, as the server stores it. The Help &
+/// feedback forms send [bug], [featureRequest] and [feedback] (with a 1-5
+/// score); [featureIdea] is what older builds sent for an idea.
 enum FeedbackCategory implements AnalyticsValue {
   bug,
+  featureRequest,
+  feedback,
   aiResult,
   payment,
   featureIdea,
@@ -293,8 +297,19 @@ enum FeedbackEntry implements AnalyticsValue {
   aiError,
   howToUse,
 
-  /// "Something went wrong? Tell me what happened" after an export, PDF,
-  /// share or save failure.
+  /// Profile > Help & feedback (the hub itself).
+  hub,
+
+  /// A hub row: the bug, feature request or feedback form, or voting.
+  bug,
+  featureRequest,
+  feedback,
+  voting,
+
+  /// The feedback form after a low satisfaction score (1-3).
+  csat,
+
+  /// "Tell me" after an export, PDF, share or save failure.
   appError,
 
   /// "Tell me" on the Home card after the first successful export.

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:careermatebd/shared/services/review/prompt_session.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
@@ -55,6 +56,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   Future<void> _closeWithoutPurchase() async {
     final survey = ref.read(paywallExitSurveyProvider);
     if (await survey.claimTurn() && mounted) {
+      ref.read(promptSessionProvider).recordShown(PromptKind.paywallExit);
       final answer = await showPaywallExitSheet(context);
       if (answer != null) {
         unawaited(

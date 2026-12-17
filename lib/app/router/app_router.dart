@@ -1,5 +1,6 @@
 import 'package:careermatebd/app/constants/app_constants.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
+import 'package:careermatebd/app/router/app_route_observer.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/widgets/custom_error_view.dart';
 import 'package:careermatebd/features/ats_checker/presentation/screens/ats_checker_screen.dart';
@@ -33,7 +34,10 @@ import 'package:careermatebd/features/settings/presentation/screens/settings_scr
 import 'package:careermatebd/features/splash/presentation/screens/splash_screen.dart';
 import 'package:careermatebd/features/subscription/presentation/screens/paywall_screen.dart';
 import 'package:careermatebd/features/tailoring/presentation/screens/tailoring_screen.dart';
+import 'package:careermatebd/features/feedback/presentation/screens/feature_voting_screen.dart';
 import 'package:careermatebd/features/feedback/presentation/screens/feedback_screen.dart';
+import 'package:careermatebd/features/feedback/presentation/screens/help_feedback_screen.dart';
+import 'package:careermatebd/features/feedback/presentation/screens/user_voice_form_screen.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_route_observer.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:flutter/foundation.dart';
@@ -64,7 +68,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: RouteNames.splashPath,
     refreshListenable: refresh,
-    observers: [AnalyticsRouteObserver(ref.read(analyticsServiceProvider))],
+    observers: [
+      AnalyticsRouteObserver(ref.read(analyticsServiceProvider)),
+      ref.read(appRouteObserverProvider),
+    ],
     redirect: (context, state) {
       final authSession = ref.read(authSessionProvider);
       final currentUser =
@@ -258,6 +265,36 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.feedbackPath,
         name: RouteNames.feedback,
         builder: (context, state) => FeedbackScreen.fromExtra(state.extra),
+      ),
+      GoRoute(
+        path: RouteNames.helpFeedbackPath,
+        name: RouteNames.helpFeedback,
+        builder: (context, state) => const HelpFeedbackScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.reportBugPath,
+        name: RouteNames.reportBug,
+        builder: (context, state) =>
+            UserVoiceFormScreen.fromExtra(UserVoiceForm.bug, state.extra),
+      ),
+      GoRoute(
+        path: RouteNames.requestFeaturePath,
+        name: RouteNames.requestFeature,
+        builder: (context, state) => UserVoiceFormScreen.fromExtra(
+          UserVoiceForm.featureRequest,
+          state.extra,
+        ),
+      ),
+      GoRoute(
+        path: RouteNames.shareFeedbackPath,
+        name: RouteNames.shareFeedback,
+        builder: (context, state) =>
+            UserVoiceFormScreen.fromExtra(UserVoiceForm.feedback, state.extra),
+      ),
+      GoRoute(
+        path: RouteNames.voteFeaturesPath,
+        name: RouteNames.voteFeatures,
+        builder: (context, state) => const FeatureVotingScreen(),
       ),
       GoRoute(
         path: RouteNames.paywallPath,
