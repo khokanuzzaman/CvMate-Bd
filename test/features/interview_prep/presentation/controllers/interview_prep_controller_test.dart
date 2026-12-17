@@ -67,7 +67,7 @@ void main() {
       controller.updateAnswer(firstQuestion.id, 'Updated practice answer.');
 
       final saveMessage = await controller.saveSession();
-      expect(saveMessage, 'Interview prep session saved.');
+      expect(saveMessage, 'Interview practice session saved.');
       expect(await sessionRepository.getAllSessions(), hasLength(1));
 
       final savedSession = (await sessionRepository.getAllSessions()).first;

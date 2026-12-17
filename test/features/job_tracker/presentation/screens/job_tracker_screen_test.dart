@@ -84,7 +84,7 @@ void main() {
     ) async {
       await _open(tester);
 
-      expect(find.textContaining('· Prep now'), findsOneWidget);
+      expect(find.textContaining('· Practice now'), findsOneWidget);
       expect(
         find.text('Applied 8 days ago · Send a follow-up'),
         findsOneWidget,
@@ -196,7 +196,7 @@ void main() {
     testWidgets('the interview hint opens interview prep', (tester) async {
       await _open(tester);
 
-      await _tap(tester, find.textContaining('· Prep now'));
+      await _tap(tester, find.textContaining('· Practice now'));
 
       expect(
         find.text(placeholderFor(RouteNames.interviewPrepPath)),
@@ -209,7 +209,7 @@ void main() {
     ) async {
       final app = await _open(tester);
 
-      await _tap(tester, find.textContaining('· Prep now'));
+      await _tap(tester, find.textContaining('· Practice now'));
 
       final prep = app.container.read(interviewPrepControllerProvider);
       expect(prep.targetJobTitle, 'Frontend Developer');
@@ -232,7 +232,7 @@ void main() {
     testWidgets('Home and Tailor are reachable from the nav', (tester) async {
       await _open(tester);
 
-      await _tap(tester, find.text('Tailor'));
+      await _tap(tester, find.text('Match my CV'));
       expect(
         find.text(placeholderFor(RouteNames.tailoringPath)),
         findsOneWidget,

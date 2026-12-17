@@ -36,8 +36,8 @@ void main() {
 
     // A RenderFlex overflow is reported as an exception.
     expect(tester.takeException(), isNull);
-    // "Tracker" stays on one line ("Tracke / r" before).
-    expect(tester.getSize(find.text('Tracker')).height, lessThan(24));
+    // "Applications" stays on one line, not cut off.
+    expect(tester.getSize(find.text('Applications')).height, lessThan(24));
   });
 
   group('BottomNavBar (390px wide)', () {
@@ -81,7 +81,7 @@ void main() {
       await _pumpNavBar(tester);
 
       final homeLabel = tester.getCenter(find.text('Home')).dy;
-      expect(tester.getCenter(find.text('Tailor')).dy, homeLabel);
+      expect(tester.getCenter(find.text('Match my CV')).dy, homeLabel);
       expect(tester.getCenter(find.text('Profile')).dy, homeLabel);
     });
 
@@ -90,7 +90,7 @@ void main() {
     ) async {
       final taps = await _pumpNavBar(tester);
 
-      for (final label in ['Home', 'CVs', 'Tailor', 'Tracker', 'Profile']) {
+      for (final label in ['Home', 'CVs', 'Match my CV', 'Applications', 'Profile']) {
         await tester.tap(find.text(label));
       }
       // Tap the circle itself (its centre lies inside the bar).

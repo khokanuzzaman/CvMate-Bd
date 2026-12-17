@@ -145,6 +145,7 @@ class _TrainingCardState extends State<_TrainingCard> {
           AppTextArea(
             controller: _details,
             label: AppStrings.builderDetailsOpt,
+            hintText: AppStrings.builderTrainingDetailsHint,
             minLines: 3,
             maxLines: 6,
             onChanged: (_) => _emit(),

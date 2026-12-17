@@ -178,6 +178,7 @@ class _EducationCardState extends State<_EducationCard> {
                 child: AppTextField(
                   controller: _field,
                   label: AppStrings.builderFieldOfStudy,
+                  hintText: AppStrings.builderFieldOfStudyHint,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.next,
                   onChanged: (_) => _emit(),
@@ -188,6 +189,7 @@ class _EducationCardState extends State<_EducationCard> {
                 child: AppTextField(
                   controller: _location,
                   label: AppStrings.builderLocationOpt,
+                  hintText: AppStrings.builderPlaceHint,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.done,
                   onChanged: (_) => _emit(),

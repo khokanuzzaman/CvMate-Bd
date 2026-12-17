@@ -154,7 +154,7 @@ class AtsCheckerController extends Notifier<AtsCheckerState> {
     if (jobPostText.length < 30) {
       state = state.copyWith(
         errorMessage:
-            'Paste a longer job post with role details and keywords first.',
+            'Paste a longer job post first, with what the job involves.',
         hasCheckedJobMatch: false,
         clearJobMatchReport: true,
       );
@@ -271,20 +271,20 @@ class AtsCheckerController extends Notifier<AtsCheckerState> {
     }
 
     final buffer = StringBuffer()
-      ..writeln('Job Match Score: ${report.matchPercentage}%')
+      ..writeln('Job match: ${report.matchPercentage}%')
       ..writeln()
       ..writeln(
-        'Matched keywords: ${report.matchedKeywords.isEmpty ? 'None yet' : report.matchedKeywords.join(', ')}',
+        'Words your CV has: ${report.matchedKeywords.isEmpty ? 'None yet' : report.matchedKeywords.join(', ')}',
       )
       ..writeln(
-        'Missing keywords: ${report.missingKeywords.isEmpty ? 'None detected' : report.missingKeywords.join(', ')}',
+        'Words your CV is missing: ${report.missingKeywords.isEmpty ? 'None detected' : report.missingKeywords.join(', ')}',
       );
 
     if (report.suggestedSectionsToImprove.isNotEmpty) {
       buffer
         ..writeln()
         ..writeln(
-          'Suggested sections to improve: ${report.suggestedSectionsToImprove.join(', ')}',
+          'Sections to improve: ${report.suggestedSectionsToImprove.join(', ')}',
         );
     }
 
@@ -292,7 +292,7 @@ class AtsCheckerController extends Notifier<AtsCheckerState> {
       buffer
         ..writeln()
         ..writeln(
-          'Skills supported by existing CV evidence: ${report.suggestedSkillsToAdd.join(', ')}',
+          'Skills already in your CV: ${report.suggestedSkillsToAdd.join(', ')}',
         );
     }
 

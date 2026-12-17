@@ -346,7 +346,7 @@ void main() {
         4,
       );
 
-      await _tap(tester, find.text('Tracker'));
+      await _tap(tester, find.text('Applications'));
 
       expect(
         find.text(placeholderFor(RouteNames.jobTrackerPath)),

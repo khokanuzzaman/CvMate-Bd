@@ -35,26 +35,26 @@ void main() {
     test('names the weekday and the time', () {
       expect(
         _interview(DateTime(2026, 10, 16, 10, 30)),
-        'Interview Fri, 10:30 AM · Prep now',
+        'Interview Fri, 10:30 AM · Practice now',
       );
     });
 
     test('leaves the time out when the date has none', () {
-      expect(_interview(DateTime(2026, 10, 16)), 'Interview Fri · Prep now');
+      expect(_interview(DateTime(2026, 10, 16)), 'Interview Fri · Practice now');
     });
 
     test('says today and tomorrow', () {
-      expect(_interview(DateTime(2026, 10, 14)), 'Interview today · Prep now');
+      expect(_interview(DateTime(2026, 10, 14)), 'Interview today · Practice now');
       expect(
         _interview(DateTime(2026, 10, 15, 15, 0)),
-        'Interview tomorrow, 3:00 PM · Prep now',
+        'Interview tomorrow, 3:00 PM · Practice now',
       );
     });
 
     test('uses the date beyond a week', () {
       expect(
         _interview(DateTime(2026, 10, 28)),
-        'Interview 28 Oct 2026 · Prep now',
+        'Interview 28 Oct 2026 · Practice now',
       );
     });
   });

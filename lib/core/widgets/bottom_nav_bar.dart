@@ -1,3 +1,4 @@
+import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_shadows.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
@@ -27,11 +28,17 @@ class BottomNavBar extends StatelessWidget {
   final List<BottomNavItem> items;
 
   static const List<BottomNavItem> defaultItems = [
-    BottomNavItem(icon: Icons.home_outlined, label: 'Home'),
-    BottomNavItem(icon: Icons.description_outlined, label: 'CVs'),
-    BottomNavItem(icon: Icons.gps_fixed, label: 'Tailor'),
-    BottomNavItem(icon: Icons.work_outline_rounded, label: 'Tracker'),
-    BottomNavItem(icon: Icons.person_outline_rounded, label: 'Profile'),
+    BottomNavItem(icon: Icons.home_outlined, label: AppStrings.navHome),
+    BottomNavItem(icon: Icons.description_outlined, label: AppStrings.navCvs),
+    BottomNavItem(icon: Icons.gps_fixed, label: AppStrings.navMatch),
+    BottomNavItem(
+      icon: Icons.work_outline_rounded,
+      label: AppStrings.navApplications,
+    ),
+    BottomNavItem(
+      icon: Icons.person_outline_rounded,
+      label: AppStrings.navProfile,
+    ),
   ];
 
   @override
@@ -131,7 +138,7 @@ class _CenterAction extends StatelessWidget {
   /// How far the circle rises above the bar's top edge.
   static const double _lift = 16;
 
-  /// Matches the 24px icon slot of the regular [_NavButton]s so the "Tailor"
+  /// Matches the 24px icon slot of the regular [_NavButton]s so the "Match my CV"
   /// label sits on the same baseline as its neighbours.
   static const double _iconSlot = 24;
 

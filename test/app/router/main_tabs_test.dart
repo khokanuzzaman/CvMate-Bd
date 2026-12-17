@@ -30,7 +30,7 @@ void main() {
   testWidgets('tapping the current tab does nothing', (tester) async {
     await _openOn(tester, MainTabs.tracker);
 
-    await tester.tap(find.text('Tracker'));
+    await tester.tap(find.text('Applications'));
     await tester.pumpAndSettle();
 
     expect(find.text('tab-screen'), findsOneWidget);
@@ -54,7 +54,7 @@ void main() {
   testWidgets('Tracker replaces when coming from another tab', (tester) async {
     final app = await _openOn(tester, MainTabs.home, path: RouteNames.homePath);
 
-    await tester.tap(find.text('Tracker'));
+    await tester.tap(find.text('Applications'));
     await tester.pumpAndSettle();
 
     expect(find.text('tab-screen'), findsNothing);
@@ -68,7 +68,7 @@ void main() {
   testWidgets('CVs and Tailor are pushed so Back returns', (tester) async {
     for (final (label, path) in [
       ('CVs', RouteNames.cvListPath),
-      ('Tailor', RouteNames.tailoringPath),
+      ('Match my CV', RouteNames.tailoringPath),
     ]) {
       final app = await _openOn(tester, MainTabs.tracker);
 

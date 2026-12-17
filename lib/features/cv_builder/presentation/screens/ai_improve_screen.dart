@@ -58,7 +58,7 @@ class _AiImproveScreenState extends ConsumerState<AiImproveScreen> {
     _syncController(_outputController, state.generatedOutput);
 
     return Scaffold(
-      appBar: const CustomAppBar(title: 'AI Improve'),
+      appBar: const CustomAppBar(title: 'Improve with AI'),
       body: SafeArea(child: _buildBody(context, state)),
     );
   }
@@ -76,7 +76,7 @@ class _AiImproveScreenState extends ConsumerState<AiImproveScreen> {
         !state.hasSavedCvs &&
         state.hasInitialized) {
       return CustomErrorView(
-        title: 'Could not load AI Improve data',
+        title: 'Could not load Improve with AI',
         message: state.errorMessage!,
         onRetry: () => ref.read(aiImproveControllerProvider.notifier).reload(),
       );
@@ -89,7 +89,7 @@ class _AiImproveScreenState extends ConsumerState<AiImproveScreen> {
           child: CustomEmptyState(
             title: 'No CV available yet',
             message:
-                'Create your first CV before using AI Improve. Saved CVs will appear here for summary, objective, project, and skill improvements.',
+                'Create your first CV before using Improve with AI. Your saved CVs will appear here.',
             icon: Icons.auto_awesome_outlined,
             actionLabel: 'Create CV',
             onAction: () => _createCvFirst(context),
@@ -552,7 +552,7 @@ class _ExperienceSelectorCard extends StatelessWidget {
             DropdownButtonFormField<int>(
               isExpanded: true,
               initialValue: state.selectedExperienceBulletIndex,
-              decoration: const InputDecoration(labelText: 'Bullet item'),
+              decoration: const InputDecoration(labelText: 'Experience line'),
               items: [
                 for (
                   var index = 0;
@@ -561,7 +561,7 @@ class _ExperienceSelectorCard extends StatelessWidget {
                 )
                   DropdownMenuItem(
                     value: index,
-                    child: Text('Bullet ${index + 1}'),
+                    child: Text('Line ${index + 1}'),
                   ),
               ],
               onChanged: onBulletChanged,
@@ -667,11 +667,11 @@ class _InputCard extends StatelessWidget {
   String _helperText(AiImproveType type) {
     return switch (type) {
       AiImproveType.professionalSummary =>
-        'Edit the current summary if needed, then generate a stronger version.',
+        'Edit your About me if you want, then make a stronger version.',
       AiImproveType.careerObjective =>
-        'Provide the current career objective or leave the field short for a fresher-friendly rewrite.',
+        'Add your current career goal, or leave it short and AI will write one.',
       AiImproveType.experienceBullet =>
-        'Use the selected experience bullet or edit it before generating a stronger version.',
+        'Use the selected experience line, or edit it, then make a stronger version.',
       AiImproveType.projectDescription =>
         'Use the selected project description or refine it before generating a clearer draft.',
       AiImproveType.skillsSuggestion =>

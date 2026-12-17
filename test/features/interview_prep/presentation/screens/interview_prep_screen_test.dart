@@ -569,7 +569,7 @@ void main() {
       await choose(tester, AppStrings.interviewSaveSession);
 
       expect(app.sessions.sessions, hasLength(1));
-      expect(find.text('Interview prep session saved.'), findsOneWidget);
+      expect(find.text('Interview practice session saved.'), findsOneWidget);
     });
 
     testWidgets('Start over returns to the setup', (tester) async {

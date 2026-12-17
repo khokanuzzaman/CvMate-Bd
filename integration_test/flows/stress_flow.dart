@@ -93,7 +93,7 @@ void registerStressFlow() {
     await goBack(tester);
 
     // Tailor with a ~6k-character job post.
-    await tapText(tester, 'Tailor');
+    await tapText(tester, 'Match my CV');
     await waitFor(tester, find.text(AppStrings.tailorStepPill(1)));
     await shot(tester, 'stress-long', 'tailor-step1-long-cv-title');
     await typeInto(tester, find.byType(TextField).first, longJobPost());
@@ -128,7 +128,7 @@ void registerStressFlow() {
     await waitFor(tester, find.text(AppStrings.homeTitle));
 
     // Tracker with extreme strings.
-    await tapText(tester, 'Tracker');
+    await tapText(tester, 'Applications');
     await waitFor(tester, find.text(AppStrings.trackerEmptyTitle));
     await tapText(tester, AppStrings.trackerAdd);
     await waitFor(tester, find.text('Save application'));
@@ -167,7 +167,7 @@ void registerStressFlow() {
     await seedCv(tester, nurseCv());
 
     // Tailor
-    await tapText(tester, 'Tailor');
+    await tapText(tester, 'Match my CV');
     await waitFor(tester, find.text(AppStrings.tailorStepPill(1)));
     await typeInto(tester, find.byType(TextField).first, nurseJobPost);
     await tapText(
@@ -264,7 +264,7 @@ void registerStressFlow() {
       await goBack(tester);
       await waitFor(tester, find.text(AppStrings.homeTitle));
     }
-    await tapText(tester, 'Tailor');
+    await tapText(tester, 'Match my CV');
     await waitFor(tester, find.text(AppStrings.tailorNoCvTitle));
     await shot(tester, 'stress-empty', 'tailor');
     await goBack(tester);
