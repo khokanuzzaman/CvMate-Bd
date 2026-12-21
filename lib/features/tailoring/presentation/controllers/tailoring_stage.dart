@@ -1,16 +1,9 @@
 /// The current stage of the "Tailor to a job" flow.
-enum TailoringStage {
-  idle,
-  analyzing,
-  tailoring,
-  ready,
-  error,
-}
+enum TailoringStage { idle, analyzing, tailoring, ready, error }
 
 extension TailoringStageX on TailoringStage {
   bool get isBusy =>
-      this == TailoringStage.analyzing ||
-      this == TailoringStage.tailoring;
+      this == TailoringStage.analyzing || this == TailoringStage.tailoring;
 
   String get label => switch (this) {
     TailoringStage.idle => 'Ready to start',

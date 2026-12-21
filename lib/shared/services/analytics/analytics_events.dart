@@ -89,6 +89,13 @@ class AnalyticsEvent {
         'score_bucket': ScoreBucket.of(score).wire,
       });
 
+  /// [before] / [after]: the job match percentage (0-100) of the CV before and
+  /// after tailoring, from the same scorer. Never adjusted.
+  factory AnalyticsEvent.tailorResult({
+    required int before,
+    required int after,
+  }) => AnalyticsEvent._('tailor_result', {'before': before, 'after': after});
+
   static const aiConsentShown = AnalyticsEvent._('ai_consent_shown');
 
   factory AnalyticsEvent.aiConsentResult(ConsentResult result) =>
@@ -245,6 +252,7 @@ abstract final class AnalyticsSchema {
       'kind': _wires(AtsCheckKind.values),
       'score_bucket': _wires(ScoreBucket.values),
     },
+    'tailor_result': {'before': (0, 100), 'after': (0, 100)},
     'ai_consent_shown': {},
     'ai_consent_result': {'result': _wires(ConsentResult.values)},
     'ai_action_start': {'action': _wires(AiAction.values)},

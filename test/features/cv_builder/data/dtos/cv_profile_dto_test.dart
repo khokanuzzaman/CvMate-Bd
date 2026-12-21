@@ -6,6 +6,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_section.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
+import 'package:careermatebd/features/cv_builder/domain/entities/tailor_match.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 String _fixture(String name) => File('test/fixtures/$name').readAsStringSync();
@@ -108,4 +109,29 @@ void main() {
       }
     },
   );
+
+  test('the job match before and after survives Hive JSON and Firestore, and '
+      'an older CV has none', () {
+    final tailored = CvProfile.empty().copyWith(
+      tailorMatch: const TailorMatch(before: 38, after: 74),
+    );
+
+    final fromJson = CvProfileDto.fromJson(CvProfileDto(tailored).toJson());
+    final fromMap = CvProfileDto.fromMap(CvProfileDto(tailored).toMap());
+
+    expect(
+      fromJson.profile.tailorMatch,
+      const TailorMatch(before: 38, after: 74),
+    );
+    expect(
+      fromMap.profile.tailorMatch,
+      const TailorMatch(before: 38, after: 74),
+    );
+    expect(
+      CvProfileDto.fromJson(
+        CvProfileDto(CvProfile.empty()).toJson(),
+      ).profile.tailorMatch,
+      isNull,
+    );
+  });
 }

@@ -21,6 +21,9 @@ class FakeAiCareerService implements AiCareerService {
   /// When set, [tailorCvForJob] fails with it.
   Failure? tailorFailure;
 
+  /// When set, [tailorCvForJob] returns it instead of the default rewrite.
+  CvTailoringSuggestion? tailorSuggestion;
+
   /// When set, [generateCoverLetter] fails with it.
   Failure? coverLetterFailure;
 
@@ -48,6 +51,9 @@ class FakeAiCareerService implements AiCareerService {
     lastTailorLanguage = language;
     if (tailorFailure != null) {
       return FailureResult(tailorFailure!);
+    }
+    if (tailorSuggestion != null) {
+      return Success(tailorSuggestion!);
     }
     final experience = profile.experiences.first;
     return Success(

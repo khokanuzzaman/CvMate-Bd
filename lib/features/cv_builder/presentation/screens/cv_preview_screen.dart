@@ -209,7 +209,10 @@ class CvPreviewScreen extends ConsumerWidget {
       cvId: profile.id,
       onFirstExport: () async {
         ref.read(promptSessionProvider).recordShown(PromptKind.firstExport);
-        final choice = await showFirstExportSheet(context);
+        final choice = await showFirstExportSheet(
+          context,
+          tailorMatch: profile.tailorMatch,
+        );
         if (!context.mounted) {
           return;
         }

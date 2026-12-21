@@ -204,9 +204,7 @@ void main() {
       );
     });
 
-    testWidgets('interview prep opens with that job filled in', (
-      tester,
-    ) async {
+    testWidgets('interview prep opens with that job filled in', (tester) async {
       final app = await _open(tester);
 
       await _tap(tester, find.textContaining('· Prep now'));

@@ -18,7 +18,10 @@ void main() {
           body: Padding(
             padding: EdgeInsets.all(18),
             child: AdaptiveButtonRow(
-              secondary: SecondaryButton(label: 'Cover letter', onPressed: null),
+              secondary: SecondaryButton(
+                label: 'Cover letter',
+                onPressed: null,
+              ),
               primary: PrimaryButton(label: 'Save & export', onPressed: null),
             ),
           ),

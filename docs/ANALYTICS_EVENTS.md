@@ -110,6 +110,7 @@ never in widget tests (no Hive box). Their one-time flags live in the
 | `cv_section_completed` | `section`: `personal_info` \| `summary_objective` \| `education` \| `experience` \| `skills` \| `projects` \| `training` \| `languages` \| `template` \| `preview` | A builder step passes validation and *Next* is tapped (once per step per CV in a session) | Where in the builder do people give up? |
 | `template_selected` | `template_id`: `classic` \| `modern` \| `minimal` \| `professional` \| `fresher` | A template is confirmed | Which templates are worth keeping? |
 | `ats_check_run` | `kind`: `cv` \| `job_match`, `score_bucket`: `0_39` \| `40_59` \| `60_79` \| `80_100` | The ATS screen opens or the CV changes (`cv`), or *Check job match* is tapped (`job_match`) | How good are users' CVs, and does the score improve? |
+| `tailor_result` | `before`: 0-100, `after`: 0-100 (whole percentages) | *Tailor my CV* finishes. `before` is the job match of the CV and `after` the job match of the tailored CV, both from the same local scorer against the same job post. Never adjusted, so `after` can be lower than or equal to `before`. Not sent when the job post is in a script the scorer cannot read. | Does tailoring really raise the job match, and by how much? |
 
 ### AI
 

@@ -556,7 +556,23 @@ abstract final class AppStrings {
   // Tailor 3 — result
   static const String tailorEnglishOutputNote = 'Tailored CV is in English';
   static const String tailorResultTitle = 'Your tailored CV';
-  static String tailorMatchBadge(int percent) => 'Match $percent%';
+  static const String jobMatchLabel = 'Job match';
+  static String jobMatchChange(int before, int after) =>
+      'Job match $before% → $after%';
+  static String tailorOutcomeUp(int points) =>
+      'Your job match went up $points ${points == 1 ? 'point' : 'points'}';
+  static const String tailorOutcomeSame = 'Your job match did not change';
+  static const String tailorOutcomeDown = 'Your job match went down';
+  static const String tailorOutcomeGained = 'Keywords gained';
+  static const String tailorOutcomeStillMissing = 'Still missing';
+  static const String tailorOutcomeNoGainBody =
+      'Tailoring did not bring in any new keywords from this job post. '
+      'Add the ones below only if they are true for you.';
+  static const String tailorOutcomeDownBody =
+      'The edits cover fewer of this job post\'s keywords than before. '
+      'Add the ones below only if they are true for you.';
+  static const String tailorOutcomeAllCovered =
+      'Your CV covers every keyword we found in this job post.';
   static const String tailorSummaryLabel = 'Professional summary';
   static const String tailorAiTailored = 'AI tailored';
   static const String tailorEdit = 'Edit';

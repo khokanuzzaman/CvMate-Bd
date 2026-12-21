@@ -148,7 +148,11 @@ class _FakeAuthRepository implements AuthRepository {
 
   @override
   Future<Result<AuthUser>> signInAnonymously() async {
-    final user = const AuthUser(uid: 'guest-user', email: '', isAnonymous: true);
+    final user = const AuthUser(
+      uid: 'guest-user',
+      email: '',
+      isAnonymous: true,
+    );
     _currentUser = user;
     _controller.add(user);
     return const Success(
