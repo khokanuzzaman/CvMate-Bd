@@ -56,7 +56,7 @@ enforces it is in `lib/shared/services/analytics/`:
 |---|---|---|---|
 | `plan` | `free`, `pro` | The server entitlement loads or changes | How behaviour differs between free and Pro users |
 | `goal` | `first_job`, `better_job`, `job_abroad`, `exploring` | Onboarding ends with a goal picked (unset when skipped) | Who comes to CvMate, and does it work for each group? |
-| `market` | `bangladesh`, `gulf`, `international` | Onboarding ends with a market picked (unset when skipped) | Which market's users finish, use AI and export? |
+| `market` | `bangladesh`, `gulf`, `europe`, `other` | Onboarding ends with a market picked (unset when skipped) | Which market's users finish, use AI and export? |
 
 ## Events
 
@@ -68,7 +68,7 @@ enforces it is in `lib/shared/services/analytics/`:
 | `onboarding_view` | `card`: 1–3 | A welcome card is shown (not on Profile > Replay intro) | Where do people drop in the intro? |
 | `onboarding_skip` | `at_card`: 1–3 | Skip on a welcome card | Is the intro too long? |
 | `onboarding_goal` | `goal`: `first_job` \| `better_job` \| `job_abroad` \| `exploring` | Leaving Personalize (Continue or Skip) with a goal picked | Who are new users? |
-| `onboarding_market` | `market`: `bangladesh` \| `gulf` \| `international` | Leaving Personalize with a market picked | Which CV style do they start with? |
+| `onboarding_market` | `market`: `bangladesh` \| `gulf` \| `europe` \| `other` | Leaving Personalize with a market picked | Which CV style do they start with? |
 | `onboarding_complete` | `path`: `create` \| `explore` \| `log_in` \| `import_cv` | "Create my first CV", "Look around first", Log in or "I already have a CV" on the Start screen | Do new users start building right away? |
 | `screen_view` | `screen_name` (route name) | Every page route shown (not dialogs or sheets) | Where do users spend time and drop off? |
 
@@ -106,9 +106,9 @@ never in widget tests (no Hive box). Their one-time flags live in the
 
 | Event | Params | Fires when | Question it answers |
 |---|---|---|---|
-| `cv_created` | `style`: `international` \| `gulf` \| `south_asia` | A new CV's market style is chosen (or its first step is completed) | Which markets do users write CVs for? |
+| `cv_created` | `style`: `international` \| `gulf` \| `south_asia` \| `europe` | A new CV's market style is chosen (or its first step is completed) | Which markets do users write CVs for? |
 | `cv_section_completed` | `section`: `personal_info` \| `summary_objective` \| `education` \| `experience` \| `skills` \| `projects` \| `training` \| `languages` \| `template` \| `preview` | A builder step passes validation and *Next* is tapped (once per step per CV in a session) | Where in the builder do people give up? |
-| `template_selected` | `template_id`: `classic` \| `modern` \| `minimal` \| `professional` \| `fresher` | A template is confirmed | Which templates are worth keeping? |
+| `template_selected` | `template_id`: `classic` \| `modern` \| `minimal` \| `professional` \| `fresher` \| `europe` | A template is confirmed | Which templates are worth keeping? |
 | `cv_import_start` | `entry`: `onboarding` \| `cv_list` \| `home`, `account`: `guest` \| `signed_in` | *Import my CV (PDF)* opens (a guest sees the sign-in step) | Do people come with a CV already, and from where? |
 | `cv_import_file` | `result`: `read` \| `too_large` \| `picture` \| `unreadable` | A picked PDF has been checked and its text read on the device | How many CV PDFs can we read, and how many are scans? |
 | `cv_import_saved` | `entry` | The reviewed import is saved as a new CV | How many imports end in a CV? |

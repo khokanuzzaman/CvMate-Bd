@@ -58,7 +58,8 @@ abstract final class AppStrings {
   static const String onboardingMarketQuestion = 'Where are you applying?';
   static const String onboardingMarketBangladesh = 'Bangladesh';
   static const String onboardingMarketGulf = 'Gulf';
-  static const String onboardingMarketInternational = 'International';
+  static const String onboardingMarketEurope = 'Europe';
+  static const String onboardingMarketOther = 'Other countries';
   static String onboardingMarketHint(String style, String template) =>
       'Your CV starts in $style style with the $template template.';
 
@@ -379,6 +380,7 @@ abstract final class AppStrings {
   static const String builderLanguageName = 'Language';
   static const String builderLanguageNameHint = 'Bangla';
   static const String builderProficiency = 'Proficiency';
+  static const String builderLanguageLevel = 'Level (A1–C2)';
   static const String builderSaveLanguage = 'Save language';
   static const String builderUpdateLanguage = 'Update language';
   static const String builderDeleteLanguage = 'Remove language';
@@ -518,6 +520,12 @@ abstract final class AppStrings {
   static const String styleSouthAsiaBody =
       'Local companies and government jobs. Photo, personal details, '
       'declaration and signature.';
+  static const String styleEurope = 'Europe (Europass-style)';
+  static const String styleEuropeBody =
+      'Germany, France, Netherlands and the wider EU. No religion, marital '
+      'status or date of birth. Photo, nationality and work permit are '
+      'optional. Languages use A1–C2 levels.';
+  static const String styleShortEurope = 'Europe';
   static const String styleShortInternational = 'International';
   static const String styleShortGulf = 'Gulf';
   static const String styleShortSouthAsia = 'South Asia';
@@ -544,6 +552,13 @@ abstract final class AppStrings {
   static const String personalFieldMarital = 'Marital status';
   static const String personalFieldReligion = 'Religion';
   static const String personalFieldGender = 'Gender';
+  static const String personalFieldWorkPermit = 'Work permit';
+  static const String personalWorkPermitHint =
+      'e.g. EU Blue Card · valid to 2028';
+  static const String personalEuropeNote =
+      'European CVs leave out religion, marital status and date of birth, so '
+      "they aren't offered or printed in this style. Photo, nationality and "
+      'work permit are optional.';
   static const String personalDobHint = '12 Mar 1996';
   static const String personalNationalityHint = 'Bangladeshi';
   static const String personalPassportNumberHint = 'Passport no.';

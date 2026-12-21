@@ -1,6 +1,6 @@
 # CV style: market presets, personal details, photo, declaration, paper size
 
-Each CV has a **style** (`international` | `gulf` | `southAsia`) and a **paper
+Each CV has a **style** (`international` | `gulf` | `southAsia` | `europe`) and a **paper
 size** (`a4` | `letter`). Choosing a style only sets which personal fields are
 *shown* (`CvStyle.defaultFields`); the data behind hidden fields is kept, and any
 single field can still be switched on or off.
@@ -10,6 +10,21 @@ single field can still be switched on or off.
 | international | nothing (ATS-safe: no photo, personal details, declaration, signature) |
 | gulf | photo, date of birth, nationality, passport + expiry, visa status, driving licence |
 | southAsia | photo, date of birth, nationality, marital status, declaration, signature |
+| europe | nothing (optional: photo, nationality, work permit) |
+
+**Europe (Europass-style)** offers only `CvStyle.europe.availableFields`: photo,
+nationality and work permit. Religion, marital status, date of birth, gender,
+passport, visa status, declaration, signature and free-form detail rows are not
+shown in the builder and are never printed (`CvProfile.printedFields`), even if
+their data or an old switch is still stored. Languages use CEFR levels
+(`CefrLevel`: A1-C2 plus Native), stored as the code ("C1") on
+`LanguageInfo.proficiency`. Its design is `CvTemplate.europe`
+(`CvPdfEuropeBuilder`): dates and languages in a left column, a photo top right,
+one to two pages (a longer CV is laid out again in compact mode).
+
+Onboarding markets are Bangladesh / Gulf / Europe / Other countries. A stored
+answer of `international` (before Europe existed) reads as `other`, so existing
+users keep their choice; the `market` analytics value is now `other`.
 
 ## Model
 
