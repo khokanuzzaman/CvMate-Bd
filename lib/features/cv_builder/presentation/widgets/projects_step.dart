@@ -153,7 +153,7 @@ class _ProjectCardState extends State<_ProjectCard> {
           AppTextArea(
             controller: _description,
             label: AppStrings.builderWhatItDoes,
-            hintText: AppStrings.builderBulletsHint,
+            hintText: AppStrings.builderProjectDescHint,
             labelTrailing: const AiActionPill(
               type: AiImproveType.projectDescription,
               label: AppStrings.builderImproveWithAi,
@@ -166,6 +166,7 @@ class _ProjectCardState extends State<_ProjectCard> {
           AppTextField(
             controller: _role,
             label: AppStrings.builderRoleOpt,
+            hintText: AppStrings.builderProjectRoleHint,
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.done,
             onChanged: (_) => _emit(),

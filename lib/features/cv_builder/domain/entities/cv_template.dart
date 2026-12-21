@@ -12,10 +12,11 @@ extension CvTemplateX on CvTemplate {
 
   String get description => switch (this) {
     CvTemplate.classic => 'Balanced layout with clear section separation.',
-    CvTemplate.modern => 'Sharper headline styling for recent applicants.',
-    CvTemplate.minimal => 'Compact, text-first layout for ATS readability.',
+    CvTemplate.modern => 'Bold titles. Good for newer job seekers.',
+    CvTemplate.minimal =>
+      'Compact, text-only layout that employer software reads easily.',
     CvTemplate.professional => 'Formal structure for corporate applications.',
-    CvTemplate.fresher => 'Highlights projects and education over experience.',
+    CvTemplate.fresher => 'Puts projects and education before experience.',
     CvTemplate.europe =>
       'Europass-style: dates on the left, languages with CEFR levels.',
   };

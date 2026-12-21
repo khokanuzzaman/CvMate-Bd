@@ -5,14 +5,15 @@ abstract final class AppStrings {
   static const String playStoreTitle = 'CareerMate BD: AI CV Builder';
   static const String shortTagline = 'AI Career Assistant for Bangladesh';
   static const String longTagline =
-      'Create ATS-friendly CVs, cover letters, and track job applications with AI-powered Bangla career guidance.';
+      'Create CVs employers can read, write cover letters and keep '
+      'track of your applications, with AI help in English and Bangla.';
 
   // Keyboard
   static const String keyboardDone = 'Done';
 
   // Brand / splash
   static const String brandName = 'CvMate';
-  static const String splashTagline = 'Tailor. Apply. Get hired.';
+  static const String splashTagline = 'Match. Apply. Get hired.';
 
   // Onboarding — welcome cards
   static const String onboardingSkip = 'Skip';
@@ -25,14 +26,14 @@ abstract final class AppStrings {
       'Build a professional CV in minutes';
   static const String onboardingBuildBody =
       'Short steps, saved as you go. No account needed.';
-  static const String onboardingAiTitle = 'AI tailors it to any job post';
+  static const String onboardingAiTitle = 'AI matches your CV to any job';
   static const String onboardingAiBody =
-      'Paste a job post and get sharper bullets that match it. '
-      'AI can write in English or Bangla.';
-  static const String onboardingExportTitle = 'Export a clean PDF and apply';
+      'Paste a job post and get a CV that fits it. AI can write in '
+      'English or Bangla.';
+  static const String onboardingExportTitle = 'Download a clean PDF and apply';
   static const String onboardingExportBody =
-      'Pick a template, download your PDF and share it in seconds.';
-  static const String onboardingAtsMatchLabel = 'ATS match';
+      'Pick a design, download your PDF and share it in seconds.';
+  static const String onboardingAtsMatchLabel = 'Job match';
   static const String onboardingAtsMatchValue = '92%';
   static const String onboardingAiBefore = 'Before';
   static const String onboardingAiAfter = 'After, with AI';
@@ -61,7 +62,7 @@ abstract final class AppStrings {
   static const String onboardingMarketEurope = 'Europe';
   static const String onboardingMarketOther = 'Other countries';
   static String onboardingMarketHint(String style, String template) =>
-      'Your CV starts in $style style with the $template template.';
+      'Your CV starts in $style style with the $template design.';
 
   // Onboarding — start
   static const String onboardingStartTitle = "Let's start your first CV";
@@ -69,7 +70,7 @@ abstract final class AppStrings {
       'About 5 minutes. Everything saves as you go, and you can change it '
       'later.';
   static String onboardingStartStyle(String style, String template) =>
-      '$style style · $template template';
+      '$style style · $template design';
   static const String onboardingCreateFirstCv = 'Create my first CV';
   static const String onboardingLookAround = 'Look around first';
 
@@ -138,7 +139,7 @@ abstract final class AppStrings {
   // Import review — sections and fields
   static const String importSectionPersonal = 'Personal details';
   static const String importSectionAboutMe = 'About me';
-  static const String importSectionObjective = 'Career objective';
+  static const String importSectionObjective = 'Career goal';
   static const String importSectionExperience = 'Experience';
   static const String importSectionEducation = 'Education';
   static const String importSectionSkills = 'Skills';
@@ -202,7 +203,8 @@ abstract final class AppStrings {
   // Auth — register
   static const String registerHeadline = 'Start landing interviews';
   static const String registerSubtitle =
-      'Free to build. Your first 2 exports and 5 AI actions are on us.';
+      'Free to build. Your first 2 PDF downloads and 5 AI uses are on '
+      'us.';
   static const String registerNameLabel = 'Full name';
   static const String registerNameHint = 'Your name';
   static const String registerPasswordHint = 'At least 8 characters';
@@ -233,12 +235,12 @@ abstract final class AppStrings {
   static const String homeTitle = 'Ready to apply?';
 
   // Home — hero "Tailor to a Job" card
-  static const String homeHeroEyebrow = 'Tailor to a job';
-  static const String homeHeroCardTitle = 'Match your CV to any job post';
+  static const String homeHeroEyebrow = 'Match my CV to a job';
+  static const String homeHeroCardTitle = 'Make your CV fit any job post';
   static const String homeHeroCardBody =
-      'Paste a job post — get an ATS score, a tailored CV and a matching '
-      'cover letter in about a minute.';
-  static const String homeHeroCta = 'Start tailoring';
+      'Paste a job post. In about a minute you get your job match, a CV '
+      'made for that job and a matching cover letter.';
+  static const String homeHeroCta = 'Paste a job post';
 
   // Home — sections
   static const String homeQuickActions = 'Quick actions';
@@ -251,10 +253,11 @@ abstract final class AppStrings {
 
   // Home — quick action labels
   static const String actionCreateCv = 'Create CV';
-  static const String actionAtsCheck = 'ATS Check';
+  static const String actionAtsCheck = 'Check my CV';
   static const String actionCoverLetter = 'Cover Letter';
-  static const String actionImproveCv = 'Improve CV';
-  static const String actionInterview = 'Interview';
+  static const String actionImproveCv = 'Improve with AI';
+  static const String actionInterview = 'Interview practice';
+  static const String actionTrackJob = 'My applications';
 
   static const String settings = 'Settings';
 
@@ -269,14 +272,14 @@ abstract final class AppStrings {
   static const String builderChipSkills = 'Skills';
   static const String builderChipProjects = 'Projects';
   static const String builderChipTraining = 'Training';
-  static const String builderChipSummary = 'Summary';
+  static const String builderChipSummary = 'About me';
   static const String builderSectionPersonal = 'Personal';
   static const String builderSectionEducation = 'Education';
   static const String builderSectionExperience = 'Experience';
   static const String builderSectionSkills = 'Skills & languages';
   static const String builderSectionProjects = 'Projects';
   static const String builderSectionTraining = 'Training / certifications';
-  static const String builderSectionSummary = 'Summary';
+  static const String builderSectionSummary = 'About me';
   static const String builderBack = 'Back';
   static const String builderContinue = 'Continue';
   static const String builderPreviewCv = 'Preview CV';
@@ -294,50 +297,54 @@ abstract final class AppStrings {
 
   // CV builder — personal
   static const String builderPhotoTitle = 'Profile photo';
-  static const String builderPhotoHint = 'Optional · omit for Western/ATS CVs';
+  static const String builderPhotoHint =
+      'Optional · leave it out for CVs to the US or Europe';
   static const String builderPhotoUpload = 'Upload';
   static const String builderFullName = 'Full name';
   static const String builderFullNameHint = 'e.g. Ayesha Rahman';
-  static const String builderHeadline = 'Headline';
-  static const String builderHeadlineHint = 'e.g. Frontend Developer';
+  static const String builderHeadline = 'Job title';
+  static const String builderHeadlineHint = 'e.g. Junior Accountant';
   static const String builderPhone = 'Phone';
-  static const String builderPhoneHint = '+880 1…';
+  static const String builderPhoneHint = 'e.g. 01712345678';
   static const String builderLocation = 'Location';
-  static const String builderLocationHint = 'Dhaka, BD';
+  static const String builderLocationHint = 'e.g. Dhaka';
   static const String builderWebsite = 'Website / LinkedIn';
-  static const String builderWebsiteHint = 'https://linkedin.com/in/…';
+  static const String builderWebsiteHint = 'e.g. linkedin.com/in/yourname';
   static const String builderEmail = 'Email';
-  static const String builderEmailHint = 'name@email.com';
+  static const String builderEmailHint = 'e.g. ayesha@email.com';
   static const String builderPortfolio = 'Portfolio / GitHub';
-  static const String builderPortfolioHint = 'https://github.com/username';
+  static const String builderPortfolioHint = 'e.g. github.com/yourname';
   static const String builderCvTitle = 'CV title';
-  static const String builderCvTitleHint = 'Frontend Developer CV';
+  static const String builderCvTitleHint = 'e.g. Accountant CV';
 
   // CV builder — shared entry fields
   static const String builderDates = 'Dates';
-  static const String builderLocationOpt = 'Location (opt)';
-  static const String builderBulletsHint = '• Describe what you did…';
+  static const String builderLocationOpt = 'Location (optional)';
+  static const String builderPlaceHint = 'e.g. Dhaka';
+  static const String builderBulletsHint =
+      'e.g. Prepared monthly sales reports for 5 branches';
 
   // CV builder — education
   static String builderDegreeTitle(int n) => 'Degree $n';
   static const String builderDegree = 'Degree';
-  static const String builderDegreeHint = 'BSc in Computer Science';
+  static const String builderDegreeHint = 'e.g. BBA in Accounting';
   static const String builderInstitution = 'Institution';
-  static const String builderInstitutionHint = 'University name';
-  static const String builderEducationDatesHint = '2018 — 2022';
-  static const String builderGrade = 'Grade (opt)';
-  static const String builderGradeHint = 'CGPA 3.7';
-  static const String builderFieldOfStudy = 'Field of study (opt)';
+  static const String builderInstitutionHint = 'e.g. University of Dhaka';
+  static const String builderEducationDatesHint = 'e.g. 2018 — 2022';
+  static const String builderGrade = 'Grade (optional)';
+  static const String builderGradeHint = 'e.g. CGPA 3.70';
+  static const String builderFieldOfStudy = 'Field of study (optional)';
+  static const String builderFieldOfStudyHint = 'e.g. Accounting';
   static const String builderAddFirstDegree = 'Add a degree';
   static const String builderAddAnotherDegree = 'Add another degree';
 
   // CV builder — experience
   static String builderRoleTitle(int n) => 'Role $n';
   static const String builderJobTitle = 'Job title';
-  static const String builderJobTitleHint = 'Frontend Developer';
+  static const String builderJobTitleHint = 'e.g. Sales Executive';
   static const String builderCompany = 'Company';
-  static const String builderCompanyHint = 'Acme Ltd.';
-  static const String builderExperienceDatesHint = '2022 — Now';
+  static const String builderCompanyHint = 'e.g. Rahman Traders';
+  static const String builderExperienceDatesHint = 'e.g. 2022 — Now';
   static const String builderWhatYouDid = 'What you did';
   static const String builderAddFirstRole = 'Add a role';
   static const String builderAddAnotherRole = 'Add another role';
@@ -345,31 +352,36 @@ abstract final class AppStrings {
   // CV builder — projects
   static String builderProjectTitle(int n) => 'Project $n';
   static const String builderProjectName = 'Project name';
-  static const String builderProjectNameHint = 'Expense Tracker App';
-  static const String builderTechRole = 'Tech / role';
-  static const String builderTechHint = 'React, Firebase';
-  static const String builderRoleOpt = 'Your role (opt)';
-  static const String builderLink = 'Link (opt)';
-  static const String builderLinkHint = 'https://github.com/…';
+  static const String builderProjectNameHint = 'e.g. Expense Tracker App';
+  static const String builderTechRole = 'Tools you used';
+  static const String builderTechHint = 'e.g. Excel, Canva';
+  static const String builderRoleOpt = 'Your role (optional)';
+  static const String builderProjectRoleHint = 'e.g. Team leader';
+  static const String builderLink = 'Link (optional)';
+  static const String builderLinkHint = 'e.g. github.com/yourname/project';
   static const String builderWhatItDoes = 'What it does';
+  static const String builderProjectDescHint =
+      'e.g. A phone app that shows your daily spending';
   static const String builderAddFirstProject = 'Add a project';
   static const String builderAddAnotherProject = 'Add another project';
 
   // CV builder — training / certifications
   static String builderTrainingCardTitle(int n) => 'Training $n';
   static const String builderTrainingName = 'Title';
-  static const String builderTrainingNameHint = 'Flutter bootcamp';
+  static const String builderTrainingNameHint = 'e.g. Excel for accountants';
   static const String builderOrganization = 'Organization';
-  static const String builderOrganizationHint = 'Institute or platform';
+  static const String builderOrganizationHint = 'e.g. BRAC Institute';
   static const String builderYear = 'Year';
-  static const String builderYearHint = '2024';
-  static const String builderDetailsOpt = 'Details (opt)';
+  static const String builderYearHint = 'e.g. 2024';
+  static const String builderDetailsOpt = 'Details (optional)';
+  static const String builderTrainingDetailsHint =
+      'e.g. 3-month course on Excel and Tally';
   static const String builderAddFirstTraining = 'Add training or certification';
   static const String builderAddAnotherTraining = 'Add another';
 
   // CV builder — skills & languages
   static const String builderSkillsLabel = 'Skills';
-  static const String builderSkillInputHint = 'Type a skill and press enter';
+  static const String builderSkillInputHint = 'e.g. Excel (press enter to add)';
   static const String builderAddSkill = 'Add skill';
   static const String builderSuggested = 'Suggested for this CV';
   static String builderRemoveSkill(String name) => 'Remove $name';
@@ -378,7 +390,7 @@ abstract final class AppStrings {
   static const String builderAddLanguage = 'Add language';
   static const String builderEditLanguage = 'Edit language';
   static const String builderLanguageName = 'Language';
-  static const String builderLanguageNameHint = 'Bangla';
+  static const String builderLanguageNameHint = 'e.g. Bangla';
   static const String builderProficiency = 'Proficiency';
   static const String builderLanguageLevel = 'Level (A1–C2)';
   static const String builderSaveLanguage = 'Save language';
@@ -386,38 +398,51 @@ abstract final class AppStrings {
   static const String builderDeleteLanguage = 'Remove language';
 
   // CV builder — summary
-  static const String builderToggleSummary = 'Summary';
-  static const String builderToggleObjective = 'Objective (fresher)';
-  static const String builderProfessionalSummary = 'Professional summary';
-  static const String builderCareerObjective = 'Career objective';
+  static const String builderToggleSummary = 'About me';
+  static const String builderToggleObjective = 'Career goal';
+  static const String builderProfessionalSummary = 'About me';
+  static const String builderCareerObjective = 'Career goal';
   static const String builderSummaryHint =
-      'Write 2–3 lines about your strengths, tools and experience.';
+      'e.g. Careful accountant with 2 years in billing and payroll. '
+      'Good with Excel and Tally.';
   static const String builderObjectiveHint =
-      'State the role you want and how you plan to contribute.';
+      'e.g. To work as a junior accountant and grow with a friendly '
+      'team.';
   static const String builderSummaryTip =
-      'Keep it to 2–3 lines · recruiters skim this first.';
+      'Keep it to 2–3 lines. Employers read this first.';
   static const String builderAllDone =
-      "All sections done — you're ready to preview & export.";
+      "All sections done — you're ready to preview and download.";
+
+  // Bangla helpers under the harder builder fields. Shown only when the CV's
+  // market is Bangladesh (see BanglaHelper).
+  static const String banglaHelperJobTitle =
+      'আপনি যে চাকরির জন্য আবেদন করছেন, তার পদের নাম লিখুন।';
+  static const String banglaHelperAboutMe =
+      'আপনার সম্পর্কে ২–৩ লাইনে লিখুন: কী কাজ জানেন এবং কত দিনের অভিজ্ঞতা আছে।';
+  static const String banglaHelperCareerGoal =
+      'আপনি কোন পদে কাজ করতে চান এবং কীভাবে অবদান রাখবেন, ১–২ লাইনে লিখুন।';
+  static const String banglaHelperSkills =
+      'যে কাজগুলো আপনি ভালো পারেন, সেগুলো একটি একটি করে যোগ করুন।';
 
   // CV preview + template picker
   static const String previewTitle = 'Preview';
-  static const String previewTemplate = 'Template';
-  static const String previewExport = 'Export PDF';
-  static const String previewChangeTemplate = 'Change template';
+  static const String previewTemplate = 'Design';
+  static const String previewExport = 'Download PDF';
+  static const String previewChangeTemplate = 'Change design';
   static const String previewMoreOptions = 'More options';
   static const String previewPrint = 'Print';
   static const String previewLoading = 'Loading your CV preview...';
   static const String previewRendering = 'Building your PDF preview...';
   static const String previewRenderFailedTitle = "Couldn't show the preview";
   static const String previewRenderFailedBody =
-      'Your CV is saved. Try again, or export the PDF to view it.';
+      'Your CV is saved. Try again, or download the PDF to view it.';
   static String previewPageLabel(int page, int count) =>
       'CV page $page of $count';
   static const String previewNoDraftBody =
       'Open a saved CV or create a new one before previewing.';
   static const String previewOpenCvList = 'Open CV list';
-  static const String previewSummary = 'Summary';
-  static const String previewObjective = 'Objective';
+  static const String previewSummary = 'About me';
+  static const String previewObjective = 'Career goal';
   static const String previewExperience = 'Experience';
   static const String previewSkills = 'Skills';
   static const String previewEducation = 'Education';
@@ -428,9 +453,9 @@ abstract final class AppStrings {
       count == 1 ? '1 thing to fix' : '$count things to fix';
   static const String previewWarningsExpand = 'Show details';
   static const String previewWarningsCollapse = 'Hide details';
-  static const String templateTitle = 'Choose a template';
-  static const String templateAtsBadge = 'ATS';
-  static String templateUse(String name) => 'Use $name template';
+  static const String templateTitle = 'Choose a design';
+  static const String templateAtsBadge = 'Simple';
+  static String templateUse(String name) => 'Use $name design';
 
   // CV sections (reorder / hide / rename / custom)
   static const String sectionsTitle = 'Sections';
@@ -473,8 +498,9 @@ abstract final class AppStrings {
   static const String sectionsResetOrder = 'Reset order and titles';
   static const String sectionsResetOrderTitle = 'Reset the layout?';
   static const String sectionsResetOrderBody =
-      'Sections go back to the template order, all shown, with their default '
-      'titles. Your custom sections and all your content are kept.';
+      'Sections go back to the design order, all shown, with their '
+      'default titles. Your custom sections and all your content are '
+      'kept.';
   static const String sectionsResetConfirm = 'Reset';
   static const String sectionsMoreOptions = 'More options';
   static const String sectionsCustomDefaultTitle = 'Additional';
@@ -487,10 +513,14 @@ abstract final class AppStrings {
   static String customSectionBulletTitle(int n) => 'Bullet $n';
   static const String customSectionRowName = 'Title';
   static const String customSectionRowNameHint = 'e.g. Red Crescent';
-  static const String customSectionRowDescription = 'Description (opt)';
+  static const String customSectionRowDescription = 'Description (optional)';
   static const String customSectionBulletText = 'Bullet text';
   static const String customSectionBulletHint = 'e.g. Best Nurse Award 2024';
-  static const String customSectionBulletDetails = 'Details (opt)';
+  static const String customSectionBulletDetailsHint =
+      'e.g. Given by the Ministry of Health';
+  static const String customSectionRowDescriptionHint =
+      'e.g. Helped at flood relief camps in 2024';
+  static const String customSectionBulletDetails = 'Details (optional)';
   static const String customSectionMoveUp = 'Move up';
   static const String customSectionMoveDown = 'Move down';
   static const String customSectionEmptyHint =
@@ -500,6 +530,13 @@ abstract final class AppStrings {
   static const String customSectionFillOrRemove =
       'Fill in or remove the empty items in this section.';
   static const String customSectionEdit = 'Edit section';
+
+  // Bottom navigation
+  static const String navHome = 'Home';
+  static const String navCvs = 'CVs';
+  static const String navMatch = 'Match my CV';
+  static const String navApplications = 'Applications';
+  static const String navProfile = 'Profile';
 
   // CV style (market preset), personal details, photo, declaration
   static const String styleTitle = 'CV style';
@@ -511,7 +548,7 @@ abstract final class AppStrings {
   static const String styleInternationalBody =
       'Online portals, remote and Western employers. No photo, age or '
       'personal details.';
-  static const String styleAtsSafe = 'ATS-SAFE';
+  static const String styleAtsSafe = 'EASY TO SCAN';
   static const String styleGulf = 'Gulf (UAE, Saudi, Qatar…)';
   static const String styleGulfBody =
       'Photo, nationality, date of birth, passport and visa status, as Gulf '
@@ -559,10 +596,10 @@ abstract final class AppStrings {
       'European CVs leave out religion, marital status and date of birth, so '
       "they aren't offered or printed in this style. Photo, nationality and "
       'work permit are optional.';
-  static const String personalDobHint = '12 Mar 1996';
-  static const String personalNationalityHint = 'Bangladeshi';
-  static const String personalPassportNumberHint = 'Passport no.';
-  static const String personalPassportExpiryHint = 'Expiry';
+  static const String personalDobHint = 'e.g. 12 Mar 1996';
+  static const String personalNationalityHint = 'e.g. Bangladeshi';
+  static const String personalPassportNumberHint = 'e.g. A01234567';
+  static const String personalPassportExpiryHint = 'e.g. 14 Jun 2030';
   static const String personalVisaHint = 'e.g. Visit visa · available now';
   static const String personalLicenceHint = 'e.g. UAE light vehicle';
   static const String personalMaritalHint = 'e.g. Single';
@@ -606,7 +643,7 @@ abstract final class AppStrings {
   static const String declarationPlace = 'Place';
   static const String declarationPlaceHint = 'e.g. Dhaka';
   static const String declarationDate = 'Date';
-  static const String declarationDateOnExport = 'On export';
+  static const String declarationDateOnExport = 'On download';
   static const String signatureTitle = 'Signature';
   static const String signatureDraw = 'Draw';
   static const String signatureUpload = 'Upload';
@@ -621,62 +658,64 @@ abstract final class AppStrings {
   static const String declarationSave = 'Save';
 
   // Tailor — shared
-  static const String tailorTitle = 'Tailor to a job';
+  static const String tailorTitle = 'Match my CV to a job';
   static String tailorStepPill(int step) => 'Step $step/3';
   static const String tailorBack = 'Back';
 
   // Tailor 1 — paste
   static const String tailorWhichCv = 'Which CV?';
   static const String tailorChooseCv = 'Choose a CV';
-  static String tailorTemplateSubtitle(String template) => '$template template';
+  static String tailorTemplateSubtitle(String template) => '$template design';
   static const String tailorPasteLabel = 'Paste the job post';
   static const String tailorPasteHint =
-      "Paste the full job description here — responsibilities, requirements, "
-      "skills. We'll pull the keywords automatically.";
+      'Paste the full job post here: what the job involves and what '
+      "they ask for. We'll find the important words for you.";
   static const String tailorWorksForAnyRole =
       'Works for any role — nurse, accountant, driver, developer.';
   static const String tailorAnyLanguage =
-      'Paste the job post in any language. The tailored CV is in English.';
+      'Paste the job post in any language. Your CV for the job is in '
+      'English.';
   static const String tailorJobTitleLabel = 'Job title';
-  static const String tailorJobTitleHint = 'e.g. React Developer';
+  static const String tailorJobTitleHint = 'e.g. Sales Executive';
   static const String tailorCompanyLabel = 'Company';
-  static const String tailorCompanyHint = 'e.g. Acme Inc.';
+  static const String tailorCompanyHint = 'e.g. Rahman Traders';
   static const String tailorOptional = '(optional)';
-  static const String tailorAnalyze = 'Analyze match';
+  static const String tailorAnalyze = 'Check my job match';
   static const String tailorAnalyzing = 'Analyzing...';
   static const String tailorLoadingCvs = 'Loading your CVs...';
-  static const String tailorNoCvTitle = 'No CV to tailor yet';
+  static const String tailorNoCvTitle = 'No CV to match yet';
   static const String tailorNoCvBody =
-      'Create a CV first, then paste a job post here to tailor it and '
-      'generate a matched cover letter.';
+      'Create a CV first. Then paste a job post here to match your CV '
+      'to it and write a cover letter.';
 
   // Tailor 2 — match
-  static const String tailorMatchTitle = 'Match results';
-  static const String tailorMatchStrong = 'ATS match: strong';
-  static const String tailorMatchGood = 'ATS match: good start';
-  static const String tailorMatchLow = 'ATS match: needs work';
+  static const String tailorMatchTitle = 'Your job match';
+  static const String tailorMatchStrong = 'Job match: strong';
+  static const String tailorMatchGood = 'Job match: good start';
+  static const String tailorMatchLow = 'Job match: needs work';
   static const String tailorMatchBodyMissing =
-      'Add the missing keywords below and your score jumps toward 90%.';
+      'Add the missing words below to raise your job match toward 90%.';
   static const String tailorMatchBodyCovered =
-      'Your CV already covers the keywords in this job post.';
+      'Your CV already has the important words from this job post.';
   static const String keywordMatchEnglishOnly =
-      'Keyword match works for English job posts';
+      'Job match works for English job posts';
   static const String keywordMatchEnglishOnlyBody =
-      'This post is mostly in another language, so there is no match score. '
-      'You can still tailor your CV: the AI reads the post in any language.';
+      'This post is mostly in another language, so there is no job '
+      'match number. You can still match your CV: the AI reads the post '
+      'in any language.';
   static const String tailorMatched = 'Matched';
   static const String tailorMissing = 'Missing — add these';
   static const String tailorTruthfulPrefix =
-      'We weave these into your summary and skills ';
+      'We add these to your About me and skills ';
   static const String tailorTruthfulEmphasis = 'truthfully';
   static const String tailorTruthfulSuffix =
       " — never inventing experience you don't have.";
-  static const String tailorTailorMyCv = 'Tailor my CV';
-  static const String tailorTailoring = 'Tailoring your CV...';
+  static const String tailorTailorMyCv = 'Match my CV';
+  static const String tailorTailoring = 'Matching your CV to the job...';
 
   // Tailor 3 — result
-  static const String tailorEnglishOutputNote = 'Tailored CV is in English';
-  static const String tailorResultTitle = 'Your tailored CV';
+  static const String tailorEnglishOutputNote = 'This CV is in English';
+  static const String tailorResultTitle = 'Your CV for this job';
   static const String jobMatchLabel = 'Job match';
   static String jobMatchChange(int before, int after) =>
       'Job match $before% → $after%';
@@ -684,39 +723,40 @@ abstract final class AppStrings {
       'Your job match went up $points ${points == 1 ? 'point' : 'points'}';
   static const String tailorOutcomeSame = 'Your job match did not change';
   static const String tailorOutcomeDown = 'Your job match went down';
-  static const String tailorOutcomeGained = 'Keywords gained';
+  static const String tailorOutcomeGained = 'Words gained';
   static const String tailorOutcomeStillMissing = 'Still missing';
   static const String tailorOutcomeNoGainBody =
-      'Tailoring did not bring in any new keywords from this job post. '
+      'Matching did not bring in any new words from this job post. '
       'Add the ones below only if they are true for you.';
   static const String tailorOutcomeDownBody =
-      'The edits cover fewer of this job post\'s keywords than before. '
+      'The edits cover fewer of this job post\'s words than before. '
       'Add the ones below only if they are true for you.';
   static const String tailorOutcomeAllCovered =
-      'Your CV covers every keyword we found in this job post.';
-  static const String tailorSummaryLabel = 'Professional summary';
-  static const String tailorAiTailored = 'AI tailored';
+      'Your CV covers every important word we found in this job post.';
+  static const String tailorSummaryLabel = 'About me';
+  static const String tailorAiTailored = 'Matched by AI';
   static const String tailorEdit = 'Edit';
   static const String tailorDone = 'Done';
-  static const String tailorSkillsLabel = 'Skills emphasized for this role';
-  static const String tailorSkillsEditHint = 'Comma separated, e.g. React, Git';
-  static const String tailorBulletsLabel = 'Experience — rewritten bullet';
+  static const String tailorSkillsLabel = 'Skills to show for this job';
+  static const String tailorSkillsEditHint = 'e.g. Excel, Tally, Communication';
+  static const String tailorBulletsLabel = 'Experience — rewritten lines';
   static const String tailorBulletsReview =
-      'Review each rewrite before saving. Keep only what is true.';
-  static const String tailorBulletWas = 'Original bullet';
-  static const String tailorBulletNow = 'Rewritten bullet';
+      'Check each new line before you save. Keep only what is true.';
+  static const String tailorBulletWas = 'Your original line';
+  static const String tailorBulletNow = 'New line';
   static const String tailorCoverLetter = 'Cover letter';
-  static const String tailorSaveExport = 'Save & export';
+  static const String tailorSaveExport = 'Save & download PDF';
   static const String tailorSavesAsCopy =
-      'Saves as a new tailored copy — your original CV stays untouched.';
+      'Saves a new copy made for this job. Your original CV stays '
+      'untouched.';
   static String tailorSavedSnack(String title) => 'Saved "$title".';
   static const String tailorMoreOptions = 'More options';
   static const String tailorPrint = 'Print';
   static const String tailorStartOver = 'Start over';
   static const String tailorStartOverTitle = 'Start over?';
   static const String tailorStartOverBody =
-      'This clears the job post, the match and your tailored CV. Your saved '
-      'CVs are not affected.';
+      'This clears the job post, the job match and your CV for this '
+      'job. Your saved CVs are not affected.';
   static const String tailorCancel = 'Cancel';
 
   // Cover letter
@@ -733,7 +773,7 @@ abstract final class AppStrings {
   static const String coverLetterEdit = 'Edit';
   static const String coverLetterDoneEditing = 'Done';
   static const String coverLetterRegenerate = 'Regenerate';
-  static const String coverLetterExport = 'Export';
+  static const String coverLetterExport = 'Download PDF';
   static const String coverLetterGenerating = 'Writing your cover letter...';
   static const String coverLetterSubject = 'Subject';
   static const String coverLetterCopy = 'Copy';
@@ -745,7 +785,7 @@ abstract final class AppStrings {
   static const String coverLetterNewLetter = 'New letter';
   static const String coverLetterNewLetterTitle = 'Start a new letter?';
   static const String coverLetterNewLetterBody =
-      'This letter is not saved yet. Export it first to keep it as a draft.';
+      'This letter is not saved yet. Download it first to keep a copy.';
   static const String coverLetterSetupTitle = 'Cover letter generator';
   static const String coverLetterSetupBody =
       'Generate editable cover letters, job application emails, and LinkedIn '
@@ -757,7 +797,7 @@ abstract final class AppStrings {
   static String coverLetterSelectedCv(String title, String role) =>
       'Selected CV: $title • $role';
   static String coverLetterTailoredCv(String title) =>
-      'Using the tailored version of $title';
+      'Using the version of $title made for this job';
   static const String coverLetterCreateCv = 'Create CV';
   static const String coverLetterCreateAnotherCv = 'Create another CV';
   static const String coverLetterOpenSelectedCv = 'Open selected CV';
@@ -783,24 +823,24 @@ abstract final class AppStrings {
   static const String coverLetterBangla = 'Bangla';
   static const String coverLetterJobDetails = 'Job details';
   static const String coverLetterCompanyLabel = 'Company (optional)';
-  static const String coverLetterCompanyHint = 'BRAC Bank, DataPath, Shohoz';
+  static const String coverLetterCompanyHint = 'e.g. BRAC Bank, Shohoz';
   static const String coverLetterJobTitleLabel = 'Job title';
-  static const String coverLetterJobTitleHint =
-      'Flutter Developer, Marketing Executive';
+  static const String coverLetterJobTitleHint = 'e.g. Marketing Executive';
   static const String coverLetterJobPostLabel = 'Job post or job details';
   static const String coverLetterJobPostHint =
       'Paste responsibilities, skills, company expectations, or a short job '
       'description.';
   static const String coverLetterManagerLabel = 'Hiring manager name';
-  static const String coverLetterManagerHint = 'Optional';
+  static const String coverLetterManagerHint = 'e.g. Mr. Rahman (optional)';
   static const String coverLetterSummaryLabel = 'Candidate summary';
   static const String coverLetterSummaryHint =
-      'Optional if a CV is selected. Add fresher strengths, projects, or a '
-      'quick profile summary.';
+      'Optional if a CV is selected. Add your strengths, projects or a '
+      'short note about you.';
   static const String coverLetterSummaryNeeded =
       'Required when you are generating without a selected CV.';
   static const String coverLetterSummaryReuse =
-      'Leave blank to reuse the selected CV summary or objective.';
+      'Leave blank to reuse About me or Career goal from the selected '
+      'CV.';
   static const String coverLetterGenerate = 'Generate';
   static const String coverLetterSubjectLabel = 'Subject line';
   static const String coverLetterSubjectHint = 'Application for the role';
@@ -824,7 +864,7 @@ abstract final class AppStrings {
   static const String paywallExitSkip = 'Skip';
   // The outcome Pro sells. Every number comes from FreeTier.
   static const String paywallTitle =
-      'A tailored CV and cover letter for every job you apply to';
+      'A CV and cover letter made for every job you apply to';
   static const String paywallBodyPrefix = "You've used your ";
   static String paywallBodyEmphasis(int downloads) =>
       '$downloads free PDF downloads';
@@ -949,13 +989,13 @@ abstract final class AppStrings {
       'this device.';
 
   // ATS check
-  static const String atsTitle = 'ATS check';
+  static const String atsTitle = 'Check my CV';
   static const String atsCheckedNow = 'Checked just now';
   static const String atsLoading = 'Checking your CV...';
-  static const String atsLoadErrorTitle = 'Could not load the ATS check';
+  static const String atsLoadErrorTitle = 'Could not check your CV';
   static const String atsNoCvTitle = 'No CV to check yet';
   static const String atsNoCvBody =
-      'Create a CV first, then come back to see how ATS-friendly it is.';
+      'Create a CV first, then come back to see your CV score.';
   static const String atsCreateCv = 'Create CV';
   static const String atsNoSelectionTitle = 'No CV selected';
   static const String atsNoSelectionBody =
@@ -971,10 +1011,11 @@ abstract final class AppStrings {
   static const String atsBodyStrong =
       'This CV reads well. Review the items below to polish it further.';
   static const String atsBodyGood =
-      'Most systems will read this CV. Fix the high-priority items first.';
+      'Most employer software can read this CV. Fix the high-priority '
+      'items first.';
   static const String atsBodyNeedsWork =
-      'Some systems may struggle with this CV. Start with the high-priority '
-      'items.';
+      'Some employer software may struggle to read this CV. Start with '
+      'the high-priority items.';
   static const String atsWhatToFix = 'What to fix';
   static const String atsFix = 'Fix';
   static const String atsSeverityHigh = 'HIGH';
@@ -983,19 +1024,19 @@ abstract final class AppStrings {
   static const String atsNoIssues = 'No issues found — nice work.';
   static String atsExample(String text) => 'Example: $text';
   static const String atsDisclaimer =
-      'A rule-based guide — not a guarantee of ATS approval or shortlisting.';
+      'A guide, not a promise. Employers decide who they shortlist.';
   static const String atsCheckAgainstJob = 'Check against a job post';
-  static const String atsMenuImproveWithAi = 'Improve summary with AI';
-  static const String atsMenuOpenAiImprove = 'Open AI Improve';
+  static const String atsMenuImproveWithAi = 'Improve About me with AI';
+  static const String atsMenuOpenAiImprove = 'Open Improve with AI';
   static const String atsMenuApplySkills = 'Apply detected skills';
   static const String atsMenuCopySuggestions = 'Copy suggestions';
   static const String atsNeedsJobPost =
       'Add a job post first: tap "Add job post" above.';
   static const String atsJobPostLabel = 'Job post';
-  static const String atsJobPostFromTailor = 'From Tailor';
+  static const String atsJobPostFromTailor = 'From job match';
   static const String atsJobPostAddedHere = 'Added here';
   static const String atsJobPostNone =
-      'No job post. Job match and AI suggestions use only your CV.';
+      'No job post. Your job match and AI help use only your CV.';
   static const String atsJobPostAdd = 'Add job post';
   static const String atsJobPostChange = 'Change';
   static const String atsJobPostClear = 'Clear';
@@ -1004,7 +1045,7 @@ abstract final class AppStrings {
   static const String atsJobPostSave = 'Use this job post';
   static const String atsAiSheetTitle = 'Improve with AI';
   static const String atsAiSheetBody =
-      'Generate an editable summary or objective. Review it and keep only '
+      'Write an About me or Career goal with AI. Check it and keep only '
       'what is true.';
   static const String atsAiSuggestionLabel = 'AI suggestion';
   static const String atsAiGenerate = 'Generate';
@@ -1013,9 +1054,10 @@ abstract final class AppStrings {
   static const String atsAiCopy = 'Copy';
 
   // Interview prep
-  static const String interviewTitle = 'Interview prep';
-  static const String interviewLoading = 'Loading interview prep...';
-  static const String interviewLoadErrorTitle = 'Could not load interview prep';
+  static const String interviewTitle = 'Interview practice';
+  static const String interviewLoading = 'Loading interview practice...';
+  static const String interviewLoadErrorTitle =
+      'Could not load interview practice';
   static String interviewContext({
     required bool fromCv,
     required String role,
@@ -1097,7 +1139,7 @@ abstract final class AppStrings {
       'experience you do not have.';
 
   // Job tracker
-  static const String trackerTitle = 'Applications';
+  static const String trackerTitle = 'My applications';
   static const String trackerAdd = 'Add application';
   static const String trackerSearch = 'Search applications';
   static const String trackerSearchHint = 'Company or job title';
@@ -1112,8 +1154,8 @@ abstract final class AppStrings {
       'Something went wrong. Please try again.';
   static const String trackerEmptyTitle = 'No applications yet';
   static const String trackerEmptyBody =
-      'Track your first application to see interviews, follow-ups and linked '
-      'CVs in one place.';
+      'Add your first application to keep interviews, follow-ups and '
+      'your CVs in one place.';
   static const String trackerNoMatchTitle = 'No matching applications';
   static const String trackerNoMatchBody =
       'Try another company, job title or status.';
@@ -1123,7 +1165,7 @@ abstract final class AppStrings {
   static String trackerVia(String company, String source) =>
       '$company · via $source';
   static String trackerHintInterview(String when) =>
-      'Interview $when · Prep now';
+      'Interview $when · Practice now';
   static const String trackerToday = 'today';
   static const String trackerTomorrow = 'tomorrow';
   // A date the user picks to follow up; the app shows it in the tracker but
@@ -1149,7 +1191,8 @@ abstract final class AppStrings {
   static const String planFree = 'Free';
   static const String planPro = 'Pro';
   static const String goProTitle = 'Go Pro';
-  static const String goProBody = 'Unlimited tailoring and exports';
+  static const String goProBody =
+      '100 AI uses a month and unlimited PDF downloads';
   static const String goProCta = 'See plans';
   static const String profilePreferences = 'Preferences';
   static const String profileAccount = 'Account';
@@ -1183,12 +1226,12 @@ abstract final class AppStrings {
   static const String clearDataTitle = 'Clear all local data';
   static const String clearDataBody =
       'This permanently removes saved CVs, cover letter drafts, job '
-      'applications and interview prep sessions from this device. Theme and '
-      'language preferences stay.\n\nThis cannot be undone.';
+      'applications and interview practice sessions from this device. '
+      'Theme and language preferences stay.\n\nThis cannot be undone.';
   static const String clearDataAlsoCloud = 'Also delete my CV cloud backup';
   static const String clearDataCloudKeptNote =
-      'Your CVs stay in your cloud backup and download to this device again '
-      'the next time the app syncs.';
+      'Your CVs stay in your cloud backup. They come back to this '
+      'device the next time you open the app and are signed in.';
   static const String clearDataCloudDeletedNote =
       'Your CV backup is deleted from the cloud too, so nothing comes back.';
   static const String clearDataCancel = 'Cancel';
@@ -1213,7 +1256,7 @@ abstract final class AppStrings {
   // connection). A short, true summary; the page itself is the policy.
   static const String privacyPolicyBody =
       'The full Privacy Policy could not be opened. In short:\n\n'
-      '• Your CVs, cover letters, job applications and interview prep are '
+      '• Your CVs, cover letters, job applications and interview practice are '
       'stored on this device.\n'
       '• When you are signed in, a copy of your CVs is kept in your account '
       'so you can restore them.\n'
@@ -1233,8 +1276,9 @@ abstract final class AppStrings {
   // Settings > About, Support, log out, account
   static const String aboutTagline = 'AI CV and job application assistant';
   static const String aboutBody =
-      'CvMate helps job seekers build CVs, tailor them to job posts, write '
-      'cover letters, prepare for interviews and track applications.';
+      'CvMate helps job seekers build CVs, match them to job posts, '
+      'write cover letters, practice for interviews and keep track of '
+      'applications.';
   static String aboutVersion(String version) => 'Version: $version';
   static const String supportTitle = 'Support';
   static const String supportBody =
@@ -1276,7 +1320,7 @@ abstract final class AppStrings {
   static const String settingsInterviewSessions = 'Interview sessions';
   static const String settingsClearDataNote =
       'Clear all local data removes saved CVs, cover letter drafts, job '
-      'applications, and interview prep sessions from this device.';
+      'applications and interview practice sessions from this device.';
   static const String settingsClearing = 'Clearing data...';
   static const String settingsVersion = 'Version';
   static const String settingsUnknownVersion = 'Unknown version';
@@ -1286,12 +1330,12 @@ abstract final class AppStrings {
       'AI suggestions may contain mistakes.\n\nReview everything before '
       'sending.\n\nDo not add false skills, false experience, or fake '
       'achievements.';
-  static const String settingsAtsDisclaimer = 'ATS disclaimer';
-  static const String settingsAtsDisclaimerTitle = 'ATS Disclaimer';
+  static const String settingsAtsDisclaimer = 'CV score note';
+  static const String settingsAtsDisclaimerTitle = 'CV score note';
   static const String settingsAtsDisclaimerBody =
-      'ATS-friendly suggestions may improve readability and keyword coverage, '
-      'but they do not guarantee job selection, shortlist, or interview '
-      'success.';
+      'A good CV score can make your CV easier to read and closer to '
+      'the job post. It does not promise you a job, a shortlist or an '
+      'interview.';
   static const String settingsSupportContact = 'Support / contact';
 
   // My CVs: delete
@@ -1315,9 +1359,9 @@ abstract final class AppStrings {
   static const String aiFeaturesOnNote =
       'CV text you choose is sent to our server and Anthropic (Claude).';
   static const String aiFeaturesOffNote =
-      'Off: AI actions ask for permission first and send nothing until you '
-      'allow them.';
-  static String aiActionsLeft(int count) => 'AI actions left: $count';
+      'Off: AI asks for permission first and sends nothing until you '
+      'allow it.';
+  static String aiActionsLeft(int count) => 'AI uses left: $count';
 
   // AI result recovered after the app was closed mid-request
   static const String pendingAiReadyTitle = 'Your last result is ready';
@@ -1331,7 +1375,7 @@ abstract final class AppStrings {
   static const String nextFeatureTitle = 'What should CvMate do next?';
   static const String nextFeatureBody = 'Tap one. We read every answer.';
   static const String nextFeatureJobAlerts = 'Job alerts that match my CV';
-  static const String nextFeatureMoreTemplates = 'More CV templates';
+  static const String nextFeatureMoreTemplates = 'More CV designs';
   static const String nextFeatureInterviewPractice =
       'Interview practice with feedback';
   static const String nextFeatureMoreLanguages = 'More languages';
@@ -1359,8 +1403,8 @@ abstract final class AppStrings {
   static const String accountPromptBody =
       'Keep your CV safe if you change phones, and sign in on any device.';
   static String accountPromptFree(int aiActions, int exports) =>
-      'Free includes $aiActions AI actions and $exports '
-      '${exports == 1 ? 'export' : 'exports'}.';
+      'Free includes $aiActions AI uses and $exports '
+      '${exports == 1 ? 'PDF download' : 'PDF downloads'}.';
   static const String accountPromptCreate = 'Create account';
   static const String accountPromptLater = 'Later';
 
@@ -1371,9 +1415,9 @@ abstract final class AppStrings {
   static const String checklistHide = 'Hide checklist';
   static const String checklistCreateCv = 'Create your CV';
   static const String checklistFillSections = 'Fill 3 sections';
-  static const String checklistTryAi = 'Try AI improve';
-  static const String checklistPickTemplate = 'Pick a template';
-  static const String checklistExport = 'Export your PDF';
+  static const String checklistTryAi = 'Try Improve with AI';
+  static const String checklistPickTemplate = 'Pick a design';
+  static const String checklistExport = 'Download your PDF';
   static String checklistItemDone(String label) => '$label, done';
 
   // First export
@@ -1381,26 +1425,28 @@ abstract final class AppStrings {
   static const String firstExportBody =
       'Send it to employers, or make a version for one job.';
   static const String firstExportShare = 'Share';
-  static const String firstExportTailor = 'Tailor it to a job post next';
+  static const String firstExportTailor = 'Match it to a job next';
 
   // Profile > How to use CvMate
   static const String howToTitle = 'How to use CvMate';
   static const String howToBuildTitle = 'Build your CV';
   static const String howToBuildBody =
       'Fill 7 short steps. Everything saves as you go.';
-  static const String howToTemplatesTitle = 'Pick a template';
+  static const String howToTemplatesTitle = 'Pick a design';
   static const String howToTemplatesBody =
-      'Switch templates any time from the preview. Your content stays.';
+      'Switch designs any time from the preview. Your words stay.';
   static const String howToAiTitle = 'Improve with AI';
   static const String howToAiBody =
-      'AI drafts a summary, bullets or skills. Edit them before you save.';
-  static const String howToTailorTitle = 'Tailor to a job';
+      'AI drafts About me, job lines or skills. Edit them before you '
+      'save.';
+  static const String howToTailorTitle = 'Match my CV to a job';
   static const String howToTailorBody =
-      'Paste a job post to get a version of your CV that matches it.';
-  static const String howToAtsTitle = 'Check the ATS score';
+      'Paste a job post to get a version of your CV that fits it.';
+  static const String howToAtsTitle = 'Check my CV';
   static const String howToAtsBody =
-      'See which keywords a job wants and which ones your CV misses.';
-  static const String howToExportTitle = 'Export and apply';
+      'See your CV score and which words from a job post your CV is '
+      'missing.';
+  static const String howToExportTitle = 'Download and apply';
   static const String howToExportBody =
       'Download a clean PDF and share it straight from your phone.';
   static const String howToMore = 'More';
@@ -1447,7 +1493,8 @@ abstract final class AppStrings {
   static const String feedbackMessageHint =
       'What happened, and what did you expect?';
   static const String feedbackMessageEmpty = 'Please write a short message.';
-  static const String feedbackAttachDiagnostics = 'Attach diagnostics';
+  static const String feedbackAttachDiagnostics =
+      'Attach app info to help fix the problem';
   static const String feedbackAttachDiagnosticsNote =
       'App version, iOS version, device model and the names of your last 20 '
       'actions in the app. Never your CVs or messages.';
@@ -1465,7 +1512,7 @@ abstract final class AppStrings {
   static const String aiFailureTellUs = 'Tell me what happened';
   static const String aiFailureTellUsShort = 'Tell me';
   static String feedbackAiFailurePrefill(String action, String code) =>
-      'AI action: $action\nError code: $code\n\nWhat happened: ';
+      'AI use: $action\nError code: $code\n\nWhat happened: ';
   // After an export, PDF, share or save failure: screen and error code only.
   static String feedbackAppFailurePrefill(String screen, String code) =>
       'Screen: $screen\nError code: $code\n\nWhat happened: ';
@@ -1494,7 +1541,7 @@ abstract final class AppStrings {
   static const String bugWhatLabel = 'What happened?';
   static const String bugWhatHint =
       'E.g. The PDF was blank after I tapped Share.';
-  static const String bugStepsLabel = 'Steps to reproduce (optional)';
+  static const String bugStepsLabel = 'What did you tap? (optional)';
   static const String bugStepsHint = '1. Open …\n2. Tap …';
   static const String feedbackStepsHeading = 'Steps:';
   static const String screenshotAdd = 'Add a screenshot';
@@ -1510,7 +1557,7 @@ abstract final class AppStrings {
   static const String featureIntro =
       'What should CvMate do for you? One idea per message helps us most.';
   static const String featureLabel = 'Your idea';
-  static const String featureHint = 'E.g. A CV template for jobs in the Gulf.';
+  static const String featureHint = 'E.g. A CV design for jobs in the Gulf.';
 
   // Share feedback and the one-question satisfaction prompt.
   static const String csatQuestion = 'How satisfied are you with CvMate?';

@@ -348,7 +348,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // 7 · Summary — done banner, then Preview CV.
-      expect(_step(7, 'Summary'), findsOneWidget);
+      expect(_step(7, 'About me'), findsOneWidget);
       expect(find.text('100%'), findsOneWidget);
       expect(find.text(AppStrings.builderAllDone), findsNothing);
       await _type(
@@ -394,7 +394,7 @@ void main() {
       expect(find.text(AppStrings.previewTitle), findsNothing);
       expect(
         find.text(
-          'Add a professional summary or a career objective before continuing.',
+          'Add About me or a career goal before continuing.',
         ),
         findsWidgets,
       );

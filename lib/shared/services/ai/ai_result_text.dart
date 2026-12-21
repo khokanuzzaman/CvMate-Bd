@@ -11,19 +11,19 @@ abstract final class AiResultText {
   };
 
   static const Map<String, String> _actionLabels = {
-    'generateProfessionalSummary': 'Professional summary',
-    'generateCareerObjective': 'Career objective',
-    'improveExperienceBullet': 'Experience bullet',
+    'generateProfessionalSummary': 'About me',
+    'generateCareerObjective': 'Career goal',
+    'improveExperienceBullet': 'Experience line',
     'improveProjectDescription': 'Project description',
-    'suggestSkills': 'Skill suggestions',
+    'suggestSkills': 'Skill ideas',
     'generateCoverLetter': 'Cover letter',
     'generateJobApplicationEmail': 'Job application email',
     'generateLinkedInMessage': 'LinkedIn message',
     'generateInterviewQuestions': 'Interview questions',
-    'tailorCvForJob': 'Tailored CV',
+    'tailorCvForJob': 'CV for this job',
     'analyzeJobPost': 'Job post analysis',
-    'calculateCvJobMatch': 'CV match',
-    'generateAtsSuggestions': 'ATS suggestions',
+    'calculateCvJobMatch': 'Job match',
+    'generateAtsSuggestions': 'CV score tips',
   };
 
   static String actionLabel(String action) =>

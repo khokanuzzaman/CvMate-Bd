@@ -136,7 +136,7 @@ class AiResponseParser {
         final bulletMap = item is Map<String, dynamic>
             ? item
             : throw const AppException(
-                'AI tailoring response format was invalid.',
+                'The AI answer could not be read.',
                 code: 'ai_parse_error',
               );
 

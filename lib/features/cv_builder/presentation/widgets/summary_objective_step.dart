@@ -10,6 +10,7 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/ai_imp
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_step.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/ai_action_pill.dart';
+import 'package:careermatebd/features/cv_builder/presentation/widgets/bangla_helper.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -107,6 +108,11 @@ class _SummaryObjectiveStepState extends ConsumerState<SummaryObjectiveStep> {
               solid: true,
             ),
           ],
+        ),
+        BanglaHelper(
+          _showObjective
+              ? AppStrings.banglaHelperCareerGoal
+              : AppStrings.banglaHelperAboutMe,
         ),
         AppTextArea(
           key: ValueKey(_showObjective),

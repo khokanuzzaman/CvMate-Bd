@@ -92,7 +92,7 @@ Future<void> runGatedExport({
     }
     showAppFailureSnackBar(
       context,
-      'PDF export failed. $error',
+      'Could not download the PDF. $error',
       AppFailureReport(
         screen: switch (source) {
           ExportSource.cvPreview => FailureScreen.cvPreview,

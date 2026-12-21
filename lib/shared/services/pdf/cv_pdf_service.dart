@@ -50,7 +50,7 @@ class CvPdfService {
         title: profile.displayTitle,
         author: AppStrings.brandName,
         creator: AppStrings.brandName,
-        subject: 'ATS-friendly CV export',
+        subject: 'My CV',
       );
       final extras = CvPdfContext(
         fallbackFonts: [?fonts?.regular],

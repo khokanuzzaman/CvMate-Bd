@@ -286,7 +286,7 @@ void main() {
       expect(copied, isEmpty);
     });
 
-    testWidgets('Copy suggestions uses the job post pasted in Tailor', (
+    testWidgets('Copy suggestions uses the job post from Match my CV', (
       tester,
     ) async {
       final copied = mockClipboard(tester);
@@ -297,7 +297,7 @@ void main() {
 
       await choose(tester, AppStrings.atsMenuCopySuggestions);
 
-      expect(copied.single, contains('Job Match Score:'));
+      expect(copied.single, contains('Job match:'));
       expect(copied.single, contains('Firebase'));
       expect(find.text('Job match suggestions copied.'), findsOneWidget);
     });
@@ -410,12 +410,12 @@ void main() {
     ) async {
       final app = await openSheet(tester, FakeCvRepository([designCv()]));
 
-      await tester.tap(find.text('Career Objective'));
+      await tester.tap(find.text('Career goal'));
       await tester.pumpAndSettle();
 
       expect(
         app.container.read(atsCheckerControllerProvider).aiTarget.label,
-        'Career Objective',
+        'Career goal',
       );
     });
   });

@@ -9,6 +9,7 @@ import 'package:careermatebd/features/auth/presentation/screens/login_screen.dar
 import 'package:careermatebd/features/auth/presentation/screens/register_screen.dart';
 import 'package:careermatebd/features/cv_builder/data/repositories/cv_repository_impl.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
+import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_flow.dart';
@@ -45,6 +46,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
+import 'package:careermatebd/features/cv_import/data/cv_pdf_source.dart';
+import 'package:careermatebd/features/cv_import/presentation/controllers/cv_import_controller.dart';
+import 'package:careermatebd/features/cv_import/presentation/screens/cv_import_screen.dart';
+
+import '../features/cv_import/cv_import_test_support.dart';
 import '../helpers/preview_pages.dart';
 import '../helpers/fake_auth_repository.dart';
 import '../helpers/core_flow_harness.dart';
@@ -240,6 +247,39 @@ void main() {
           key,
           '${(index + 6).toString().padLeft(2, '0')}_builder_${index + 1}_${page.name}',
         );
+      });
+    }
+  });
+
+  // An empty CV for the Bangladesh market: shows the field hints and, where
+  // the app has them, the Bangla helper lines (and checks the Bangla shapes).
+  group('cv builder, Bangladesh market', () {
+    for (final page in [
+      CvBuilderPage.personal,
+      CvBuilderPage.summary,
+      CvBuilderPage.skills,
+    ]) {
+      testWidgets(page.name, (tester) async {
+        useScreenshotSurface(tester);
+        final container = await _containerWith(
+          designCv(blankPersonal: true).copyWith(
+            style: CvStyle.southAsia,
+            professionalSummary: '',
+            skills: const [],
+          ),
+        );
+        container
+            .read(cvBuilderControllerProvider.notifier)
+            .goToStep(page.entryStep.index);
+        final key = GlobalKey();
+
+        await pumpScreenshotScreen(
+          tester,
+          key,
+          const CvBuilderScreen(),
+          container: container,
+        );
+        await expectCaptured(tester, key, 'bd_builder_${page.name}');
       });
     }
   });
@@ -551,6 +591,43 @@ void main() {
         ],
       );
       await expectCaptured(tester, key, '24_profile');
+    });
+  });
+
+  group('import my CV', () {
+    final overrides = [
+      cvPdfSourceProvider.overrideWithValue(FakePdfSource(text: cvText)),
+      aiCareerServiceProvider.overrideWithValue(
+        FakeImportAi(result: importedCv()),
+      ),
+      cvRepositoryProvider.overrideWithValue(FakeCvRepository()),
+      cvImportNeedsSignInProvider.overrideWithValue(false),
+    ];
+
+    testWidgets('import intro', (tester) async {
+      useScreenshotSurface(tester);
+      final key = GlobalKey();
+      await pumpScreenshotScreen(
+        tester,
+        key,
+        const CvImportScreen(entry: CvImportEntry.cvList),
+        overrides: overrides,
+      );
+      await expectCaptured(tester, key, '25_import_intro');
+    });
+
+    testWidgets('import review', (tester) async {
+      useScreenshotSurface(tester);
+      final key = GlobalKey();
+      await pumpScreenshotScreen(
+        tester,
+        key,
+        const CvImportScreen(entry: CvImportEntry.cvList),
+        overrides: overrides,
+      );
+      await tester.tap(find.text(AppStrings.importCvChoose));
+      await tester.pumpAndSettle();
+      await expectCaptured(tester, key, '26_import_review');
     });
   });
 }

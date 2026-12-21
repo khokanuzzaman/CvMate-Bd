@@ -47,7 +47,7 @@ abstract final class AiFailureMessages {
   static const String offline =
       'You are offline. Check your connection and try again.';
   static const String unconfirmed = AppStrings.aiResultUnconfirmed;
-  static const String quota = "You've used all your AI actions.";
+  static const String quota = 'You have no AI uses left.';
   static const String rateLimited =
       'Too many AI requests. Please wait a minute and try again.';
 

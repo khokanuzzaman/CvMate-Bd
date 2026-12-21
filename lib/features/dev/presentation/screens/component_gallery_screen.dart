@@ -138,7 +138,7 @@ class ComponentGalleryScreen extends StatelessWidget {
     return Column(
       children: [
         PrimaryButton(
-          label: 'Tailor my CV',
+          label: 'Match my CV',
           trailingIcon: Icons.arrow_forward_rounded,
           onPressed: () {},
         ),
@@ -146,7 +146,7 @@ class ComponentGalleryScreen extends StatelessWidget {
         SecondaryButton(label: 'Back', onPressed: () {}),
         const SizedBox(height: AppSpacing.s12),
         AmberCtaButton(
-          label: 'Start tailoring',
+          label: 'Match my CV',
           trailingIcon: Icons.arrow_forward_rounded,
           onPressed: () {},
         ),
@@ -205,7 +205,7 @@ class ComponentGalleryScreen extends StatelessWidget {
         Expanded(
           child: QuickActionTile(
             icon: Icons.verified_user_outlined,
-            label: 'ATS Check',
+            label: 'Check my CV',
             onTap: () {},
           ),
         ),

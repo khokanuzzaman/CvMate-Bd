@@ -49,7 +49,7 @@ void main() {
       find.text(AppStrings.templateAtsBadge),
       findsNWidgets(CvTemplate.values.length),
     );
-    expect(find.text('Use Modern template'), findsOneWidget);
+    expect(find.text('Use Modern design'), findsOneWidget);
   });
 
   testWidgets('choosing a template and confirming applies it', (tester) async {
@@ -60,14 +60,14 @@ void main() {
 
     await tester.tap(find.text('Minimal'));
     await tester.pumpAndSettle();
-    expect(find.text('Use Minimal template'), findsOneWidget);
+    expect(find.text('Use Minimal design'), findsOneWidget);
     // Nothing is applied until the user confirms.
     expect(
       container.read(cvBuilderControllerProvider).draft.template,
       CvTemplate.modern,
     );
 
-    await tester.tap(find.text('Use Minimal template'));
+    await tester.tap(find.text('Use Minimal design'));
     await tester.pumpAndSettle();
 
     expect(

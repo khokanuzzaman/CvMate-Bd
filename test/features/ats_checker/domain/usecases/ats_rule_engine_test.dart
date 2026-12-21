@@ -36,7 +36,7 @@ void main() {
         containsAll([
           'Phone number is missing.',
           'Email address is missing.',
-          'Professional summary is missing.',
+          'About me is missing.',
           'Skills section is missing.',
         ]),
       );
@@ -131,7 +131,7 @@ Candidates should be comfortable building mobile products with cross-functional 
       expect(
         report.suggestedSectionsToImprove,
         containsAll([
-          'Professional Summary',
+          'About me',
           'Skills',
           'Experience',
           'Projects',

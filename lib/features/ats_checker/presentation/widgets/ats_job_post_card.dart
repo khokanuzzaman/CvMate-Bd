@@ -49,9 +49,15 @@ class AtsJobPostCard extends StatelessWidget {
               Text(AppStrings.atsJobPostLabel, style: AppTextStyles.itemTitle),
               if (post.isNotEmpty && origin != null) ...[
                 const SizedBox(width: AppSpacing.s8),
-                Text(
-                  origin,
-                  style: AppTextStyles.caption.copyWith(color: AppColors.muted),
+                Flexible(
+                  child: Text(
+                    origin,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.caption.copyWith(
+                      color: AppColors.muted,
+                    ),
+                  ),
                 ),
               ],
             ],

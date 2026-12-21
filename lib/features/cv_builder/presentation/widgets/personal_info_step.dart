@@ -10,6 +10,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/personal_info.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/utils/style_labels.dart';
+import 'package:careermatebd/features/cv_builder/presentation/widgets/bangla_helper.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/personal_details_card.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/photo_block.dart';
 import 'package:material_ui/material_ui.dart';
@@ -76,6 +77,7 @@ class PersonalInfoStep extends ConsumerWidget {
           ),
           onChanged: (value) => update((i) => i.copyWith(desiredRole: value)),
         ),
+        const BanglaHelper(AppStrings.banglaHelperJobTitle),
         const SizedBox(height: AppSpacing.s16),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,

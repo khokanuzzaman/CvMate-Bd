@@ -74,7 +74,7 @@ class CvListScreen extends ConsumerWidget {
                           Text(
                             cvs.isEmpty
                                 ? 'Create your first CV draft and keep it saved locally on this device.'
-                                : '${cvs.length} saved CV${cvs.length == 1 ? '' : 's'} ready to edit, preview, and export again.',
+                                : '${cvs.length} saved CV${cvs.length == 1 ? '' : 's'} ready to edit, preview and download again.',
                           ),
                           const SizedBox(height: 16),
                           CustomButton(
@@ -98,7 +98,7 @@ class CvListScreen extends ConsumerWidget {
                         child: CustomEmptyState(
                           title: 'No CV created yet',
                           message:
-                              'Create your first professional CV, save it locally, and come back anytime to update or re-export it.',
+                              'Create your first CV, save it on this phone, and come back any time to update it or download it again.',
                           icon: Icons.description_outlined,
                         ),
                       )

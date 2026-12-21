@@ -141,17 +141,17 @@ class CvBuilderValidators {
     required String careerObjective,
   }) {
     if (professionalSummary.trim().isEmpty && careerObjective.trim().isEmpty) {
-      return 'Add a professional summary or a career objective before continuing.';
+      return 'Add About me or a career goal before continuing.';
     }
 
     if (professionalSummary.trim().isNotEmpty &&
         professionalSummary.trim().length < 40) {
-      return 'Professional summary is too short. Add a clearer 2-3 line summary.';
+      return 'About me is too short. Write 2-3 clear lines.';
     }
 
     if (careerObjective.trim().isNotEmpty &&
         careerObjective.trim().length < 20) {
-      return 'Career objective is too short. Make it more specific.';
+      return 'Career goal is too short. Make it more specific.';
     }
 
     return null;

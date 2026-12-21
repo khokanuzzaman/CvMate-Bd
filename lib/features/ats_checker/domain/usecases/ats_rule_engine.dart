@@ -57,9 +57,9 @@ class AtsRuleEngine {
           const AtsCheckIssue(
             category: AtsCheckCategory.summary,
             severity: AtsSuggestionSeverity.high,
-            problem: 'Professional summary is missing.',
+            problem: 'About me is missing.',
             suggestion:
-                'Add a short ATS-friendly summary that matches your target role and experience level.',
+                'Add a short About me that fits the job you want and your experience.',
             exampleImprovement:
                 'Example: Flutter developer with project-based experience in responsive mobile apps, API integration, and clear documentation.',
           ),
@@ -69,9 +69,9 @@ class AtsRuleEngine {
           const AtsCheckIssue(
             category: AtsCheckCategory.summary,
             severity: AtsSuggestionSeverity.medium,
-            problem: 'Professional summary looks too short.',
+            problem: 'About me looks too short.',
             suggestion:
-                'Expand the summary to 2-3 strong lines with your role focus, strengths, and practical proof.',
+                'Make it 2-3 clear lines: the job you want, your strengths and proof of your work.',
             exampleImprovement:
                 'Mention your target role, tools you use, and the kind of value you can contribute.',
           ),
@@ -85,9 +85,9 @@ class AtsRuleEngine {
         const AtsCheckIssue(
           category: AtsCheckCategory.summary,
           severity: AtsSuggestionSeverity.low,
-          problem: 'Career objective is missing.',
+          problem: 'Career goal is missing.',
           suggestion:
-              'Add a short and honest objective, especially if you are a fresher or changing fields.',
+              'Add a short, honest career goal, especially if this is your first job or you are changing fields.',
           exampleImprovement:
               'Example: Seeking a junior software role where I can apply Flutter skills and continue growing through real product work.',
         ),
@@ -161,9 +161,9 @@ class AtsRuleEngine {
         const AtsCheckIssue(
           category: AtsCheckCategory.experience,
           severity: AtsSuggestionSeverity.medium,
-          problem: 'Experience bullets are missing strong action verbs.',
+          problem: 'Your experience lines need strong action words.',
           suggestion:
-              'Start bullets with verbs like Developed, Led, Built, Improved, or Coordinated.',
+              'Start each line with words like Developed, Led, Built, Improved or Coordinated.',
           exampleImprovement:
               'Example: Developed a reporting workflow that reduced manual follow-up time for the team.',
         ),
@@ -177,9 +177,9 @@ class AtsRuleEngine {
         const AtsCheckIssue(
           category: AtsCheckCategory.experience,
           severity: AtsSuggestionSeverity.low,
-          problem: 'Experience bullets are missing measurable achievements.',
+          problem: 'Your experience lines are missing numbers or results.',
           suggestion:
-              'Add numbers, percentages, timelines, or team size when you can do so honestly.',
+              'Add numbers, percentages, dates or team size, but only if they are true.',
           exampleImprovement:
               'Example: Supported 200+ customers per month with structured follow-up and issue resolution.',
         ),
@@ -194,7 +194,7 @@ class AtsRuleEngine {
           severity: AtsSuggestionSeverity.low,
           problem: 'Too many sections are still empty or underdeveloped.',
           suggestion:
-              'Strengthen the most important sections first: summary, education, skills, and either experience or projects.',
+              'Fill in the most important sections first: About me, education, skills, and experience or projects.',
         ),
       );
     }
@@ -321,9 +321,9 @@ class AtsRuleEngine {
         const AtsCheckIssue(
           category: AtsCheckCategory.jobMatch,
           severity: AtsSuggestionSeverity.high,
-          problem: 'This CV has a low role match against the pasted job post.',
+          problem: 'Your job match for this job post is low.',
           suggestion:
-              'Focus on role-relevant skills, stronger summary wording, and practical evidence that already exists in your background.',
+              'Focus on skills for this job, a stronger About me, and real proof from your work.',
         ),
       if (missingKeywords.isNotEmpty)
         AtsCheckIssue(
@@ -332,9 +332,9 @@ class AtsRuleEngine {
               ? AtsSuggestionSeverity.medium
               : AtsSuggestionSeverity.low,
           problem:
-              'Several job-post keywords are missing from the current CV wording.',
+              'Several important words from the job post are missing from your CV.',
           suggestion:
-              'Review whether these keywords can be reflected honestly in your summary, skills, projects, or experience: ${missingKeywords.take(6).join(', ')}.',
+              'If it is true, add these words to your About me, skills, projects or experience: ${missingKeywords.take(6).join(', ')}.',
           exampleImprovement:
               'Only add skills, tools, or achievements that are already true in your real background.',
         ),
@@ -342,10 +342,9 @@ class AtsRuleEngine {
         AtsCheckIssue(
           category: AtsCheckCategory.jobMatch,
           severity: AtsSuggestionSeverity.low,
-          problem:
-              'Some relevant skills seem to exist in your CV content but are not listed in the skills section.',
+          problem: 'Some skills in your CV are not in your skills list.',
           suggestion:
-              'You can consider adding these already-supported skills to the skills section: ${suggestedSkillsToAdd.join(', ')}.',
+              'Consider adding these to your skills list: ${suggestedSkillsToAdd.join(', ')}.',
         ),
     ]..sort(_compareIssues);
 
@@ -541,7 +540,7 @@ class AtsRuleEngine {
     final sections = <String>[];
 
     if (missingKeywords.isNotEmpty) {
-      sections.add('Professional Summary');
+      sections.add('About me');
     }
 
     if (missingKeywords.length >= 2 || suggestedSkillsToAdd.isNotEmpty) {

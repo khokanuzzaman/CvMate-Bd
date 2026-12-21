@@ -520,10 +520,10 @@ class _QuickTemplatesCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SectionLabel('Quick copy templates'),
+          const SectionLabel('Quick messages'),
           const SizedBox(height: AppSpacing.s6),
           Text(
-            'Local templates for follow-up, interview confirmation and '
+            'Ready-made messages for follow-ups, interview confirmations and '
             'polite status checks.',
             style: AppTextStyles.bodySm.copyWith(color: AppColors.muted),
           ),
