@@ -50,7 +50,7 @@ void main() {
     final link = find.text(AppStrings.homeMessageDeveloper);
     expect(
       tester.getTopLeft(link).dy,
-      greaterThan(tester.getTopLeft(find.text(AppStrings.actionTrackJob)).dy),
+      greaterThan(tester.getTopLeft(find.text(AppStrings.actionInterview)).dy),
     );
     await tester.ensureVisible(link);
     await tester.tap(link);

@@ -28,7 +28,10 @@ enum AuthMethod implements AnalyticsValue {
 enum OnboardingPath implements AnalyticsValue {
   create,
   explore,
-  logIn;
+  logIn,
+
+  /// "I already have a CV": the import flow.
+  importCv;
 
   @override
   String get wire => _snake(name);
@@ -93,6 +96,7 @@ enum AiAction implements AnalyticsValue {
   analyzeJobPost,
   cvJobMatch,
   tailorCv,
+  importCv,
 
   /// The summary / objective generated from the ATS check's AI sheet, logged
   /// apart from the builder's [professionalSummary] / [careerObjective].
@@ -284,6 +288,37 @@ enum FeedbackCategory implements AnalyticsValue {
   payment,
   featureIdea,
   other;
+
+  @override
+  String get wire => _snake(name);
+}
+
+/// Where "Import my CV (PDF)" was opened from (`cv_import_*.entry`).
+enum CvImportEntry implements AnalyticsValue {
+  onboarding,
+  cvList,
+  home;
+
+  @override
+  String get wire => _snake(name);
+
+  /// The route's `entry` query value; anything else is Home.
+  static CvImportEntry parse(String? value) => values.firstWhere(
+    (entry) => entry.wire == value,
+    orElse: () => CvImportEntry.home,
+  );
+}
+
+/// What came of reading a picked CV PDF (`cv_import_file.result`).
+enum CvImportFileResult implements AnalyticsValue {
+  read,
+  tooLarge,
+
+  /// No usable text: a scan or photo of a CV.
+  picture,
+
+  /// The PDF could not be opened (damaged or password protected).
+  unreadable;
 
   @override
   String get wire => _snake(name);

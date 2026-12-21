@@ -16,6 +16,8 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dar
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/guest_backup_hint.dart';
+import 'package:careermatebd/features/cv_import/presentation/screens/cv_import_screen.dart';
+import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -79,6 +81,13 @@ class CvListScreen extends ConsumerWidget {
                             label: 'Create new CV',
                             icon: Icons.add_rounded,
                             onPressed: () => _createNewCv(context, ref),
+                          ),
+                          const SizedBox(height: 8),
+                          CustomButton.secondary(
+                            label: AppStrings.importCvTitle,
+                            icon: Icons.upload_file_rounded,
+                            onPressed: () =>
+                                openCvImport(context, CvImportEntry.cvList),
                           ),
                         ],
                       ),

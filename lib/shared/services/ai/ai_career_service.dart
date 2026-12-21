@@ -2,6 +2,7 @@ import 'package:careermatebd/core/utils/result.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/project_info.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
+import 'package:careermatebd/shared/models/ai/cv_import_result.dart';
 
 abstract class AiCareerService {
   Future<Result<AiTextSuggestion>> generateProfessionalSummary({
@@ -118,4 +119,9 @@ abstract class AiCareerService {
     AiOutputLanguage language = AiOutputLanguage.english,
     AiTone tone = AiTone.professional,
   });
+
+  /// Reads the text of the user's own CV (extracted from their PDF on the
+  /// device) into the CV sections, without adding anything. The first import
+  /// per user is free on the server; later ones use 1 AI use.
+  Future<Result<CvImportResult>> importCv({required String cvText});
 }

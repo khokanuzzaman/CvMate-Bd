@@ -37,13 +37,19 @@ import 'package:go_router/go_router.dart';
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
-  /// The six quick actions, in the grid order shown in the design.
+  /// The six quick actions, in the grid order shown in the design. "Import
+  /// CV" took the place of "Track Job", which the Tracker tab already opens.
   static const List<_QuickAction> _quickActions = [
     // Starts a new CV straight away (style, then the builder).
     _QuickAction(
       label: AppStrings.actionCreateCv,
       icon: Icons.note_add_outlined,
       routePath: null,
+    ),
+    _QuickAction(
+      label: AppStrings.importCvAction,
+      icon: Icons.upload_file_rounded,
+      routePath: '${RouteNames.cvImportPath}?entry=home',
     ),
     _QuickAction(
       label: AppStrings.actionAtsCheck,
@@ -64,11 +70,6 @@ class HomeScreen extends ConsumerWidget {
       label: AppStrings.actionInterview,
       icon: Icons.chat_bubble_outline_rounded,
       routePath: RouteNames.interviewPrepPath,
-    ),
-    _QuickAction(
-      label: AppStrings.actionTrackJob,
-      icon: Icons.work_outline_rounded,
-      routePath: RouteNames.jobTrackerPath,
     ),
   ];
 

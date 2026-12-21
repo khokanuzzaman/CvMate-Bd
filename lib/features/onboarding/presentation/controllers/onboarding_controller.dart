@@ -14,7 +14,7 @@ import 'package:careermatebd/shared/services/guidance/guidance_store.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// How the user left onboarding.
-enum OnboardingExit { createCv, explore, logIn }
+enum OnboardingExit { createCv, explore, logIn, importCv }
 
 /// The onboarding answers while the flow is open, and what happens when it
 /// ends: answers saved (Hive + analytics user properties), the completed flag
@@ -117,6 +117,7 @@ class OnboardingController extends Notifier<OnboardingAnswers> {
       OnboardingExit.createCv => OnboardingPath.create,
       OnboardingExit.explore => OnboardingPath.explore,
       OnboardingExit.logIn => OnboardingPath.logIn,
+      OnboardingExit.importCv => OnboardingPath.importCv,
     };
     unawaited(
       ref
