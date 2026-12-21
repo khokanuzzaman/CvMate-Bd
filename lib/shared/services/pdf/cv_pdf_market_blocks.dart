@@ -1,5 +1,6 @@
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
+import 'package:careermatebd/features/cv_builder/domain/entities/personal_details.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_text.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -13,8 +14,13 @@ class CvPdfContext {
     this.fallbackFonts = const [],
     CvPdfText? text,
     DateTime? exportDate,
+    this.compact = false,
   }) : _text = text,
        _exportDate = exportDate;
+
+  /// Tighter margins, type and spacing. Only the Europe design uses it, to
+  /// bring a long CV back to two pages.
+  final bool compact;
 
   final List<pw.Font> fallbackFonts;
   final CvPdfText? _text;
@@ -42,8 +48,18 @@ abstract final class CvPdfMarketBlocks {
     PersonalField.maritalStatus => 'Marital status',
     PersonalField.religion => 'Religion',
     PersonalField.gender => 'Gender',
+    PersonalField.workPermit => 'Work permit',
     _ => '',
   };
+
+  /// The "Label: value" lines this CV prints: the fields its style allows and
+  /// the user switched on, plus custom rows when the style has them.
+  static List<DetailEntry> detailEntries(CvProfile profile) =>
+      profile.details.entries(
+        profile.printedFields,
+        _labelOf,
+        includeCustomRows: profile.style.allowsCustomRows,
+      );
 
   /// [header] with the photo to its right, when the CV shows one.
   static pw.Widget headerWithPhoto(CvProfile profile, pw.Widget header) {
@@ -74,7 +90,7 @@ abstract final class CvPdfMarketBlocks {
     required pw.Widget Function(String title) sectionTitleBuilder,
     required CvPdfText text,
   }) {
-    final entries = profile.details.entries(profile.shownFields, _labelOf);
+    final entries = detailEntries(profile);
     if (entries.isEmpty) {
       return const [];
     }

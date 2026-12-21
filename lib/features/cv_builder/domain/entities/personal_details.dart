@@ -50,6 +50,7 @@ class PersonalDetails {
     this.maritalStatus = '',
     this.religion = '',
     this.gender = '',
+    this.workPermit = '',
     this.customRows = const [],
   });
 
@@ -62,6 +63,7 @@ class PersonalDetails {
   final String maritalStatus;
   final String religion;
   final String gender;
+  final String workPermit;
   final List<DetailRow> customRows;
 
   bool get isEmpty =>
@@ -74,6 +76,7 @@ class PersonalDetails {
       maritalStatus.isEmpty &&
       religion.isEmpty &&
       gender.isEmpty &&
+      workPermit.isEmpty &&
       customRows.isEmpty;
 
   PersonalDetails copyWith({
@@ -86,6 +89,7 @@ class PersonalDetails {
     String? maritalStatus,
     String? religion,
     String? gender,
+    String? workPermit,
     List<DetailRow>? customRows,
   }) {
     return PersonalDetails(
@@ -98,6 +102,7 @@ class PersonalDetails {
       maritalStatus: maritalStatus ?? this.maritalStatus,
       religion: religion ?? this.religion,
       gender: gender ?? this.gender,
+      workPermit: workPermit ?? this.workPermit,
       customRows: customRows ?? this.customRows,
     );
   }
@@ -116,6 +121,7 @@ class PersonalDetails {
     PersonalField.maritalStatus => maritalStatus.trim(),
     PersonalField.religion => religion.trim(),
     PersonalField.gender => gender.trim(),
+    PersonalField.workPermit => workPermit.trim(),
     _ => '',
   };
 
@@ -128,20 +134,23 @@ class PersonalDetails {
     PersonalField.maritalStatus,
     PersonalField.religion,
     PersonalField.gender,
+    PersonalField.workPermit,
   ];
 
   /// The lines to print: every shown, non-empty field in a fixed order, then the
   /// visible custom rows that have both a label and a value. [labelOf] gives the
-  /// renderer's wording for a built-in field.
+  /// renderer's wording for a built-in field. [includeCustomRows] is off for
+  /// styles that print no free-form rows (see `CvStyle.allowsCustomRows`).
   List<DetailEntry> entries(
     Set<PersonalField> shown,
-    String Function(PersonalField field) labelOf,
-  ) {
+    String Function(PersonalField field) labelOf, {
+    bool includeCustomRows = true,
+  }) {
     return [
       for (final field in _textFields)
         if (shown.contains(field) && valueOf(field).isNotEmpty)
           DetailEntry(labelOf(field), valueOf(field)),
-      for (final row in customRows)
+      for (final row in includeCustomRows ? customRows : const <DetailRow>[])
         if (row.visible &&
             row.label.trim().isNotEmpty &&
             row.value.trim().isNotEmpty)

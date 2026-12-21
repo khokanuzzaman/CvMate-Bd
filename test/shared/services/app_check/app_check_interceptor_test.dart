@@ -14,7 +14,9 @@ void main() {
   }
 
   test('every request to our server carries the App Check token', () async {
-    final server = FakeAiServer([const FakeAiReply(200, {'ok': true})]);
+    final server = FakeAiServer([
+      const FakeAiReply(200, {'ok': true}),
+    ]);
     final client = clientFor(server, () async => 'app-check-token');
 
     await client.getJson('/v1/me/entitlement');
@@ -29,7 +31,9 @@ void main() {
   });
 
   test('no token, or a failing App Check, never blocks the request', () async {
-    final server = FakeAiServer([const FakeAiReply(200, {'ok': true})]);
+    final server = FakeAiServer([
+      const FakeAiReply(200, {'ok': true}),
+    ]);
 
     await clientFor(server, () async => null).getJson('/v1/me/entitlement');
     await clientFor(

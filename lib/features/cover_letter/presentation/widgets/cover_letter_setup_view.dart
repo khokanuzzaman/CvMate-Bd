@@ -58,15 +58,11 @@ class CoverLetterSetupView extends StatelessWidget {
     required this.onOpenDraft,
     required this.onDeleteDraft,
     required this.onGenerate,
-    this.focusCompany = false,
   });
 
   final CoverLetterState state;
   final CoverLetterFormControllers form;
 
-  /// Focus the company field on open: the job is already filled in (from the
-  /// tailoring flow) and the company is the one thing still missing.
-  final bool focusCompany;
   final VoidCallback onBack;
   final VoidCallback onNewDraft;
   final VoidCallback? onViewLetter;
@@ -159,11 +155,7 @@ class CoverLetterSetupView extends StatelessWidget {
                       onToneChanged: onToneChanged,
                     ),
                     const SizedBox(height: AppSpacing.s16),
-                    _DetailsCard(
-                      state: state,
-                      form: form,
-                      focusCompany: focusCompany,
-                    ),
+                    _DetailsCard(state: state, form: form),
                     if (state.errorMessage != null) ...[
                       const SizedBox(height: AppSpacing.s16),
                       _ErrorCard(message: state.errorMessage!),
@@ -388,16 +380,10 @@ class _GeneratorCard extends StatelessWidget {
 }
 
 class _DetailsCard extends StatelessWidget {
-  const _DetailsCard({
-    required this.state,
-    required this.form,
-    required this.focusCompany,
-  });
+  const _DetailsCard({required this.state, required this.form});
 
   final CoverLetterState state;
   final CoverLetterFormControllers form;
-  final bool focusCompany;
-
   @override
   Widget build(BuildContext context) {
     return AppCard(
@@ -408,7 +394,6 @@ class _DetailsCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.s12),
           AppTextField(
             controller: form.company,
-            autofocus: focusCompany,
             label: AppStrings.coverLetterCompanyLabel,
             hintText: AppStrings.coverLetterCompanyHint,
             textInputAction: TextInputAction.next,

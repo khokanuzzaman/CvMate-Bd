@@ -3,6 +3,7 @@ import 'package:careermatebd/core/utils/result.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/project_info.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
+import 'package:careermatebd/shared/models/ai/cv_import_result.dart';
 import 'package:careermatebd/shared/services/ai/ai_career_service.dart';
 
 /// An AI backend that is down: every call fails after a short delay, so the
@@ -139,4 +140,8 @@ class FailingAiCareerService implements AiCareerService {
     AiOutputLanguage language = AiOutputLanguage.english,
     AiTone tone = AiTone.professional,
   }) async => FailureResult<CvTailoringSuggestion>(_failure);
+
+  @override
+  Future<Result<CvImportResult>> importCv({required String cvText}) async =>
+      FailureResult<CvImportResult>(_failure);
 }

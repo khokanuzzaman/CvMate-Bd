@@ -59,7 +59,8 @@ abstract final class AppStrings {
   static const String onboardingMarketQuestion = 'Where are you applying?';
   static const String onboardingMarketBangladesh = 'Bangladesh';
   static const String onboardingMarketGulf = 'Gulf';
-  static const String onboardingMarketInternational = 'International';
+  static const String onboardingMarketEurope = 'Europe';
+  static const String onboardingMarketOther = 'Other countries';
   static String onboardingMarketHint(String style, String template) =>
       'Your CV starts in $style style with the $template design.';
 
@@ -72,6 +73,113 @@ abstract final class AppStrings {
       '$style style · $template design';
   static const String onboardingCreateFirstCv = 'Create my first CV';
   static const String onboardingLookAround = 'Look around first';
+
+  static const String onboardingHaveCv = 'I already have a CV';
+
+  // Import my CV (PDF)
+  static const String importCvTitle = 'Import my CV (PDF)';
+  static const String importCvAction = 'Import CV';
+  static const String importCvHeadline = 'Start from the CV you already have';
+  static const String importCvBody =
+      'Pick your CV as a PDF. We read the text on your phone and AI puts it '
+      'into the right sections. You check everything before it is saved.';
+  static const String importCvPoint1 = 'PDF only, up to 5 MB';
+  static const String importCvPoint2 =
+      'Nothing is added: fields we cannot find stay empty';
+  static const String importCvPoint3 =
+      'Your PDF is not uploaded, and we do not keep your CV text';
+  static const String importCvCost =
+      'Your first import is free. After that, each import uses 1 AI use.';
+  static const String importCvChoose = 'Choose PDF';
+  static const String importCvChooseAnother = 'Choose another PDF';
+  static const String importCvBuildInstead = 'Build my CV instead';
+  static const String importCvReading = 'Reading your PDF…';
+  static const String importCvImporting = 'Putting your CV into sections…';
+  static const String importCvImportingNote = 'This can take up to a minute.';
+  static const String importCvTooLargeTitle = 'This PDF is too big';
+  static const String importCvTooLargeBody =
+      'Pick a PDF of 5 MB or less. Saving it again from Word or Google Docs '
+      'usually makes it much smaller.';
+  static const String importCvPictureTitle =
+      "This PDF is a picture, we can't read it yet";
+  static const String importCvPictureBody =
+      'It looks like a scan or a photo of a CV, so there is no text in it. '
+      'Export your CV as a PDF from Word or Google Docs, or build it here.';
+  static const String importCvUnreadableTitle = "We couldn't open this PDF";
+  static const String importCvUnreadableBody =
+      'It may be damaged or locked with a password. Try another copy of '
+      'your CV.';
+  static const String importCvFailedTitle = "We couldn't import your CV";
+  static const String importCvTryAgain = 'Try again';
+  static const String importCvSignInTitle = 'Sign in to import your CV';
+  static const String importCvSignInBody =
+      'Importing uses AI, and AI needs a free account. Your first import is '
+      'free.';
+  static const String importCvCreateAccount = 'Create free account';
+  static const String importCvLogIn = 'Log in';
+  static const String importCvReviewTitle = 'Check your CV';
+  static const String importCvReviewIntro =
+      'We copied your CV into these sections. Fix anything that looks '
+      'wrong, then save.';
+  static String importCvReviewFlags(int count) => count == 1
+      ? '1 field is highlighted. Please check it.'
+      : '$count fields are highlighted. Please check them.';
+  static const String importCvReviewTruncated =
+      'Your CV is long, so we read only its first part. Check that the last '
+      'sections are complete.';
+  static const String importCvCheckThis = 'Please check this';
+  static const String importCvSave = 'Save CV';
+  static const String importCvSaveFailed =
+      'Could not save this CV. Please try again.';
+  static const String importCvRemove = 'Remove';
+  static const String importCvEmptySection = 'Nothing found in your CV.';
+  static String importCvSavedTitle(String name) =>
+      name.trim().isEmpty ? 'Imported CV' : '${name.trim()} CV';
+
+  // Import review — sections and fields
+  static const String importSectionPersonal = 'Personal details';
+  static const String importSectionAboutMe = 'About me';
+  static const String importSectionObjective = 'Career goal';
+  static const String importSectionExperience = 'Experience';
+  static const String importSectionEducation = 'Education';
+  static const String importSectionSkills = 'Skills';
+  static const String importSectionProjects = 'Projects';
+  static const String importSectionTraining = 'Training & certificates';
+  static const String importSectionLanguages = 'Languages';
+  static String importItemJob(int n) => 'Job $n';
+  static String importItemEducation(int n) => 'Education $n';
+  static String importItemProject(int n) => 'Project $n';
+  static String importItemTraining(int n) => 'Training $n';
+  static String importItemLanguage(int n) => 'Language $n';
+  static const String importFieldFullName = 'Full name';
+  static const String importFieldJobTitle = 'Job title';
+  static const String importFieldEmail = 'Email';
+  static const String importFieldPhone = 'Phone';
+  static const String importFieldAddress = 'Location';
+  static const String importFieldLinkedIn = 'LinkedIn';
+  static const String importFieldWebsite = 'Website / portfolio';
+  static const String importFieldCompany = 'Company';
+  static const String importFieldLocation = 'Location';
+  static const String importFieldStart = 'Start';
+  static const String importFieldEnd = 'End';
+  static const String importFieldPresent = 'Present';
+  static const String importFieldBullets = 'What you did (one per line)';
+  static const String importFieldDegree = 'Degree';
+  static const String importFieldFieldOfStudy = 'Field of study';
+  static const String importFieldInstitution = 'Institution';
+  static const String importFieldResult = 'Result';
+  static const String importFieldSkills = 'Skills (comma separated)';
+  static const String importFieldProjectName = 'Project name';
+  static const String importFieldRole = 'Your role';
+  static const String importFieldDescription = 'Description';
+  static const String importFieldTech = 'Tools (comma separated)';
+  static const String importFieldLink = 'Link';
+  static const String importFieldTrainingTitle = 'Title';
+  static const String importFieldOrganization = 'Organisation';
+  static const String importFieldYear = 'Year';
+  static const String importFieldDetails = 'Details';
+  static const String importFieldLanguage = 'Language';
+  static const String importFieldProficiency = 'Level';
 
   // Auth — shared
   static const String authEmailLabel = 'Email';
@@ -284,6 +392,7 @@ abstract final class AppStrings {
   static const String builderLanguageName = 'Language';
   static const String builderLanguageNameHint = 'e.g. Bangla';
   static const String builderProficiency = 'Proficiency';
+  static const String builderLanguageLevel = 'Level (A1–C2)';
   static const String builderSaveLanguage = 'Save language';
   static const String builderUpdateLanguage = 'Update language';
   static const String builderDeleteLanguage = 'Remove language';
@@ -448,6 +557,12 @@ abstract final class AppStrings {
   static const String styleSouthAsiaBody =
       'Local companies and government jobs. Photo, personal details, '
       'declaration and signature.';
+  static const String styleEurope = 'Europe (Europass-style)';
+  static const String styleEuropeBody =
+      'Germany, France, Netherlands and the wider EU. No religion, marital '
+      'status or date of birth. Photo, nationality and work permit are '
+      'optional. Languages use A1–C2 levels.';
+  static const String styleShortEurope = 'Europe';
   static const String styleShortInternational = 'International';
   static const String styleShortGulf = 'Gulf';
   static const String styleShortSouthAsia = 'South Asia';
@@ -474,6 +589,13 @@ abstract final class AppStrings {
   static const String personalFieldMarital = 'Marital status';
   static const String personalFieldReligion = 'Religion';
   static const String personalFieldGender = 'Gender';
+  static const String personalFieldWorkPermit = 'Work permit';
+  static const String personalWorkPermitHint =
+      'e.g. EU Blue Card · valid to 2028';
+  static const String personalEuropeNote =
+      'European CVs leave out religion, marital status and date of birth, so '
+      "they aren't offered or printed in this style. Photo, nationality and "
+      'work permit are optional.';
   static const String personalDobHint = 'e.g. 12 Mar 1996';
   static const String personalNationalityHint = 'e.g. Bangladeshi';
   static const String personalPassportNumberHint = 'e.g. A01234567';
@@ -594,7 +716,23 @@ abstract final class AppStrings {
   // Tailor 3 — result
   static const String tailorEnglishOutputNote = 'This CV is in English';
   static const String tailorResultTitle = 'Your CV for this job';
-  static String tailorMatchBadge(int percent) => 'Job match $percent%';
+  static const String jobMatchLabel = 'Job match';
+  static String jobMatchChange(int before, int after) =>
+      'Job match $before% → $after%';
+  static String tailorOutcomeUp(int points) =>
+      'Your job match went up $points ${points == 1 ? 'point' : 'points'}';
+  static const String tailorOutcomeSame = 'Your job match did not change';
+  static const String tailorOutcomeDown = 'Your job match went down';
+  static const String tailorOutcomeGained = 'Words gained';
+  static const String tailorOutcomeStillMissing = 'Still missing';
+  static const String tailorOutcomeNoGainBody =
+      'Matching did not bring in any new words from this job post. '
+      'Add the ones below only if they are true for you.';
+  static const String tailorOutcomeDownBody =
+      'The edits cover fewer of this job post\'s words than before. '
+      'Add the ones below only if they are true for you.';
+  static const String tailorOutcomeAllCovered =
+      'Your CV covers every important word we found in this job post.';
   static const String tailorSummaryLabel = 'About me';
   static const String tailorAiTailored = 'Matched by AI';
   static const String tailorEdit = 'Edit';
@@ -684,8 +822,8 @@ abstract final class AppStrings {
   static const String coverLetterEnglish = 'English';
   static const String coverLetterBangla = 'Bangla';
   static const String coverLetterJobDetails = 'Job details';
-  static const String coverLetterCompanyLabel = 'Target company name';
-  static const String coverLetterCompanyHint = 'e.g. BRAC Bank';
+  static const String coverLetterCompanyLabel = 'Company (optional)';
+  static const String coverLetterCompanyHint = 'e.g. BRAC Bank, Shohoz';
   static const String coverLetterJobTitleLabel = 'Job title';
   static const String coverLetterJobTitleHint = 'e.g. Marketing Executive';
   static const String coverLetterJobPostLabel = 'Job post or job details';
@@ -724,25 +862,25 @@ abstract final class AppStrings {
   static const String paywallExitMissingFeature = 'Missing a feature';
   static const String paywallExitNoteLabel = 'Anything to add? (optional)';
   static const String paywallExitSkip = 'Skip';
-  static const String paywallTitle = 'Download unlimited PDFs';
+  // The outcome Pro sells. Every number comes from FreeTier.
+  static const String paywallTitle =
+      'A CV and cover letter made for every job you apply to';
   static const String paywallBodyPrefix = "You've used your ";
-  static const String paywallBodyEmphasis = 'free PDF downloads';
+  static String paywallBodyEmphasis(int downloads) =>
+      '$downloads free PDF downloads';
   static const String paywallBodySuffix =
-      '. Go Pro for unlimited downloads and job matches — or pay once '
-      'for just this CV.';
+      '. Go Pro, or pay once for just this CV.';
   // Opened from Profile, Restore or anywhere but an export or the AI quota.
   static const String paywallBodyNeutral =
-      'Unlock unlimited PDF downloads and 100 AI uses a month.';
-  // Opened because the free AI actions ran out.
+      'Go Pro for every application, or pay once for a single CV.';
+  // Opened because the AI uses ran out. No number: bought uses count too.
   static const String paywallTitleAiQuota = "You've used your free AI uses";
-  static const String paywallBodyAiQuota =
-      'Go Pro for 100 AI uses a month and unlimited PDF downloads.';
-  static const String paywallBenefitTailoring =
-      '100 AI uses a month to match and improve your CV';
-  static const String paywallBenefitTemplates =
-      'All designs, clean PDFs — no watermark';
-  static const String paywallBenefitCloud =
-      'Cover letters, and your CVs saved safely on any phone';
+  static String paywallBodyAiQuota(int monthly) =>
+      'Go Pro for $monthly AI uses a month and unlimited PDF downloads.';
+  static const String paywallBenefitsLabel = 'With Pro';
+  static const String paywallBenefitDownloads = 'Unlimited PDF downloads';
+  static String paywallBenefitAiUses(int monthly) => '$monthly AI uses a month';
+  static const String paywallBenefitMatch = 'Match every CV to a job';
   static const String paywallMonthly = 'Monthly';
   static const String paywallYearly = 'Yearly';
   static const String paywallPerMonth = '/mo';
@@ -750,8 +888,12 @@ abstract final class AppStrings {
   static String paywallSave(int percent) => 'SAVE $percent%';
   static String paywallTrial(int count, String unit) =>
       '$count-$unit free trial';
-  static const String paywallOneTimeTitle = 'Just this CV — one-time';
-  static const String paywallOneTimeSubtitle = '+5 AI uses · no subscription';
+  static const String paywallOr = 'or';
+  static const String paywallOneTimeTitle = 'Just this CV';
+  static const String paywallNoSubscription = 'No subscription';
+  static String paywallOneTimeSubtitle(int aiUses) =>
+      'Download this CV as a PDF, plus $aiUses AI uses';
+  static const String paywallOneTimeUnit = 'one-time';
   static const String paywallChoosePlan = 'Choose a plan';
   static const String paywallCtaSubscribe = 'Subscribe';
   static const String paywallCtaTrial = 'Start free trial';
@@ -812,9 +954,10 @@ abstract final class AppStrings {
   static String paywallOneTimeTerms({
     required String price,
     required String account,
+    required int aiUses,
   }) =>
-      'One-time payment of $price, charged to your $account. Lets you '
-      'download one CV as a PDF and adds 5 AI uses. No subscription, nothing '
+      'One-time payment of $price, charged to your $account. Unlocks PDF '
+      'downloads of one CV and adds $aiUses AI uses. No subscription, nothing '
       'renews.';
 
   // Account deletion (Settings)
@@ -1048,7 +1191,8 @@ abstract final class AppStrings {
   static const String planFree = 'Free';
   static const String planPro = 'Pro';
   static const String goProTitle = 'Go Pro';
-  static const String goProBody = 'Unlimited job matches and PDF downloads';
+  static const String goProBody =
+      '100 AI uses a month and unlimited PDF downloads';
   static const String goProCta = 'See plans';
   static const String profilePreferences = 'Preferences';
   static const String profileAccount = 'Account';
@@ -1162,7 +1306,7 @@ abstract final class AppStrings {
   static const String settingsResetSent = 'Password reset email sent.';
   static const String settingsResetFailed =
       'Could not send a reset email right now.';
-  static const String settingsLogout = 'Logout';
+  static const String settingsLogout = 'Log out';
   static const String settingsLoggingOut = 'Logging out...';
   static const String settingsLoggedOut = 'Logged out successfully.';
   static const String settingsLogoutFailed = 'Could not log out right now.';

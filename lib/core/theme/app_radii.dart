@@ -9,7 +9,9 @@ abstract final class AppRadii {
   static const double pill = 999; // full
   static const double artboard = 34; // device corner
 
-  static const BorderRadius cardRadius = BorderRadius.all(Radius.circular(card));
+  static const BorderRadius cardRadius = BorderRadius.all(
+    Radius.circular(card),
+  );
   static const BorderRadius buttonRadius = BorderRadius.all(
     Radius.circular(button),
   );

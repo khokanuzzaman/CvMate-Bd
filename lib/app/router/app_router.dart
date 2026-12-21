@@ -41,6 +41,8 @@ import 'package:careermatebd/features/feedback/presentation/screens/user_voice_f
 import 'package:careermatebd/shared/services/analytics/analytics_route_observer.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_service.dart';
 import 'package:flutter/foundation.dart';
+import 'package:careermatebd/features/cv_import/presentation/screens/cv_import_screen.dart';
+import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -185,6 +187,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.cvPreviewPath,
         name: RouteNames.cvPreview,
         builder: (context, state) => const CvPreviewScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.cvImportPath,
+        name: RouteNames.cvImport,
+        builder: (context, state) => CvImportScreen(
+          entry: CvImportEntry.parse(state.uri.queryParameters['entry']),
+        ),
       ),
       GoRoute(
         path: RouteNames.cvTemplatePath,

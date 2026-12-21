@@ -9,6 +9,9 @@ import 'package:careermatebd/core/widgets/score_ring.dart';
 import 'package:careermatebd/features/cover_letter/presentation/controllers/cover_letter_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_flow_controller.dart';
+import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_outcome_panel.dart';
+import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_result_cards.dart';
+import 'package:careermatebd/shared/models/ai/ai_models.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_record.dart';
 import 'package:careermatebd/shared/services/entitlement/entitlement_service.dart';
 import 'package:material_ui/material_ui.dart';
@@ -70,6 +73,23 @@ VoidCallback? _onPressed(WidgetTester tester, String label) => tester
 
 AppChipVariant _chipVariant(WidgetTester tester, String label) =>
     tester.widget<AppChip>(find.widgetWithText(AppChip, label)).variant;
+
+/// A chip in the result page's skills card (the match panel above may repeat
+/// the keyword).
+AppChipVariant _skillChipVariant(WidgetTester tester, String label) => tester
+    .widget<AppChip>(
+      find.descendant(
+        of: find.byType(TailoredSkillsCard),
+        matching: find.widgetWithText(AppChip, label),
+      ),
+    )
+    .variant;
+
+/// A chip in the before/after panel.
+Finder _panelChip(String label) => find.descendant(
+  of: find.byType(TailorOutcomePanel),
+  matching: find.widgetWithText(AppChip, label),
+);
 
 void main() {
   testWidgets('an AI error snackbar does not cover "Tailor my CV"', (
@@ -232,8 +252,8 @@ void main() {
       expect(find.text(AppStrings.tailorAiTailored), findsOneWidget);
 
       // Skills the CV does not list are filled; ones it has are outlined.
-      expect(_chipVariant(tester, 'Next.js'), AppChipVariant.selected);
-      expect(_chipVariant(tester, 'React'), AppChipVariant.neutral);
+      expect(_skillChipVariant(tester, 'Next.js'), AppChipVariant.selected);
+      expect(_skillChipVariant(tester, 'React'), AppChipVariant.neutral);
 
       // Before / after: the original is struck through, the new one keeps its
       // [add %] placeholder highlighted.
@@ -250,15 +270,50 @@ void main() {
       );
     });
 
-    testWidgets('the badge is the real match of the tailored CV', (
+    testWidgets('shows "Job match before → after" with the keywords gained', (
       tester,
     ) async {
       final app = await _open(tester);
       await _toResult(tester);
 
-      final percent = app.container.read(tailoredMatchPercentProvider);
-      expect(percent, isNotNull);
-      expect(find.text(AppStrings.tailorMatchBadge(percent!)), findsOneWidget);
+      final outcome = app.container.read(tailorOutcomeProvider)!;
+      expect(outcome.improved, isTrue);
+      expect(
+        find.text('${outcome.match.before}% → ${outcome.match.after}%'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(AppStrings.tailorOutcomeGained.toUpperCase()),
+        findsOneWidget,
+      );
+      expect(_panelChip(outcome.gainedKeywords.first), findsOneWidget);
+    });
+
+    testWidgets('says so when the match did not rise, and lists what is '
+        'still missing', (tester) async {
+      final app = await _open(tester);
+      final cv = designCv();
+      app.ai.tailorSuggestion = CvTailoringSuggestion(
+        tailoredSummary: cv.professionalSummary,
+        emphasizedSkills: const [],
+        rewrittenBullets: const [],
+        language: AiOutputLanguage.english,
+      );
+      await _toResult(tester);
+
+      final outcome = app.container.read(tailorOutcomeProvider)!;
+      expect(outcome.match.after, outcome.match.before);
+      expect(find.text(AppStrings.tailorOutcomeSame), findsOneWidget);
+      expect(find.text(AppStrings.tailorOutcomeNoGainBody), findsOneWidget);
+      expect(
+        find.text(AppStrings.tailorOutcomeGained.toUpperCase()),
+        findsNothing,
+      );
+      expect(
+        find.text(AppStrings.tailorOutcomeStillMissing.toUpperCase()),
+        findsOneWidget,
+      );
+      expect(_panelChip(outcome.stillMissing.first), findsOneWidget);
     });
 
     testWidgets('Edit changes the tailoring state (summary, skills, bullet)', (
@@ -303,6 +358,26 @@ void main() {
       expect(find.text(AppStrings.tailorStepPill(1)), findsOneWidget);
       await _tap(tester, find.byIcon(Icons.chevron_left_rounded));
       expect(find.text(homePlaceholder), findsOneWidget);
+    });
+
+    testWidgets('leaving the flow, done or not, drops the job post draft', (
+      tester,
+    ) async {
+      final app = await _open(tester);
+      await _toMatch(tester);
+      expect(
+        app.container.read(tailoringControllerProvider).jobPostText,
+        _jobPost,
+      );
+
+      await _tap(tester, find.byIcon(Icons.chevron_left_rounded));
+      await _tap(tester, find.byIcon(Icons.chevron_left_rounded));
+      expect(find.text(homePlaceholder), findsOneWidget);
+
+      final state = app.container.read(tailoringControllerProvider);
+      expect(state.jobPostText, isEmpty);
+      expect(state.hasMatchReport, isFalse);
+      expect(state.selectedCv, isNotNull, reason: 'the chosen CV stays');
     });
 
     testWidgets('the saves-as-a-copy note is shown', (tester) async {
@@ -501,41 +576,22 @@ void main() {
       expect(letters.usesTailoredProfile, isTrue);
     });
 
-    testWidgets('without a company it is one tap from generating', (
+    testWidgets('the company is optional: the letter is written without it', (
       tester,
     ) async {
       final app = await toResultWith(tester, title: 'Frontend Developer');
 
       await _tap(tester, find.text(AppStrings.tailorCoverLetter));
 
-      // Nothing is generated yet, but the form already holds the job and the
-      // tailored CV, and the company field has the cursor.
-      expect(app.ai.coverLetterCalls, 0);
-      expect(find.text(_jobPost), findsOneWidget);
-      expect(find.text('Frontend Developer'), findsOneWidget);
-      expect(
-        find.text(AppStrings.coverLetterTailoredCv('Frontend Developer CV')),
-        findsOneWidget,
-      );
-      final company = tester.widget<EditableText>(
-        find.byType(EditableText).first,
-      );
-      expect(company.focusNode.hasFocus, isTrue);
-
-      // Type only the company, tap Generate.
-      await tester.enterText(find.byType(TextField).first, 'Acme');
-      await tester.pumpAndSettle();
-      await _tap(tester, find.text(AppStrings.coverLetterGenerate));
-
       expect(app.ai.coverLetterCalls, 1);
-      expect(app.ai.lastCoverLetterCompany, 'Acme');
+      expect(app.ai.lastCoverLetterCompany, unnamedCompanyForAi);
       expect(app.ai.lastCoverLetterJobTitle, 'Frontend Developer');
       expect(
         app.ai.lastCoverLetterProfile!.professionalSummary,
         FakeAiCareerService.tailoredSummary,
       );
       expect(
-        find.text(AppStrings.coverLetterAlignedTo('Frontend Developer · Acme')),
+        find.text(AppStrings.coverLetterAlignedTo('Frontend Developer')),
         findsOneWidget,
       );
     });

@@ -35,20 +35,12 @@ class _CoverLetterScreenState extends ConsumerState<CoverLetterScreen> {
   /// UI only: show the form even though a letter exists ("Change details").
   bool _showSetup = false;
 
-  /// UI only: the job arrived filled in but without a company, so the form
-  /// opens with the company field focused. Used once.
-  late bool _focusCompany;
-
   CoverLetterController get _controller =>
       ref.read(coverLetterControllerProvider.notifier);
 
   @override
   void initState() {
     super.initState();
-    final initial = ref.read(coverLetterControllerProvider);
-    _focusCompany =
-        initial.targetCompany.trim().isEmpty &&
-        initial.jobDetails.trim().isNotEmpty;
     _company.addListener(() => _controller.updateTargetCompany(_company.text));
     _jobTitle.addListener(() => _controller.updateJobTitle(_jobTitle.text));
     _jobDetails.addListener(
@@ -116,10 +108,7 @@ class _CoverLetterScreenState extends ConsumerState<CoverLetterScreen> {
         onBack: () => context.pop(),
         onShare: () => _message(_controller.shareOutput()),
         onCopy: () => _message(_controller.copyOutput()),
-        onChangeDetails: () => setState(() {
-          _showSetup = true;
-          _focusCompany = false;
-        }),
+        onChangeDetails: () => setState(() => _showSetup = true),
         onNewLetter: _newLetter,
         onToneChanged: _controller.selectTone,
         onRegenerate: () async {
@@ -140,7 +129,6 @@ class _CoverLetterScreenState extends ConsumerState<CoverLetterScreen> {
         hiringManager: _hiringManager,
         candidateSummary: _candidateSummary,
       ),
-      focusCompany: _focusCompany,
       onBack: () => context.pop(),
       onNewDraft: _controller.startNewDraft,
       onViewLetter: hasLetter ? () => setState(() => _showSetup = false) : null,
@@ -163,10 +151,7 @@ class _CoverLetterScreenState extends ConsumerState<CoverLetterScreen> {
         if (!await _ensureCandidateName() || !mounted) {
           return;
         }
-        setState(() {
-          _showSetup = false;
-          _focusCompany = false;
-        });
+        setState(() => _showSetup = false);
         await _controller.generateContent();
         // A failure leaves the setup form up, where the inline error card sits
         // below the fold; say so where it can be seen.
@@ -218,10 +203,7 @@ class _CoverLetterScreenState extends ConsumerState<CoverLetterScreen> {
       }
     }
     _controller.startNewDraft();
-    setState(() {
-      _showSetup = true;
-      _focusCompany = false;
-    });
+    setState(() => _showSetup = true);
   }
 
   /// Export saves the letter as a draft (so it shows under Recent drafts) and

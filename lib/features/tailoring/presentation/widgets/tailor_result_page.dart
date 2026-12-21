@@ -1,7 +1,6 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
-import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/adaptive_button_row.dart';
@@ -10,6 +9,7 @@ import 'package:careermatebd/core/widgets/overflow_menu_button.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_flow_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/tailoring_export.dart';
+import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_outcome_panel.dart';
 import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_page_scaffold.dart';
 import 'package:careermatebd/features/tailoring/presentation/widgets/tailor_result_cards.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,7 +32,7 @@ class TailorResultPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(tailoringControllerProvider);
     final result = state.result;
-    final matchPercent = ref.watch(tailoredMatchPercentProvider);
+    final outcome = ref.watch(tailorOutcomeProvider);
 
     return TailorPageScaffold(
       page: TailoringPage.result,
@@ -47,9 +47,6 @@ class TailorResultPage extends ConsumerWidget {
           onSelected: () => printTailored(ref, context),
         ),
       ],
-      stepsTrailing: matchPercent == null
-          ? null
-          : _MatchBadge(percent: matchPercent),
       body: result == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
@@ -62,6 +59,10 @@ class TailorResultPage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (outcome != null) ...[
+                    TailorOutcomePanel(outcome: outcome),
+                    const SizedBox(height: AppSpacing.s14),
+                  ],
                   const _EnglishOutputNote(),
                   const SizedBox(height: AppSpacing.s12),
                   if (result.tailoredSummary.trim().isNotEmpty) ...[
@@ -121,45 +122,6 @@ class TailorResultPage extends ConsumerWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// "Match 89%" pill, from the real keyword coverage of the tailored CV.
-class _MatchBadge extends StatelessWidget {
-  const _MatchBadge({required this.percent});
-
-  final int percent;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.s12,
-        vertical: AppSpacing.s6,
-      ),
-      decoration: const BoxDecoration(
-        color: AppColors.successSoft,
-        borderRadius: AppRadii.pillRadius,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.check_rounded,
-            size: 16,
-            color: AppColors.successText,
-          ),
-          const SizedBox(width: AppSpacing.s6),
-          Text(
-            AppStrings.tailorMatchBadge(percent),
-            style: AppTextStyles.bodySm.copyWith(
-              color: AppColors.successText,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
       ),
     );
   }

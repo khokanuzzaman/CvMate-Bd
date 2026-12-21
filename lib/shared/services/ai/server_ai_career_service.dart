@@ -6,6 +6,7 @@ import 'package:careermatebd/core/utils/result.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/project_info.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
+import 'package:careermatebd/shared/models/ai/cv_import_result.dart';
 import 'package:careermatebd/shared/services/ai/ai_career_service.dart';
 import 'package:careermatebd/shared/services/ai/ai_input_limits.dart';
 import 'package:careermatebd/shared/services/ai/ai_request_payload.dart';
@@ -324,6 +325,18 @@ class ServerAiCareerService implements AiCareerService {
     );
   }
 
+  @override
+  Future<Result<CvImportResult>> importCv({required String cvText}) {
+    return _callAndParse(
+      action: 'importCv',
+      inputText: cvText,
+      inputMaxChars: AiInputLimits.cvImportMaxChars,
+      // The CV text is never kept on the device for a replay.
+      keepPending: false,
+      parser: responseParser.parseCvImport,
+    );
+  }
+
   Future<Result<T>> _callAndParse<T>({
     required String action,
     required T Function(String rawResponse) parser,
@@ -333,8 +346,14 @@ class ServerAiCareerService implements AiCareerService {
     String inputText = '',
     String jobPost = '',
     Map<String, dynamic>? metadata,
+    int inputMaxChars = AiInputLimits.inputTextMaxChars,
+    bool keepPending = true,
   }) async {
-    final tooLong = _tooLongFailure(jobPost: jobPost, inputText: inputText);
+    final tooLong = _tooLongFailure(
+      jobPost: jobPost,
+      inputText: inputText,
+      inputMaxChars: inputMaxChars,
+    );
     if (tooLong != null) {
       return FailureResult(tooLong);
     }
@@ -350,7 +369,7 @@ class ServerAiCareerService implements AiCareerService {
     );
 
     try {
-      final response = await _post(action, payload);
+      final response = await _post(action, payload, keepPending: keepPending);
       final remaining = response['remainingActions'];
       if (remaining is num) {
         onRemainingActions?.call(remaining.toInt());
@@ -379,6 +398,7 @@ class ServerAiCareerService implements AiCareerService {
   Failure? _tooLongFailure({
     required String jobPost,
     required String inputText,
+    required int inputMaxChars,
   }) {
     final jobPostLength = jobPost.trim().length;
     if (jobPostLength > AiInputLimits.jobPostMaxChars) {
@@ -388,7 +408,7 @@ class ServerAiCareerService implements AiCareerService {
       );
     }
     final inputLength = inputText.trim().length;
-    if (inputLength > AiInputLimits.inputTextMaxChars) {
+    if (inputLength > inputMaxChars) {
       return Failure(
         AiFailureMessages.inputTextTooLong(inputLength),
         code: AiFailureCodes.tooLong,
@@ -402,9 +422,10 @@ class ServerAiCareerService implements AiCareerService {
   /// connection or an app restart) reuses it and is not charged twice.
   Future<Map<String, dynamic>> _post(
     String action,
-    Map<String, dynamic> payload,
-  ) async {
-    final store = pendingStore;
+    Map<String, dynamic> payload, {
+    bool keepPending = true,
+  }) async {
+    final store = keepPending ? pendingStore : null;
     final uid = readUid?.call();
     if (store == null || uid == null) {
       return client.postJson(

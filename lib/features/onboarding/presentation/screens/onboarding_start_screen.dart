@@ -7,17 +7,19 @@ import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/features/auth/presentation/widgets/auth_switch_link.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
+import 'package:careermatebd/features/cv_import/presentation/screens/cv_import_screen.dart';
 import 'package:careermatebd/features/onboarding/presentation/controllers/onboarding_controller.dart';
 import 'package:careermatebd/features/onboarding/presentation/utils/onboarding_labels.dart';
 import 'package:careermatebd/features/onboarding/presentation/widgets/onboarding_cv_illustration.dart';
 import 'package:careermatebd/features/onboarding/presentation/widgets/onboarding_scaffold.dart';
+import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 /// Last onboarding screen: "Create my first CV" (a new CV in the chosen
-/// style, opened in the builder at Personal) or "Look around first" (Home as
-/// a guest). Existing account holders can still log in from here.
+/// style, opened in the builder at Personal), "I already have a CV" (the
+/// import flow) or "Look around first" (Home as a guest). Existing account holders can still log in from here.
 class OnboardingStartScreen extends ConsumerStatefulWidget {
   const OnboardingStartScreen({super.key});
 
@@ -60,6 +62,20 @@ class _OnboardingStartScreenState extends ConsumerState<OnboardingStartScreen> {
       return;
     }
     context.go(RouteNames.homePath);
+  }
+
+  /// "I already have a CV": Home underneath, then the import flow (which
+  /// asks a guest to sign in first).
+  Future<void> _importCv() async {
+    setState(() => _busy = true);
+    await ref
+        .read(onboardingControllerProvider.notifier)
+        .complete(OnboardingExit.importCv);
+    if (!mounted) {
+      return;
+    }
+    context.go(RouteNames.homePath);
+    openCvImport(context, CvImportEntry.onboarding);
   }
 
   Future<void> _logIn() async {
@@ -141,8 +157,13 @@ class _OnboardingStartScreenState extends ConsumerState<OnboardingStartScreen> {
           ),
           const SizedBox(height: AppSpacing.s10),
           SecondaryButton(
-            label: AppStrings.onboardingLookAround,
+            label: AppStrings.onboardingHaveCv,
+            leadingIcon: Icons.upload_file_rounded,
+            onPressed: _busy ? null : _importCv,
+          ),
+          TextButton(
             onPressed: _busy ? null : _lookAround,
+            child: const Text(AppStrings.onboardingLookAround),
           ),
           AuthSwitchLink(
             prompt: AppStrings.authHaveAccount,

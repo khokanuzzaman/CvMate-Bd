@@ -127,6 +127,7 @@ abstract final class AppTextStyles {
     return TextTheme(
       headlineLarge: h1,
       headlineMedium: h2,
+      headlineSmall: title,
       titleLarge: title,
       titleMedium: appBar,
       bodyLarge: body,

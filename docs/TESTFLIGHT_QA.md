@@ -43,8 +43,9 @@ Use a **second** new account that is not Pro.
 
 - [ ] Build a short CV, then Preview > Export PDF. The first two exports
       are free; export **a third time** to reach the paywall. It must say
-      "You've used your free exports" (PR #53).
-- [ ] Choose **Just this CV — $3.99**, confirm in the sandbox sheet.
+      "You've used your 2 free PDF downloads" (PR #53).
+- [ ] Choose **Just this CV** (tagged *No subscription*, $3.99, one-time),
+      confirm in the sandbox sheet.
 - [ ] Within about **5 seconds** the app says "Purchase complete", the
       export continues and the share sheet opens; *AI actions left* went up
       by 5. This comes from purchase sync reading the one-time purchase

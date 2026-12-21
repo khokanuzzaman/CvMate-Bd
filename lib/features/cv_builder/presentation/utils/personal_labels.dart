@@ -12,6 +12,7 @@ String personalFieldLabel(PersonalField field) => switch (field) {
   PersonalField.maritalStatus => AppStrings.personalFieldMarital,
   PersonalField.religion => AppStrings.personalFieldReligion,
   PersonalField.gender => AppStrings.personalFieldGender,
+  PersonalField.workPermit => AppStrings.personalFieldWorkPermit,
   PersonalField.declaration => AppStrings.declarationAdd,
   PersonalField.signature => AppStrings.signatureTitle,
 };

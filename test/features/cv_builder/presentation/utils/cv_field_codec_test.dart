@@ -77,11 +77,11 @@ void main() {
         end: 'Dec 2023',
         ongoing: false,
       ));
-      expect(
-        DateRangeCodec.parse('2024-06'),
-        (start: '2024-06', end: '', ongoing: false),
-        reason: 'a hyphenated month is not a range',
-      );
+      expect(DateRangeCodec.parse('2024-06'), (
+        start: '2024-06',
+        end: '',
+        ongoing: false,
+      ), reason: 'a hyphenated month is not a range');
     });
 
     test('a single value is only the start; blank clears everything', () {

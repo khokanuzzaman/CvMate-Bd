@@ -73,6 +73,22 @@ class AnalyticsEvent {
   factory AnalyticsEvent.cvCreated(CvStyle style) =>
       AnalyticsEvent._('cv_created', {'style': _snake(style.name)});
 
+  /// The import screen opened; a guest sees the sign-in step.
+  factory AnalyticsEvent.cvImportStart(
+    CvImportEntry entry,
+    AccountKind account,
+  ) => AnalyticsEvent._('cv_import_start', {
+    'entry': entry.wire,
+    'account': account.wire,
+  });
+
+  factory AnalyticsEvent.cvImportFile(CvImportFileResult result) =>
+      AnalyticsEvent._('cv_import_file', {'result': result.wire});
+
+  /// The reviewed CV was saved as a new CV.
+  factory AnalyticsEvent.cvImportSaved(CvImportEntry entry) =>
+      AnalyticsEvent._('cv_import_saved', {'entry': entry.wire});
+
   factory AnalyticsEvent.cvSectionCompleted(CvBuilderStep section) =>
       AnalyticsEvent._('cv_section_completed', {
         'section': _snake(section.name),
@@ -88,6 +104,13 @@ class AnalyticsEvent {
         'kind': kind.wire,
         'score_bucket': ScoreBucket.of(score).wire,
       });
+
+  /// [before] / [after]: the job match percentage (0-100) of the CV before and
+  /// after tailoring, from the same scorer. Never adjusted.
+  factory AnalyticsEvent.tailorResult({
+    required int before,
+    required int after,
+  }) => AnalyticsEvent._('tailor_result', {'before': before, 'after': after});
 
   static const aiConsentShown = AnalyticsEvent._('ai_consent_shown');
 
@@ -239,12 +262,19 @@ abstract final class AnalyticsSchema {
     'login': {'method': _wires(AuthMethod.values)},
     'logout': {},
     'cv_created': {'style': _names(CvStyle.values)},
+    'cv_import_start': {
+      'entry': _wires(CvImportEntry.values),
+      'account': _wires(AccountKind.values),
+    },
+    'cv_import_file': {'result': _wires(CvImportFileResult.values)},
+    'cv_import_saved': {'entry': _wires(CvImportEntry.values)},
     'cv_section_completed': {'section': _names(CvBuilderStep.values)},
     'template_selected': {'template_id': _names(CvTemplate.values)},
     'ats_check_run': {
       'kind': _wires(AtsCheckKind.values),
       'score_bucket': _wires(ScoreBucket.values),
     },
+    'tailor_result': {'before': (0, 100), 'after': (0, 100)},
     'ai_consent_shown': {},
     'ai_consent_result': {'result': _wires(ConsentResult.values)},
     'ai_action_start': {'action': _wires(AiAction.values)},
