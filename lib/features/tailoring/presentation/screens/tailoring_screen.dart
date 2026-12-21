@@ -131,7 +131,10 @@ class _TailoringScreenState extends ConsumerState<TailoringScreen> {
     return PopScope(
       canPop: page == TailoringPage.paste,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) {
+        if (didPop) {
+          // Leaving the flow, done or not: drop the job post draft.
+          ref.read(tailoringFlowProvider.notifier).leave();
+        } else {
           _handleBack();
         }
       },

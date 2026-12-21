@@ -29,6 +29,25 @@ final entitlementPollDelaysProvider = Provider<List<Duration>>((ref) {
   ];
 });
 
+/// Whether Firebase is up. False in widget tests, where nobody is signed in.
+final entitlementFirebaseReadyProvider = Provider<bool>(
+  (ref) => Firebase.apps.isNotEmpty,
+);
+
+/// The clock the start/sign-in purchase check is throttled by.
+final entitlementClockProvider = Provider<DateTime Function()>(
+  (ref) => DateTime.now,
+);
+
+/// Minimum time between two start/sign-in purchase checks per account. The
+/// check asks the server to read the user's purchases from RevenueCat, so
+/// it should not run on every app open. Six hours is a few times a day at
+/// most: a plan granted outside the app (by us, or on another device when
+/// the store webhook was missed) shows up on the next open of the day, and
+/// the cheap plain refresh still runs on every start and every return to
+/// the app. Restore stays as the manual way.
+const Duration kEntitlementCheckInterval = Duration(hours: 6);
+
 /// Refreshes the AI quota whenever the app comes back to the foreground.
 /// Watched once by the app root.
 final aiEntitlementResumeRefreshProvider = Provider<void>((ref) {
@@ -44,7 +63,7 @@ class AiEntitlementController extends AsyncNotifier<AiEntitlement?> {
 
   @override
   Future<AiEntitlement?> build() async {
-    if (Firebase.apps.isEmpty) {
+    if (!ref.watch(entitlementFirebaseReadyProvider)) {
       return null; // No Firebase (widget tests): nobody is signed in.
     }
     final uid = ref.watch(currentAuthUserProvider.select((user) => user?.uid));
@@ -61,13 +80,69 @@ class AiEntitlementController extends AsyncNotifier<AiEntitlement?> {
     }
     if (cached != null) {
       // Show the cached value now; the server value replaces it shortly.
-      Future.microtask(refresh);
+      Future.microtask(_openingCheck);
       return cached;
     }
     try {
       return await repository.fetch(uid);
     } catch (_) {
       return null;
+    } finally {
+      Future.microtask(syncIfDue);
+    }
+  }
+
+  /// This runs on app start and on every sign-in (the build re-runs when the
+  /// signed-in user changes): a purchase check when one is due, else a plain
+  /// refresh.
+  Future<void> _openingCheck() async {
+    if (!await syncIfDue()) {
+      await refresh();
+    }
+  }
+
+  bool _checking = false;
+
+  /// Asks the server to read this user's purchases now, so Pro granted by
+  /// the server or by RevenueCat shows without tapping Restore. Runs at most
+  /// once per [kEntitlementCheckInterval] per account (the last time is kept
+  /// next to the cached plan), and never twice at once. Returns whether a
+  /// check was due; the value is then already refreshed. A failed check
+  /// (offline, older server) falls back to a plain refresh and is tried
+  /// again next time.
+  Future<bool> syncIfDue() async {
+    final uid = _uid;
+    if (uid == null || _checking) {
+      return false;
+    }
+    final repository = ref.read(aiEntitlementRepositoryProvider);
+    final now = ref.read(entitlementClockProvider)();
+    _checking = true;
+    try {
+      DateTime? last;
+      try {
+        last = await repository.lastChecked(uid);
+      } catch (_) {
+        last = null;
+      }
+      if (last != null) {
+        final age = now.difference(last);
+        if (!age.isNegative && age < kEntitlementCheckInterval) {
+          return false;
+        }
+      }
+      try {
+        final fresh = await repository.sync(uid);
+        await repository.markChecked(uid, now);
+        if (ref.mounted && _uid == uid) {
+          state = AsyncData(fresh);
+        }
+      } catch (_) {
+        await refresh();
+      }
+      return true;
+    } finally {
+      _checking = false;
     }
   }
 

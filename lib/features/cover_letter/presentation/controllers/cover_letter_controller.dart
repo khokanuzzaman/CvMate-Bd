@@ -13,6 +13,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+/// Sent to the AI as the company when the user left it blank: the server
+/// requires a name, and "your company" reads naturally in a letter.
+const String unnamedCompanyForAi = 'your company';
+
 final coverLetterControllerProvider =
     NotifierProvider<CoverLetterController, CoverLetterState>(
       CoverLetterController.new,
@@ -258,7 +262,7 @@ class CoverLetterController extends Notifier<CoverLetterState> {
     final result = await switch (state.outputType) {
       CoverLetterOutputType.formalCoverLetter => aiService.generateCoverLetter(
         profile: profile,
-        companyName: state.targetCompany.trim(),
+        companyName: _companyForAi,
         jobTitle: state.jobTitle.trim(),
         jobPostText: state.jobDetails.trim(),
         hiringManagerName: state.hiringManagerName.trim(),
@@ -269,7 +273,7 @@ class CoverLetterController extends Notifier<CoverLetterState> {
       ),
       CoverLetterOutputType.shortCoverLetter => aiService.generateCoverLetter(
         profile: profile,
-        companyName: state.targetCompany.trim(),
+        companyName: _companyForAi,
         jobTitle: state.jobTitle.trim(),
         jobPostText: state.jobDetails.trim(),
         hiringManagerName: state.hiringManagerName.trim(),
@@ -281,7 +285,7 @@ class CoverLetterController extends Notifier<CoverLetterState> {
       CoverLetterOutputType.jobApplicationEmail =>
         aiService.generateJobApplicationEmail(
           profile: profile,
-          companyName: state.targetCompany.trim(),
+          companyName: _companyForAi,
           jobTitle: state.jobTitle.trim(),
           jobPostText: state.jobDetails.trim(),
           hiringManagerName: state.hiringManagerName.trim(),
@@ -292,7 +296,7 @@ class CoverLetterController extends Notifier<CoverLetterState> {
       CoverLetterOutputType.linkedInMessage =>
         aiService.generateLinkedInMessage(
           profile: profile,
-          companyName: state.targetCompany.trim(),
+          companyName: _companyForAi,
           jobTitle: state.jobTitle.trim(),
           jobPostText: state.jobDetails.trim(),
           hiringManagerName: state.hiringManagerName.trim(),
@@ -433,10 +437,15 @@ class CoverLetterController extends Notifier<CoverLetterState> {
     }
   }
 
+  /// What the AI is told the company is. The company is optional here, but
+  /// the AI server still insists on a name, so a blank one is sent as this
+  /// neutral stand-in (the letter then speaks of "your company").
+  String get _companyForAi {
+    final company = state.targetCompany.trim();
+    return company.isEmpty ? unnamedCompanyForAi : company;
+  }
+
   String? _validateGenerationRequest() {
-    if (state.targetCompany.trim().isEmpty) {
-      return 'Target company name is required.';
-    }
     if (state.jobTitle.trim().isEmpty) {
       return 'Job title is required.';
     }
