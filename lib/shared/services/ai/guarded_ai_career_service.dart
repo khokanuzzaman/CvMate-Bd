@@ -3,6 +3,7 @@ import 'package:careermatebd/core/utils/result.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/project_info.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
+import 'package:careermatebd/shared/models/ai/cv_import_result.dart';
 import 'package:careermatebd/shared/services/ai/ai_career_service.dart';
 import 'package:careermatebd/shared/services/ai/ai_consent_guard.dart';
 import 'package:careermatebd/shared/services/ai/ai_server_client.dart';
@@ -345,5 +346,10 @@ class GuardedAiCareerService implements AiCareerService {
         tone: tone,
       ),
     );
+  }
+
+  @override
+  Future<Result<CvImportResult>> importCv({required String cvText}) {
+    return _guarded(AiAction.importCv, () => inner.importCv(cvText: cvText));
   }
 }

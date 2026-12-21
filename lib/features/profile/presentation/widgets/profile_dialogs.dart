@@ -59,7 +59,7 @@ Future<void> confirmAndLogOut(BuildContext context, WidgetRef ref) async {
       title: const Text(AppStrings.logOutTitle),
       content: const Text(AppStrings.logOutBody),
       actions: [
-        TextButton(
+        OutlinedButton(
           onPressed: () => Navigator.of(dialogContext).pop(false),
           child: const Text(AppStrings.logOutCancel),
         ),

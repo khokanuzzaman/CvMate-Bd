@@ -5,6 +5,7 @@ import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/features/subscription/presentation/controllers/paywall_controller.dart';
 import 'package:careermatebd/shared/services/billing/billing_service.dart';
 import 'package:careermatebd/shared/services/billing/fake_billing_service.dart';
+import 'package:careermatebd/shared/services/entitlement/free_tier.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,7 +16,7 @@ import '../../../../helpers/fake_cv_repository.dart';
 void main() {
   // The export gate passes the export's own source (cv_preview, tailoring).
   const exportGate = ['cv_preview', 'tailoring'];
-  // The AI guard opens it with ai_quota when the free AI actions run out.
+  // The AI guard opens it with ai_quota when the AI uses run out.
   const aiQuota = 'ai_quota';
   const elsewhere = ['profile', 'restore', 'other', null];
 
@@ -43,12 +44,17 @@ void main() {
       await tester.pumpAndSettle();
 
       final usedFreeExport = find.textContaining(
-        AppStrings.paywallBodyEmphasis,
+        AppStrings.paywallBodyEmphasis(FreeTier.exports),
         findRichText: true,
       );
       if (source == aiQuota) {
         expect(find.text(AppStrings.paywallTitleAiQuota), findsOneWidget);
-        expect(find.text(AppStrings.paywallBodyAiQuota), findsOneWidget);
+        expect(
+          find.text(
+            AppStrings.paywallBodyAiQuota(FreeTier.proMonthlyAiActions),
+          ),
+          findsOneWidget,
+        );
         expect(find.text(AppStrings.paywallTitle), findsNothing);
         expect(find.text(AppStrings.paywallBodyNeutral), findsNothing);
         expect(usedFreeExport, findsNothing);
@@ -56,7 +62,10 @@ void main() {
       }
       expect(find.text(AppStrings.paywallTitle), findsOneWidget);
       expect(find.text(AppStrings.paywallTitleAiQuota), findsNothing);
-      expect(find.text(AppStrings.paywallBodyAiQuota), findsNothing);
+      expect(
+        find.text(AppStrings.paywallBodyAiQuota(FreeTier.proMonthlyAiActions)),
+        findsNothing,
+      );
       if (exportGate.contains(source)) {
         expect(usedFreeExport, findsOneWidget);
         expect(find.text(AppStrings.paywallBodyNeutral), findsNothing);

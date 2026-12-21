@@ -4,6 +4,7 @@ import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/app_card.dart';
+import 'package:careermatebd/features/auth/domain/avatar_initial.dart';
 import 'package:careermatebd/features/auth/domain/entities/auth_user.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,7 +32,7 @@ class ProfileAccountCard extends StatelessWidget {
     final detail = isGuest
         ? AppStrings.profileGuestSubtitle
         : (displayName.isNotEmpty ? email : null);
-    final initial = isGuest ? 'G' : name.substring(0, 1).toUpperCase();
+    final initial = avatarInitialOf(user);
 
     return AppCard(
       padding: const EdgeInsets.all(AppSpacing.s16),

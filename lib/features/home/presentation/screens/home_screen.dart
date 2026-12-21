@@ -12,6 +12,7 @@ import 'package:careermatebd/core/widgets/bottom_nav_bar.dart';
 import 'package:careermatebd/core/widgets/cv_list_tile.dart';
 import 'package:careermatebd/core/widgets/quick_action_tile.dart';
 import 'package:careermatebd/core/widgets/section_label.dart';
+import 'package:careermatebd/features/auth/domain/avatar_initial.dart';
 import 'package:careermatebd/features/auth/presentation/controllers/auth_session_provider.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
@@ -36,13 +37,19 @@ import 'package:go_router/go_router.dart';
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
-  /// The six quick actions, in the grid order shown in the design.
+  /// The six quick actions, in the grid order shown in the design. "Import
+  /// CV" took the place of "Track Job", which the Tracker tab already opens.
   static const List<_QuickAction> _quickActions = [
     // Starts a new CV straight away (style, then the builder).
     _QuickAction(
       label: AppStrings.actionCreateCv,
       icon: Icons.note_add_outlined,
       routePath: null,
+    ),
+    _QuickAction(
+      label: AppStrings.importCvAction,
+      icon: Icons.upload_file_rounded,
+      routePath: '${RouteNames.cvImportPath}?entry=home',
     ),
     _QuickAction(
       label: AppStrings.actionAtsCheck,
@@ -64,11 +71,6 @@ class HomeScreen extends ConsumerWidget {
       icon: Icons.chat_bubble_outline_rounded,
       routePath: RouteNames.interviewPrepPath,
     ),
-    _QuickAction(
-      label: AppStrings.actionTrackJob,
-      icon: Icons.work_outline_rounded,
-      routePath: RouteNames.jobTrackerPath,
-    ),
   ];
 
   /// How many saved CVs to surface on Home before deferring to the CVs tab.
@@ -78,7 +80,7 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cvLibrary = ref.watch(cvLibraryControllerProvider);
     final user = ref.watch(currentAuthUserProvider);
-    final avatarInitial = _initialFor(user?.email);
+    final avatarInitial = avatarInitialOf(user);
     final gettingStarted = ref.watch(gettingStartedProvider);
     ref.watch(checklistItemLoggerProvider);
 
@@ -151,11 +153,6 @@ class HomeScreen extends ConsumerWidget {
         onTap: (index) => MainTabs.open(context, index, current: MainTabs.home),
       ),
     );
-  }
-
-  static String? _initialFor(String? email) {
-    final value = email?.trim() ?? '';
-    return value.isEmpty ? null : value.substring(0, 1).toUpperCase();
   }
 
   /// Starts a fresh draft via the CV builder controller, then opens the builder.
@@ -253,7 +250,7 @@ class _HomeHeader extends StatelessWidget {
   });
 
   final String greeting;
-  final String? initial;
+  final String initial;
   final VoidCallback onProfileTap;
 
   @override
@@ -281,7 +278,7 @@ class _HomeHeader extends StatelessWidget {
 class _ProfileAvatarButton extends StatelessWidget {
   const _ProfileAvatarButton({required this.initial, required this.onTap});
 
-  final String? initial;
+  final String initial;
   final VoidCallback onTap;
 
   @override
@@ -299,18 +296,10 @@ class _ProfileAvatarButton extends StatelessWidget {
             width: AppSpacing.minTouchTarget,
             height: AppSpacing.minTouchTarget,
             child: Center(
-              child: initial == null
-                  ? const Icon(
-                      Icons.person_outline_rounded,
-                      color: AppColors.primary,
-                      size: 24,
-                    )
-                  : Text(
-                      initial!,
-                      style: AppTextStyles.title.copyWith(
-                        color: AppColors.primary,
-                      ),
-                    ),
+              child: Text(
+                initial,
+                style: AppTextStyles.title.copyWith(color: AppColors.primary),
+              ),
             ),
           ),
         ),

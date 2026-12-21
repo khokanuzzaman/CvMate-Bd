@@ -8,6 +8,7 @@ import 'package:careermatebd/core/widgets/custom_card.dart';
 import 'package:careermatebd/core/widgets/custom_empty_state.dart';
 import 'package:careermatebd/core/widgets/custom_error_view.dart';
 import 'package:careermatebd/core/widgets/custom_loading_view.dart';
+import 'package:careermatebd/core/widgets/job_match_change.dart';
 import 'package:careermatebd/features/auth/presentation/controllers/auth_session_provider.dart';
 import 'package:careermatebd/features/cv_builder/data/cv_cloud_sync.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
@@ -15,6 +16,8 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dar
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/guest_backup_hint.dart';
+import 'package:careermatebd/features/cv_import/presentation/screens/cv_import_screen.dart';
+import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -78,6 +81,13 @@ class CvListScreen extends ConsumerWidget {
                             label: 'Create new CV',
                             icon: Icons.add_rounded,
                             onPressed: () => _createNewCv(context, ref),
+                          ),
+                          const SizedBox(height: 8),
+                          CustomButton.secondary(
+                            label: AppStrings.importCvTitle,
+                            icon: Icons.upload_file_rounded,
+                            onPressed: () =>
+                                openCvImport(context, CvImportEntry.cvList),
                           ),
                         ],
                       ),
@@ -358,6 +368,10 @@ class _CvListCard extends StatelessWidget {
               if (isActiveDraft) const Chip(label: Text('Current draft')),
             ],
           ),
+          if (cv.tailorMatch case final match?) ...[
+            const SizedBox(height: 12),
+            JobMatchChange(before: match.before, after: match.after),
+          ],
           const SizedBox(height: 16),
           Row(
             children: [

@@ -49,6 +49,8 @@ List<AnalyticsEvent> _everyEvent() => [
   for (final kind in AtsCheckKind.values)
     for (final score in [0, 39, 40, 59, 60, 79, 80, 100])
       AnalyticsEvent.atsCheckRun(kind, score),
+  for (final percent in [0, 38, 74, 100])
+    AnalyticsEvent.tailorResult(before: percent, after: 100 - percent),
   AnalyticsEvent.aiConsentShown,
   for (final result in ConsentResult.values)
     AnalyticsEvent.aiConsentResult(result),
@@ -100,6 +102,13 @@ List<AnalyticsEvent> _everyEvent() => [
     AnalyticsEvent.nextFeatureVote(choice),
   for (final version in [0, 10000, 999999])
     AnalyticsEvent.whatsNewShown(version),
+  for (final entry in CvImportEntry.values) ...[
+    for (final account in AccountKind.values)
+      AnalyticsEvent.cvImportStart(entry, account),
+    AnalyticsEvent.cvImportSaved(entry),
+  ],
+  for (final result in CvImportFileResult.values)
+    AnalyticsEvent.cvImportFile(result),
   for (final account in AccountKind.values) ...[
     AnalyticsEvent.accountDeleteStart(account),
     for (final result in DeleteResult.values)
@@ -131,8 +140,18 @@ void main() {
     const extraParam = AnalyticsEvent.raw('logout', {'email': 'a@b.c'});
     const unknown = AnalyticsEvent.raw('cv_text', {});
     const outOfRange = AnalyticsEvent.raw('onboarding_view', {'card': 99});
+    const badPercent = AnalyticsEvent.raw('tailor_result', {
+      'before': 38,
+      'after': 120,
+    });
 
-    for (final event in [freeText, extraParam, unknown, outOfRange]) {
+    for (final event in [
+      freeText,
+      extraParam,
+      unknown,
+      outOfRange,
+      badPercent,
+    ]) {
       expect(AnalyticsSchema.violations(event), isNotEmpty, reason: '$event');
     }
     // The service refuses it: an assert in tests, never sent.

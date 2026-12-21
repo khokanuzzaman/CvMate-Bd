@@ -11,6 +11,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/language_info.d
 import 'package:careermatebd/features/cv_builder/domain/entities/personal_info.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/project_info.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/skill_info.dart';
+import 'package:careermatebd/features/cv_builder/domain/entities/tailor_match.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/training_info.dart';
 
 class CvProfile {
@@ -38,6 +39,7 @@ class CvProfile {
     this.declaration = const CvDeclaration(),
     this.photo,
     this.signature,
+    this.tailorMatch,
   });
 
   final String id;
@@ -88,6 +90,9 @@ class CvProfile {
     for (final field in shownFields)
       if (style.allows(field)) field,
   };
+
+  /// Job match before and after, set only on a CV saved by tailoring.
+  final TailorMatch? tailorMatch;
 
   bool isFieldShown(PersonalField field) =>
       shownFields.contains(field) && style.allows(field);
@@ -145,6 +150,7 @@ class CvProfile {
     bool clearPhoto = false,
     Uint8List? signature,
     bool clearSignature = false,
+    TailorMatch? tailorMatch,
   }) {
     return CvProfile(
       id: id ?? this.id,
@@ -172,6 +178,7 @@ class CvProfile {
       declaration: declaration ?? this.declaration,
       photo: clearPhoto ? null : photo ?? this.photo,
       signature: clearSignature ? null : signature ?? this.signature,
+      tailorMatch: tailorMatch ?? this.tailorMatch,
     );
   }
 

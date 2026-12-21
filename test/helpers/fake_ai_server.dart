@@ -27,8 +27,9 @@ class FakeAiReply {
 class FakeAiServer implements HttpClientAdapter {
   FakeAiServer(this.replies) : handler = null;
 
-  FakeAiServer.handler(FakeAiReply Function(RequestOptions request) this.handler)
-    : replies = const [];
+  FakeAiServer.handler(
+    FakeAiReply Function(RequestOptions request) this.handler,
+  ) : replies = const [];
 
   final List<FakeAiReply> replies;
   final FakeAiReply Function(RequestOptions request)? handler;
@@ -40,8 +41,8 @@ class FakeAiServer implements HttpClientAdapter {
       if (request.data is Map) Map<String, dynamic>.from(request.data as Map),
   ];
 
-  Dio dio() => Dio(BaseOptions(baseUrl: 'https://ai.test'))
-    ..httpClientAdapter = this;
+  Dio dio() =>
+      Dio(BaseOptions(baseUrl: 'https://ai.test'))..httpClientAdapter = this;
 
   @override
   Future<ResponseBody> fetch(

@@ -2,6 +2,7 @@ import 'package:careermatebd/app/router/route_names.dart';
 import 'package:careermatebd/features/auth/data/repositories/firebase_auth_repository_impl.dart';
 import 'package:careermatebd/features/cv_builder/data/repositories/cv_repository_impl.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
+import 'package:careermatebd/features/cv_builder/domain/entities/tailor_match.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_list_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -60,6 +61,21 @@ void main() {
       app.container.read(cvBuilderControllerProvider).hasActiveDraft,
       isTrue,
     );
+  });
+
+  testWidgets('a tailored CV card shows its job match before and after', (
+    tester,
+  ) async {
+    final repository = FakeCvRepository([
+      _cv(
+        'a',
+        'Tailored CV',
+      ).copyWith(tailorMatch: const TailorMatch(before: 38, after: 74)),
+      _cv('b', 'Plain CV'),
+    ]);
+    await _open(tester, repository);
+
+    expect(find.text('38% → 74%'), findsOneWidget);
   });
 
   testWidgets('Delete asks first: Cancel keeps the CV, Delete removes it', (
