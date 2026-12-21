@@ -701,24 +701,25 @@ abstract final class AppStrings {
   static const String paywallExitMissingFeature = 'Missing a feature';
   static const String paywallExitNoteLabel = 'Anything to add? (optional)';
   static const String paywallExitSkip = 'Skip';
-  static const String paywallTitle = 'Unlock unlimited exports';
+  // The outcome Pro sells. Every number comes from FreeTier.
+  static const String paywallTitle =
+      'A tailored CV and cover letter for every job you apply to';
   static const String paywallBodyPrefix = "You've used your ";
-  static const String paywallBodyEmphasis = 'free exports';
+  static String paywallBodyEmphasis(int downloads) =>
+      '$downloads free PDF downloads';
   static const String paywallBodySuffix =
-      '. Go Pro for unlimited tailored CVs — or pay once for just this one.';
+      '. Go Pro, or pay once for just this CV.';
   // Opened from Profile, Restore or anywhere but an export or the AI quota.
   static const String paywallBodyNeutral =
-      'Unlock unlimited exports and 100 AI actions a month.';
-  // Opened because the free AI actions ran out.
-  static const String paywallTitleAiQuota = "You've used your free AI actions";
-  static const String paywallBodyAiQuota =
-      'Go Pro for 100 AI actions a month and unlimited exports.';
-  static const String paywallBenefitTailoring =
-      '100 AI actions a month for tailoring & rewrites';
-  static const String paywallBenefitTemplates =
-      'All templates, clean exports — no watermark';
-  static const String paywallBenefitCloud =
-      'Cover letters, cloud sync across devices';
+      'Go Pro for every application, or pay once for a single CV.';
+  // Opened because the AI uses ran out. No number: bought uses count too.
+  static const String paywallTitleAiQuota = "You've used your free AI uses";
+  static String paywallBodyAiQuota(int monthly) =>
+      'Go Pro for $monthly AI uses a month and unlimited PDF downloads.';
+  static const String paywallBenefitsLabel = 'With Pro';
+  static const String paywallBenefitDownloads = 'Unlimited PDF downloads';
+  static String paywallBenefitAiUses(int monthly) => '$monthly AI uses a month';
+  static const String paywallBenefitMatch = 'Match every CV to a job';
   static const String paywallMonthly = 'Monthly';
   static const String paywallYearly = 'Yearly';
   static const String paywallPerMonth = '/mo';
@@ -726,9 +727,12 @@ abstract final class AppStrings {
   static String paywallSave(int percent) => 'SAVE $percent%';
   static String paywallTrial(int count, String unit) =>
       '$count-$unit free trial';
-  static const String paywallOneTimeTitle = 'Just this CV — one-time';
-  static const String paywallOneTimeSubtitle =
-      '+5 AI actions · no subscription';
+  static const String paywallOr = 'or';
+  static const String paywallOneTimeTitle = 'Just this CV';
+  static const String paywallNoSubscription = 'No subscription';
+  static String paywallOneTimeSubtitle(int aiUses) =>
+      'Download this CV as a PDF, plus $aiUses AI uses';
+  static const String paywallOneTimeUnit = 'one-time';
   static const String paywallChoosePlan = 'Choose a plan';
   static const String paywallCtaSubscribe = 'Subscribe';
   static const String paywallCtaTrial = 'Start free trial';
@@ -789,9 +793,11 @@ abstract final class AppStrings {
   static String paywallOneTimeTerms({
     required String price,
     required String account,
+    required int aiUses,
   }) =>
-      'One-time payment of $price, charged to your $account. Unlocks export '
-      'of one CV and adds 5 AI actions. No subscription, nothing renews.';
+      'One-time payment of $price, charged to your $account. Unlocks PDF '
+      'downloads of one CV and adds $aiUses AI uses. No subscription, nothing '
+      'renews.';
 
   // Account deletion (Settings)
   static const String deleteAccount = 'Delete account';

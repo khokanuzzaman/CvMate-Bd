@@ -381,16 +381,20 @@ void main() {
       await expectCaptured(tester, key, '19_cover_letter');
     });
 
-    testWidgets('paywall', (tester) async {
-      useScreenshotSurface(tester);
-      final key = GlobalKey();
-      await pumpScreenshotScreen(
-        tester,
-        key,
-        const PaywallScreen(source: 'screenshot'),
-      );
-      await expectCaptured(tester, key, '20_paywall');
-    });
+    // The paywall's variants: opened from anywhere, from a blocked PDF
+    // download, and when the AI uses ran out (its own title).
+    for (final (source, name) in [
+      ('screenshot', '20_paywall'),
+      ('cv_preview', '20b_paywall_download_limit'),
+      ('ai_quota', '20c_paywall_ai_limit'),
+    ]) {
+      testWidgets('paywall, source=$source', (tester) async {
+        useScreenshotSurface(tester);
+        final key = GlobalKey();
+        await pumpScreenshotScreen(tester, key, PaywallScreen(source: source));
+        await expectCaptured(tester, key, name);
+      });
+    }
   });
 
   group('ats, interview, tracker, profile', () {

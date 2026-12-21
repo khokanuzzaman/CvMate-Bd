@@ -10,6 +10,7 @@ import 'package:careermatebd/shared/services/billing/billing_models.dart';
 import 'package:careermatebd/shared/services/billing/billing_service.dart';
 import 'package:careermatebd/shared/services/billing/fake_billing_service.dart';
 import 'package:careermatebd/shared/services/entitlement/ai_entitlement.dart';
+import 'package:careermatebd/shared/services/entitlement/free_tier.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -76,9 +77,9 @@ void main() {
 
     expect(find.text(AppStrings.paywallTitle), findsOneWidget);
     for (final benefit in [
-      AppStrings.paywallBenefitTailoring,
-      AppStrings.paywallBenefitTemplates,
-      AppStrings.paywallBenefitCloud,
+      AppStrings.paywallBenefitDownloads,
+      AppStrings.paywallBenefitAiUses(FreeTier.proMonthlyAiActions),
+      AppStrings.paywallBenefitMatch,
     ]) {
       expect(find.text(benefit), findsOneWidget);
     }
@@ -87,6 +88,10 @@ void main() {
       expect(_text(package.priceLabel), findsOneWidget);
     }
     expect(find.text(AppStrings.paywallOneTimeTitle), findsOneWidget);
+    expect(
+      find.text(AppStrings.paywallNoSubscription.toUpperCase()),
+      findsOneWidget,
+    );
     // The yearly trial is shown on the yearly card.
     expect(find.text('7-DAY FREE TRIAL'), findsOneWidget);
     // No pre-selected plan: the button waits for a choice.
@@ -100,6 +105,21 @@ void main() {
     ]) {
       expect(find.text(link), findsOneWidget);
     }
+  });
+
+  testWidgets('promises only what Pro gives: no templates, sync or '
+      'cover-letter-only claims', (tester) async {
+    await _open(tester);
+
+    // Every Text on the screen, including rich text.
+    final shown = tester
+        .widgetList<RichText>(find.byType(RichText))
+        .map((text) => text.text.toPlainText().toLowerCase())
+        .join('\n');
+    for (final claim in ['template', 'sync', 'watermark', 'actions']) {
+      expect(shown, isNot(contains(claim)), reason: 'claims "$claim"');
+    }
+    expect(shown, contains('${FreeTier.proMonthlyAiActions} ai uses a month'));
   });
 
   testWidgets('choosing yearly shows the trial button and the auto-renew '
