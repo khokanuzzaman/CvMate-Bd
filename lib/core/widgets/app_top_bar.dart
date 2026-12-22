@@ -17,6 +17,7 @@ class AppTopBar extends StatelessWidget {
     this.stepLabel,
     this.trailingTooltip,
     this.extraActions = const [],
+    this.titleMaxLines = 1,
   });
 
   final String title;
@@ -31,6 +32,9 @@ class AppTopBar extends StatelessWidget {
   /// More icon buttons, placed before the trailing one.
   final List<AppTopBarAction> extraActions;
 
+  /// How many lines [title] may wrap to before it is cut off with "…".
+  final int titleMaxLines;
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -43,7 +47,7 @@ class AppTopBar extends StatelessWidget {
           child: Text(
             title,
             style: AppTextStyles.appBar,
-            maxLines: 1,
+            maxLines: titleMaxLines,
             overflow: TextOverflow.ellipsis,
           ),
         ),

@@ -64,6 +64,7 @@ class TailorPageScaffold extends StatelessWidget {
                       title: title,
                       onBack: onBack,
                       stepLabel: AppStrings.tailorStepPill(page.step),
+                      titleMaxLines: 2,
                     ),
                   ),
                   OverflowMenuButton(
