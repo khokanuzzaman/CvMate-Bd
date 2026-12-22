@@ -46,9 +46,10 @@ class FakeAiEntitlementController extends AiEntitlementController {
 
   /// A purchase sync reads the server like a refresh does.
   @override
-  Future<void> syncPurchase() async {
+  Future<bool> syncPurchase() async {
     syncCount++;
     await refresh();
+    return true;
   }
 
   @override

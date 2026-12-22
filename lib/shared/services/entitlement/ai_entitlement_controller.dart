@@ -34,26 +34,37 @@ final entitlementFirebaseReadyProvider = Provider<bool>(
   (ref) => Firebase.apps.isNotEmpty,
 );
 
+/// How long to wait before trying a failed purchase check again. After the
+/// last one the app waits for the next resume or start.
+final entitlementRetryDelaysProvider = Provider<List<Duration>>((ref) {
+  return const [
+    Duration(seconds: 30),
+    Duration(minutes: 2),
+    Duration(minutes: 10),
+  ];
+});
+
 /// The clock the start/sign-in purchase check is throttled by.
 final entitlementClockProvider = Provider<DateTime Function()>(
   (ref) => DateTime.now,
 );
 
-/// Minimum time between two start/sign-in purchase checks per account. The
-/// check asks the server to read the user's purchases from RevenueCat, so
-/// it should not run on every app open. Six hours is a few times a day at
-/// most: a plan granted outside the app (by us, or on another device when
+/// Minimum time between two successful start/sign-in/resume purchase checks
+/// per account; a failed check does not count. The check asks the server to
+/// read the user's purchases from RevenueCat, so it should not run on every
+/// app open. Six hours is a few times a day at most: a plan granted outside the app (by us, or on another device when
 /// the store webhook was missed) shows up on the next open of the day, and
 /// the cheap plain refresh still runs on every start and every return to
-/// the app. Restore stays as the manual way.
+/// the app. A purchase or restore always checks, whatever this says.
 const Duration kEntitlementCheckInterval = Duration(hours: 6);
 
-/// Refreshes the AI quota whenever the app comes back to the foreground.
-/// Watched once by the app root.
+/// Refreshes the plan and AI quota whenever the app comes back to the
+/// foreground ([AiEntitlementController.onAppResumed]). Watched once by the
+/// app root.
 final aiEntitlementResumeRefreshProvider = Provider<void>((ref) {
   final listener = AppLifecycleListener(
     onResume: () =>
-        unawaited(ref.read(aiEntitlementProvider.notifier).refresh()),
+        unawaited(ref.read(aiEntitlementProvider.notifier).onAppResumed()),
   );
   ref.onDispose(listener.dispose);
 });
@@ -61,8 +72,12 @@ final aiEntitlementResumeRefreshProvider = Provider<void>((ref) {
 class AiEntitlementController extends AsyncNotifier<AiEntitlement?> {
   String? _uid;
 
+  Timer? _retryTimer;
+  int _retries = 0;
+
   @override
   Future<AiEntitlement?> build() async {
+    ref.onDispose(_stopRetrying); // Signed out, or another user.
     if (!ref.watch(entitlementFirebaseReadyProvider)) {
       return null; // No Firebase (widget tests): nobody is signed in.
     }
@@ -101,27 +116,32 @@ class AiEntitlementController extends AsyncNotifier<AiEntitlement?> {
     }
   }
 
+  /// The app came back to the foreground: a purchase check when one is due
+  /// (which it is after a failed one), else a plain refresh.
+  Future<void> onAppResumed() {
+    _stopRetrying(); // Trying now; the waits start over if this fails.
+    return _openingCheck();
+  }
+
   bool _checking = false;
 
   /// Asks the server to read this user's purchases now, so Pro granted by
   /// the server or by RevenueCat shows without tapping Restore. Runs at most
-  /// once per [kEntitlementCheckInterval] per account (the last time is kept
-  /// next to the cached plan), and never twice at once. Returns whether a
-  /// check was due; the value is then already refreshed. A failed check
-  /// (offline, older server) falls back to a plain refresh and is tried
-  /// again next time.
+  /// once per [kEntitlementCheckInterval] per account (the last successful
+  /// time is kept next to the cached plan), and never twice at once. Returns
+  /// whether a check was due; the value is then already refreshed. A failed
+  /// check does not start the interval: see [_syncPurchases].
   Future<bool> syncIfDue() async {
     final uid = _uid;
     if (uid == null || _checking) {
       return false;
     }
-    final repository = ref.read(aiEntitlementRepositoryProvider);
     final now = ref.read(entitlementClockProvider)();
     _checking = true;
     try {
       DateTime? last;
       try {
-        last = await repository.lastChecked(uid);
+        last = await ref.read(aiEntitlementRepositoryProvider).lastChecked(uid);
       } catch (_) {
         last = null;
       }
@@ -131,19 +151,58 @@ class AiEntitlementController extends AsyncNotifier<AiEntitlement?> {
           return false;
         }
       }
-      try {
-        final fresh = await repository.sync(uid);
-        await repository.markChecked(uid, now);
-        if (ref.mounted && _uid == uid) {
-          state = AsyncData(fresh);
-        }
-      } catch (_) {
-        await refresh();
-      }
+      await _syncPurchases(uid);
       return true;
     } finally {
       _checking = false;
     }
+  }
+
+  /// One purchase check. Only when the server really read the purchases does
+  /// it count as done and start [kEntitlementCheckInterval]. Otherwise
+  /// (offline, server error, RevenueCat unreachable) it is tried again after
+  /// [entitlementRetryDelaysProvider], and on the next resume or start.
+  Future<bool> _syncPurchases(String uid) async {
+    final repository = ref.read(aiEntitlementRepositoryProvider);
+    final now = ref.read(entitlementClockProvider)();
+    var synced = false;
+    try {
+      final result = await repository.sync(uid);
+      synced = result.synced;
+      if (ref.mounted && _uid == uid) {
+        state = AsyncData(result.value);
+      }
+    } catch (_) {
+      await refresh();
+    }
+    if (synced) {
+      try {
+        await repository.markChecked(uid, now);
+      } catch (_) {
+        // Best-effort: without it the next start simply checks again.
+      }
+    }
+    if (ref.mounted && _uid == uid) {
+      synced ? _stopRetrying() : _retryLater();
+    }
+    return synced;
+  }
+
+  void _retryLater() {
+    final delays = ref.read(entitlementRetryDelaysProvider);
+    if (_retryTimer != null || _retries >= delays.length) {
+      return;
+    }
+    _retryTimer = Timer(delays[_retries++], () {
+      _retryTimer = null;
+      unawaited(syncIfDue());
+    });
+  }
+
+  void _stopRetrying() {
+    _retryTimer?.cancel();
+    _retryTimer = null;
+    _retries = 0;
   }
 
   /// Fetches the current value. Keeps the old one when the server is
@@ -165,20 +224,25 @@ class AiEntitlementController extends AsyncNotifier<AiEntitlement?> {
 
   /// Right after a purchase or restore: asks the server to sync the purchase
   /// from RevenueCat and shows the result, so Pro appears at once instead of
-  /// after the store webhook. Falls back to a plain [refresh] when the
-  /// server cannot (offline, or a server without purchase sync).
-  Future<void> syncPurchase() async {
+  /// after the store webhook. Ignores [kEntitlementCheckInterval], and
+  /// reopens it first, so a sync that fails here (or an app closed half-way)
+  /// is made up for by the retries and the next resume or start. Returns
+  /// whether the server read the purchases; when it could not, the value is a
+  /// plain [refresh].
+  Future<bool> syncPurchase() async {
     final uid = _uid;
     if (uid == null) {
-      return;
+      return false;
     }
+    await _reopenCheck(uid);
+    return _syncPurchases(uid);
+  }
+
+  Future<void> _reopenCheck(String uid) async {
     try {
-      final fresh = await ref.read(aiEntitlementRepositoryProvider).sync(uid);
-      if (ref.mounted && _uid == uid) {
-        state = AsyncData(fresh);
-      }
+      await ref.read(aiEntitlementRepositoryProvider).forgetChecked(uid);
     } catch (_) {
-      await refresh();
+      // Best-effort, like the cache.
     }
   }
 
@@ -192,11 +256,13 @@ class AiEntitlementController extends AsyncNotifier<AiEntitlement?> {
   }
 
   /// Refreshes until [done] holds for the server's value, waiting
-  /// [entitlementPollDelaysProvider] between tries. The first try is a
-  /// purchase sync ([syncPurchase]); later ones poll, for when the server
-  /// could not sync and the webhook has to arrive. Returns whether it did.
+  /// [entitlementPollDelaysProvider] between tries. Each try is a purchase
+  /// sync ([syncPurchase]) until the server has read the purchases once;
+  /// later ones poll, for when the store or the webhook is still behind.
+  /// Returns whether it did. When it did not, the purchase is still missing,
+  /// so the check stays due.
   Future<bool> refreshUntil(bool Function(AiEntitlement value) done) async {
-    var first = true;
+    var synced = false;
     for (final delay in ref.read(entitlementPollDelaysProvider)) {
       if (delay > Duration.zero) {
         await Future<void>.delayed(delay);
@@ -204,16 +270,20 @@ class AiEntitlementController extends AsyncNotifier<AiEntitlement?> {
       if (!ref.mounted) {
         return false;
       }
-      if (first) {
-        first = false;
-        await syncPurchase();
-      } else {
+      if (synced) {
         await refresh();
+      } else {
+        synced = await syncPurchase();
       }
       final value = state.asData?.value;
       if (value != null && done(value)) {
         return true;
       }
+    }
+    final uid = _uid;
+    if (uid != null && ref.mounted) {
+      await _reopenCheck(uid);
+      _retryLater();
     }
     return false;
   }

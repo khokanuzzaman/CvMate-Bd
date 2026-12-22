@@ -51,12 +51,13 @@ void main() {
       cache: cache,
     );
 
-    final value = await repository.sync('u1');
+    final (:value, :synced) = await repository.sync('u1');
 
     expect(server.requests.single.method, 'POST');
     expect(server.requests.single.path, AiEntitlementRepository.syncPath);
     expect(server.sentBodies.single, isEmpty);
     expect(value.isPro, isTrue);
+    expect(synced, isTrue);
     expect(cache.values['u1']?.isPro, isTrue);
   });
 
