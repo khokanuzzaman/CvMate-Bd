@@ -43,6 +43,10 @@ class AiEntitlementRepository {
   Future<void> markChecked(String uid, DateTime at) =>
       cache.writeCheckedAt(uid, at);
 
+  /// Makes the next start/resume check due, whenever the last one was.
+  Future<void> forgetChecked(String uid) =>
+      cache.writeCheckedAt(uid, DateTime.fromMillisecondsSinceEpoch(0));
+
   /// The current value from the server (also cached). Throws [AppException].
   Future<AiEntitlement> fetch(String uid) async {
     final entitlement = AiEntitlement.fromJson(
@@ -61,11 +65,13 @@ class AiEntitlementRepository {
   /// Purchase sync: asks the server to read this user's purchase from
   /// RevenueCat now (it grants Pro without waiting for the store webhook)
   /// and returns the resulting value (also cached). The app sends nothing
-  /// but its token. Throws [AppException], e.g. offline or an older server.
-  Future<AiEntitlement> sync(String uid) async {
-    final entitlement = AiEntitlement.fromJson(
-      await client.postJson(syncPath, const <String, dynamic>{}),
-    );
+  /// but its token. `synced` is false when the server answered without
+  /// reading the purchases (RevenueCat unreachable, or asked again within a
+  /// few seconds): the value is then only what it already had stored.
+  /// Throws [AppException], e.g. offline or an older server.
+  Future<({AiEntitlement value, bool synced})> sync(String uid) async {
+    final body = await client.postJson(syncPath, const <String, dynamic>{});
+    final entitlement = AiEntitlement.fromJson(body);
     if (entitlement == null) {
       throw const AppException(
         AiFailureMessages.generic,
@@ -73,7 +79,7 @@ class AiEntitlementRepository {
       );
     }
     await cache.write(uid, entitlement);
-    return entitlement;
+    return (value: entitlement, synced: body['synced'] == true);
   }
 
   /// Binds one purchased export unlock to [cvId] on the server (idempotent
