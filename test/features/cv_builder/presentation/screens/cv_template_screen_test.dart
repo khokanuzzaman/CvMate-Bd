@@ -97,4 +97,15 @@ void main() {
       CvTemplate.classic,
     );
   });
+
+  testWidgets('a design name gets the full card width, not a shared line', (
+    tester,
+  ) async {
+    await openPicker(tester, FakeCvRepository([_profile(CvTemplate.modern)]));
+
+    // Regression: the "Simple" badge beside the name cut "Professional" off.
+    final name = tester.getRect(find.text(CvTemplate.professional.label));
+    final badge = tester.getRect(find.text(AppStrings.templateAtsBadge).at(3));
+    expect(badge.top, greaterThanOrEqualTo(name.bottom));
+  });
 }

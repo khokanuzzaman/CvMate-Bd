@@ -155,23 +155,20 @@ class _TemplateCard extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: AppSpacing.s12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            template.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.itemTitle.copyWith(
-                              color: selected
-                                  ? AppColors.primary
-                                  : AppColors.ink,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.s6),
-                        const _AtsBadge(),
-                      ],
+                    // The badge sits under the name, not beside it: next to it,
+                    // "Professional" was cut off on phone widths.
+                    Text(
+                      template.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.itemTitle.copyWith(
+                        color: selected ? AppColors.primary : AppColors.ink,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.s6),
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: _AtsBadge(),
                     ),
                   ],
                 ),
