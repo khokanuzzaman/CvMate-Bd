@@ -745,7 +745,7 @@ abstract final class AppStrings {
   static const String tailorBulletWas = 'Your original line';
   static const String tailorBulletNow = 'New line';
   static const String tailorCoverLetter = 'Cover letter';
-  static const String tailorSaveExport = 'Save & download PDF';
+  static const String tailorSaveExport = 'Save & download';
   static const String tailorSavesAsCopy =
       'Saves a new copy made for this job. Your original CV stays '
       'untouched.';

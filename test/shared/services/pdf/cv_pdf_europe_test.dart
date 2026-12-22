@@ -98,6 +98,22 @@ void main() {
     expect(text, contains('C1 - Advanced'));
   });
 
+  // Regression: Europe printed "native - Mother tongue".
+  for (final template in CvTemplate.values) {
+    test('${template.name}: a native language prints its level once', () async {
+      final text = await pdfText(
+        designCv(template: template).copyWith(
+          languages: const [
+            LanguageInfo(id: 'a', name: 'Bangla', proficiency: 'native'),
+          ],
+        ),
+      );
+
+      expect('native'.allMatches(text.toLowerCase()), hasLength(1));
+      expect(text.toLowerCase(), isNot(contains('mother tongue')));
+    });
+  }
+
   test('a long CV still comes out as two pages or fewer', () async {
     final long = _europeCv().copyWith(
       experiences: [
