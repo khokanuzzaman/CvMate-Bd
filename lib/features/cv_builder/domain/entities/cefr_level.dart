@@ -46,11 +46,12 @@ enum CefrLevel {
   }
 
   /// The description printed after [proficiency] in the Europe design
-  /// ("Advanced" for "C1"), or '' when it is not a CEFR level.
+  /// ("Advanced" for "C1"), or '' when it is not a CEFR code. [native] has
+  /// none: "Native - Mother tongue" would say the same thing twice.
   static String describe(String proficiency) {
     final value = proficiency.trim().toLowerCase();
     for (final level in values) {
-      if (level.code.toLowerCase() == value) {
+      if (level != native && level.code.toLowerCase() == value) {
         return level.description;
       }
     }

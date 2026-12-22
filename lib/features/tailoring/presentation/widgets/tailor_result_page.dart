@@ -92,6 +92,10 @@ class TailorResultPage extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             AdaptiveButtonRow(
+              labels: (
+                secondary: AppStrings.tailorCoverLetter,
+                primary: AppStrings.tailorSaveExport,
+              ),
               secondary: SecondaryButton(
                 label: AppStrings.tailorCoverLetter,
                 leadingIcon: Icons.mail_outline_rounded,

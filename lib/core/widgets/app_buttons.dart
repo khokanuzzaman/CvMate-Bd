@@ -4,6 +4,30 @@ import 'package:careermatebd/core/theme/app_spacing.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Whether [label] fits on one line in a primary or secondary button [width]
+/// wide with one icon, at the current text size (else it would end in "…").
+bool buttonLabelFits(
+  BuildContext context,
+  String label, {
+  required double width,
+}) {
+  final painter = TextPainter(
+    text: TextSpan(
+      text: label,
+      // As the button's own Text resolves it (letter spacing, bold text).
+      style: DefaultTextStyle.of(context).style.merge(AppTextStyles.button),
+    ),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+    maxLines: 1,
+  )..layout();
+  final labelWidth = painter.width;
+  painter.dispose();
+  return labelWidth + _iconSize + AppSpacing.s8 + 2 * AppSpacing.s16 <= width;
+}
+
+const double _iconSize = 18;
+
 /// Primary action — filled `primary`, white 700 @15, radius 15, optional
 /// trailing arrow. (DESIGN_TOKENS.md → PrimaryButton)
 class PrimaryButton extends StatelessWidget {
@@ -193,7 +217,7 @@ Widget _buttonContent({
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
       if (leadingIcon != null) ...[
-        Icon(leadingIcon, size: 18, color: foreground),
+        Icon(leadingIcon, size: _iconSize, color: foreground),
         const SizedBox(width: AppSpacing.s8),
       ],
       Flexible(
@@ -206,7 +230,7 @@ Widget _buttonContent({
       ),
       if (trailingIcon != null) ...[
         const SizedBox(width: AppSpacing.s8),
-        Icon(trailingIcon, size: 18, color: foreground),
+        Icon(trailingIcon, size: _iconSize, color: foreground),
       ],
     ],
   );
