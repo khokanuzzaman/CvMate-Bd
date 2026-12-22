@@ -184,6 +184,42 @@ Future<File> saveScreenshot(
   return file!;
 }
 
+/// The distinct colours drawn at [x] from [top] to [bottom] (logical pixels
+/// inside the boundary), e.g. to check that a background is one flat colour.
+Future<Set<Color>> pixelColumn(
+  WidgetTester tester,
+  GlobalKey boundaryKey, {
+  required double x,
+  required double top,
+  required double bottom,
+}) async {
+  final boundary =
+      boundaryKey.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final colors = await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: screenshotScale);
+    final data = (await image.toByteData())!;
+    final width = image.width;
+    image.dispose();
+    final column = (x * screenshotScale).round();
+    return {
+      for (
+        var row = (top * screenshotScale).round();
+        row < (bottom * screenshotScale).round();
+        row++
+      )
+        _rgba(data, (row * width + column) * 4),
+    };
+  });
+  return colors!;
+}
+
+Color _rgba(ByteData data, int offset) => Color.fromARGB(
+  data.getUint8(offset + 3),
+  data.getUint8(offset),
+  data.getUint8(offset + 1),
+  data.getUint8(offset + 2),
+);
+
 /// Width and height read from a PNG's IHDR header.
 ({int width, int height}) pngSize(File file) {
   final bytes = file.readAsBytesSync();

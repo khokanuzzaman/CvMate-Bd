@@ -1,6 +1,7 @@
 // Renders the key screens at 390×844 with the real brand fonts and writes PNGs
 // to build/screenshots/ (gitignored) for visual review against docs/design/.
 // It also guards against layout errors: any overflow or exception fails it.
+import 'package:careermatebd/core/theme/app_colors.dart';
 import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/features/ats_checker/presentation/screens/ats_checker_screen.dart';
@@ -15,6 +16,7 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_bui
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_flow.dart';
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_builder_screen.dart';
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_preview_screen.dart';
+import 'package:careermatebd/features/cv_builder/presentation/screens/cv_style_screen.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_rasterizer.dart';
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_template_screen.dart';
 import 'package:careermatebd/features/cover_letter/data/repositories/cover_letter_repository_impl.dart';
@@ -339,6 +341,45 @@ void main() {
       });
       await tester.pumpAndSettle();
       await expectCaptured(tester, key, '15_template_picker');
+    });
+
+    testWidgets('CV style: the selected card is plain behind its text', (
+      tester,
+    ) async {
+      useScreenshotSurface(tester);
+      final container = await _containerWith(designCv());
+      final key = GlobalKey();
+
+      await pumpScreenshotScreen(
+        tester,
+        key,
+        const CvStyleScreen(),
+        container: container,
+      );
+      await tester.tap(find.text(AppStrings.styleInternational));
+      await tester.pumpAndSettle();
+      await expectCaptured(tester, key, '15b_cv_style');
+
+      // The empty strip between the icon and the text, top to bottom.
+      final card = tester.getRect(
+        find
+            .ancestor(
+              of: find.text(AppStrings.styleInternational),
+              matching: find.byType(InkWell),
+            )
+            .first,
+      );
+      final icon = tester.getRect(find.byIcon(Icons.public_rounded));
+      final text = tester.getRect(find.text(AppStrings.styleInternational));
+      final colors = await pixelColumn(
+        tester,
+        key,
+        x: text.left - 4,
+        top: card.top + 4,
+        bottom: card.bottom - 4,
+      );
+      expect(icon.right, lessThan(text.left - 4));
+      expect(colors, {AppColors.surface});
     });
   });
   group('tailoring, cover letter, paywall', () {
