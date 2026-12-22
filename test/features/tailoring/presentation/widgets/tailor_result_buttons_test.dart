@@ -12,14 +12,15 @@ import '../../../../helpers/fake_cv_repository.dart';
 import '../../../../helpers/screenshot_harness.dart';
 
 /// Regression: the result page's main button read "Save & downloa…" on an
-/// iPhone 17 Pro Max. Uses the real fonts, as label widths are the point.
+/// iPhone 17 Pro Max, and its title "Your CV for t…" on narrower phones. Uses
+/// the real fonts, as text widths are the point.
 void main() {
   setUpAll(loadTestFonts);
 
   for (final width in [360.0, 390.0, 440.0]) {
     for (final scale in [1.0, 1.3, 1.5]) {
-      testWidgets('result buttons show their full labels at ${width}px, '
-          '${scale}x text', (tester) async {
+      testWidgets('result title and buttons show their full text at '
+          '${width}px, ${scale}x text', (tester) async {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         final app = await pumpCoreFlow(
@@ -39,6 +40,12 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text(AppStrings.tailorTailorMyCv));
         await tester.pumpAndSettle();
+
+        // The title may wrap, but never end in "…".
+        final title = tester.renderObject<RenderParagraph>(
+          find.text(AppStrings.tailorResultTitle),
+        );
+        expect(title.didExceedMaxLines, isFalse, reason: 'title is cut off');
 
         for (final label in [
           AppStrings.tailorSaveExport,

@@ -715,7 +715,7 @@ abstract final class AppStrings {
 
   // Tailor 3 — result
   static const String tailorEnglishOutputNote = 'This CV is in English';
-  static const String tailorResultTitle = 'Your CV for this job';
+  static const String tailorResultTitle = 'CV for this job';
   static const String jobMatchLabel = 'Job match';
   static String jobMatchChange(int before, int after) =>
       'Job match $before% → $after%';
