@@ -35,17 +35,36 @@ class _Cache implements AiEntitlementCache {
   }
 }
 
-const _free = {'plan': 'free', 'actionsLeft': 5};
-const _pro = {'plan': 'pro', 'proExpiresAt': 1795000000000, 'actionsLeft': 100};
+// `synced` is true only when the server really read the user's purchases.
+const _free = {'plan': 'free', 'actionsLeft': 5, 'synced': true};
+const _pro = {
+  'plan': 'pro',
+  'proExpiresAt': 1795000000000,
+  'actionsLeft': 100,
+  'synced': true,
+};
+
+/// What the server answers (with a 200) when it could not reach RevenueCat.
+const _notSynced = {'plan': 'free', 'actionsLeft': 5, 'synced': false};
 
 /// One "app run": its own container over a shared server, cache and clock,
 /// like closing and reopening the app.
 class _Run {
-  _Run(this.server, this.cache, this.auth, this.clock) {
+  _Run(
+    this.server,
+    this.cache,
+    this.auth,
+    this.clock, {
+    List<Duration> retryDelays = const [],
+  }) {
     container = ProviderContainer(
       overrides: <Override>[
         entitlementFirebaseReadyProvider.overrideWithValue(true),
         entitlementClockProvider.overrideWithValue(() => clock.value),
+        entitlementRetryDelaysProvider.overrideWithValue(retryDelays),
+        entitlementPollDelaysProvider.overrideWithValue(
+          List.filled(3, Duration.zero),
+        ),
         authRepositoryProvider.overrideWithValue(auth),
         aiEntitlementRepositoryProvider.overrideWithValue(
           AiEntitlementRepository(
@@ -151,5 +170,106 @@ void main() {
     addTearDown(later.container.dispose);
     await later.settle();
     expect(later.syncCalls, 2, reason: 'a second check once 6 h passed');
+  });
+
+  test('a check the server could not do does not start the 6-hour window: the '
+      'next app start checks again', () async {
+    var revenueCatDown = true;
+    var granted = false;
+    server = FakeAiServer.handler((request) {
+      if (request.path == AiEntitlementRepository.syncPath) {
+        if (revenueCatDown) {
+          return const FakeAiReply(200, _notSynced);
+        }
+        granted = true;
+      }
+      return FakeAiReply(200, granted ? _pro : _free);
+    });
+    await auth.signInWithEmailAndPassword(
+      email: 'a@b.co',
+      password: 'secret12',
+    );
+
+    final failed = _Run(server, cache, auth, clock);
+    await failed.settle();
+    failed.container.dispose();
+    expect(failed.syncCalls, 1);
+
+    revenueCatDown = false;
+    clock.value = clock.value.add(const Duration(hours: 1));
+    final next = _Run(server, cache, auth, clock);
+    addTearDown(next.container.dispose);
+    await next.settle();
+
+    expect(next.syncCalls, 2);
+    expect(next.isPro, isTrue);
+  });
+
+  test(
+    'a failed check is retried with growing waits, then on app resume',
+    () async {
+      var serverDown = true;
+      server = FakeAiServer.handler((request) {
+        if (request.path != AiEntitlementRepository.syncPath) {
+          return const FakeAiReply(200, _free);
+        }
+        return serverDown
+            ? const FakeAiReply(200, _notSynced)
+            : const FakeAiReply(200, _pro);
+      });
+      await auth.signInWithEmailAndPassword(
+        email: 'a@b.co',
+        password: 'secret12',
+      );
+      final run = _Run(
+        server,
+        cache,
+        auth,
+        clock,
+        retryDelays: List.filled(3, const Duration(milliseconds: 5)),
+      );
+      addTearDown(run.container.dispose);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+
+      expect(run.syncCalls, 4, reason: 'the check and its three retries');
+      expect(cache.checked, isEmpty);
+
+      serverDown = false;
+      final notifier = run.container.read(aiEntitlementProvider.notifier);
+      await notifier.onAppResumed();
+      expect(run.syncCalls, 5);
+      expect(run.isPro, isTrue);
+
+      await notifier.onAppResumed();
+      expect(run.syncCalls, 5, reason: 'done: the 6-hour window is running');
+    },
+  );
+
+  test('a purchase syncs inside the 6-hour window, and again while the server '
+      'could not read the purchase', () async {
+    final syncReplies = [_free, _notSynced, _pro];
+    server = FakeAiServer.handler(
+      (request) => FakeAiReply(
+        200,
+        request.path == AiEntitlementRepository.syncPath
+            ? syncReplies.removeAt(0)
+            : _free,
+      ),
+    );
+    await auth.signInWithEmailAndPassword(
+      email: 'a@b.co',
+      password: 'secret12',
+    );
+    final run = _Run(server, cache, auth, clock);
+    addTearDown(run.container.dispose);
+    await run.settle();
+    expect(run.syncCalls, 1, reason: 'the window has just started');
+
+    final active = await run.container
+        .read(aiEntitlementProvider.notifier)
+        .refreshUntil((value) => value.isPro);
+
+    expect(active, isTrue);
+    expect(run.syncCalls, 3);
   });
 }
