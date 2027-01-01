@@ -187,6 +187,8 @@ class _StyleCard extends StatelessWidget {
           child: Ink(
             padding: const EdgeInsets.all(AppSpacing.s16),
             decoration: BoxDecoration(
+              // Covers the shadow, which is also drawn under the card.
+              color: AppColors.surface,
               borderRadius: AppRadii.cardRadius,
               border: Border.all(
                 color: selected ? AppColors.primary : AppColors.line,
