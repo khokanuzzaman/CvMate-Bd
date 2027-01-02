@@ -16,17 +16,27 @@ class StudioGroup extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: AppSpacing.s20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(
-              left: AppSpacing.s4,
-              bottom: AppSpacing.s8,
-            ),
-            child: SectionLabel(title),
-          ),
-          child,
-        ],
+        children: [StudioGroupTitle(title), child],
       ),
+    );
+  }
+}
+
+/// The label over a group, on its own: for a group whose content is a list
+/// that scrolls with the page.
+class StudioGroupTitle extends StatelessWidget {
+  const StudioGroupTitle(this.title, {super.key});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(
+        left: AppSpacing.s4,
+        bottom: AppSpacing.s8,
+      ),
+      child: SectionLabel(title),
     );
   }
 }

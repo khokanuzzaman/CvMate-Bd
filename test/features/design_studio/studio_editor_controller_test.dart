@@ -42,7 +42,9 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    await container.read(cvBuilderControllerProvider.notifier).loadDraft('cv-1');
+    await container
+        .read(cvBuilderControllerProvider.notifier)
+        .loadDraft('cv-1');
     screen = container.listen(studioEditorControllerProvider, (_, _) {});
     await container.read(studioEditorControllerProvider.future);
     return container.read(studioEditorControllerProvider.notifier);
@@ -51,15 +53,18 @@ void main() {
   StudioEditorState state() =>
       container.read(studioEditorControllerProvider).requireValue;
 
-  test('a CV with no design starts with one column and saves nothing', () async {
-    await open();
+  test(
+    'a CV with no design starts with one column and saves nothing',
+    () async {
+      await open();
 
-    expect(state().layout, CvLayout.fromTemplate(CvTemplate.classic));
-    expect(state().layout.columns, StudioColumns.single);
-    expect(state().hasLayout, isFalse);
-    expect(state().canUndo, isFalse);
-    expect(layouts.store, isEmpty);
-  });
+      expect(state().layout, CvLayout.fromTemplate(CvTemplate.classic));
+      expect(state().layout.columns, StudioColumns.single);
+      expect(state().hasLayout, isFalse);
+      expect(state().canUndo, isFalse);
+      expect(layouts.store, isEmpty);
+    },
+  );
 
   test('a change is saved, and undoing back to the start of a CV that had '
       'no design removes it again', () async {
@@ -195,11 +200,49 @@ void main() {
     await editor.setAccent(0x0F766E);
     await editor.setHeading(StudioHeading.plain);
 
-    screen.close(); // the editor screen closes
+    final told = <CvLayout?>[];
+    container.listen(cvLayoutProvider('cv-1'), (_, next) {
+      if (next.hasValue && !next.isLoading) {
+        told.add(next.value);
+      }
+    });
+    await container.read(cvLayoutProvider('cv-1').future);
+    told.clear();
+
+    await editor.setDensity(StudioDensity.roomy);
+    screen.close(); // the editor screen closes before the pause is over
     await Future<void>.delayed(
       StudioEditorController.previewPause + const Duration(milliseconds: 100),
     );
 
+    // The preview was still told about the last change...
+    expect(told.single?.density, StudioDensity.roomy);
+    // ...and only then was the editor let go.
     expect(container.exists(studioEditorControllerProvider), isFalse);
+  });
+
+  test('trying a side column and going back to one column keeps the order '
+      'of the sections', () async {
+    final editor = await open();
+    final before = editor.mainIds;
+
+    await editor.setColumns(StudioColumns.sidebarLeft);
+    await editor.setColumns(StudioColumns.single);
+
+    expect(editor.mainIds, before);
+    expect(editor.sideIds, isEmpty);
+  });
+
+  test('a change that cannot be saved is taken back, not shown as '
+      'saved', () async {
+    final editor = await open(_saved);
+    layouts.failWrites = true;
+
+    await editor.setAccent(0x0F766E);
+
+    expect(state().layout, _saved);
+    expect(state().canUndo, isFalse);
+    expect(state().saveFailed, isTrue);
+    expect(layouts.store['cv-1'], _saved);
   });
 }

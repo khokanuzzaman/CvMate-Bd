@@ -91,7 +91,7 @@ class _StartFromRow extends StatelessWidget {
 
   final ValueChanged<CvTemplate> onPick;
 
-  static const double _cardWidth = 92;
+  static const double _cardWidth = 104;
   static const double _pictureHeight = 64;
 
   @override
@@ -128,14 +128,17 @@ class _StartFromRow extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: AppSpacing.s6),
-                        Text(
-                          template.label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: AppTextStyles.bodySm.copyWith(
-                            color: AppColors.ink,
-                            fontWeight: FontWeight.w600,
+                        // Scaled down rather than cut off, so the longest
+                        // name ("Professional") is whole at any text size.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            template.label,
+                            maxLines: 1,
+                            style: AppTextStyles.bodySm.copyWith(
+                              color: AppColors.ink,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],

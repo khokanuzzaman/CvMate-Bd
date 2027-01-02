@@ -137,6 +137,34 @@ void main() {
     expect(layouts.store[saved!.id], layout);
   });
 
+  test('a tailored copy is saved even when its design cannot be '
+      'copied', () async {
+    final layouts = MemoryCvLayoutRepository()..failWrites = true;
+    final container = ProviderContainer(
+      overrides: [
+        cvRepositoryProvider.overrideWithValue(
+          _FakeCvRepository([_sampleCv()]),
+        ),
+        cvLayoutRepositoryProvider.overrideWithValue(layouts),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final controller = container.read(tailoringControllerProvider.notifier);
+    await controller.initialize();
+    controller.updateJobPost(
+      jobPostText: _jobPost,
+      jobTitle: 'Flutter Developer',
+      company: 'Acme Ltd',
+    );
+    await controller.analyze();
+    await controller.tailor();
+    final saved = await controller.saveAsTailoredCopy();
+
+    expect(saved, isNotNull);
+    expect(container.read(tailoringControllerProvider).savedCvId, saved!.id);
+  });
+
   test('tailor() surfaces a Failure when the AI service fails', () async {
     final repository = _FakeCvRepository([_sampleCv()]);
     final container = ProviderContainer(

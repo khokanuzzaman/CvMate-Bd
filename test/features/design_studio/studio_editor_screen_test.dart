@@ -57,6 +57,10 @@ const _sideColumn = CvLayout(
 
 const _pause = Duration(milliseconds: 350);
 
+/// A screen tall enough to build every row of the Layout tab at once: its
+/// lists build only the rows on screen.
+const _tall = Size(390, 2400);
+
 void main() {
   late MemoryCvLayoutRepository layouts;
 
@@ -79,7 +83,9 @@ void main() {
       ],
     );
     addTearDown(container.dispose);
-    await container.read(cvBuilderControllerProvider.notifier).loadDraft('cv-1');
+    await container
+        .read(cvBuilderControllerProvider.notifier)
+        .loadDraft('cv-1');
 
     final router = GoRouter(
       initialLocation: '/editor',
@@ -192,7 +198,7 @@ void main() {
 
   testWidgets('lists the shown sections by column, not the hidden ones, and '
       'moves a short section across', (tester) async {
-    await openEditor(tester, saved: _sideColumn);
+    await openEditor(tester, saved: _sideColumn, size: _tall);
     await openLayoutTab(tester);
 
     expect(find.text(AppStrings.previewSkills), findsOneWidget);
@@ -200,9 +206,7 @@ void main() {
     expect(find.text(AppStrings.previewTraining), findsNothing);
     // Experience stays in the main column: it has no button to move it.
     expect(
-      find.byTooltip(
-        AppStrings.studioMoveToSide(AppStrings.previewExperience),
-      ),
+      find.byTooltip(AppStrings.studioMoveToSide(AppStrings.previewExperience)),
       findsNothing,
     );
 
@@ -215,7 +219,7 @@ void main() {
 
   testWidgets('uses the app\'s plain words: no "template", "sidebar", '
       '"density" or "ATS" anywhere', (tester) async {
-    await openEditor(tester, saved: _sideColumn);
+    await openEditor(tester, saved: _sideColumn, size: _tall);
 
     Iterable<String> words() => tester
         .widgetList<Text>(find.byType(Text, skipOffstage: false))
@@ -260,9 +264,45 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('dragging a section to the edge scrolls the choices, so it '
+      'can be moved any distance in one go', (tester) async {
+    await openEditor(tester, saved: _sideColumn, size: const Size(320, 568));
+    await openLayoutTab(tester);
+    final scrollable = find
+        .descendant(
+          of: find.byKey(StudioEditorScreen.controlsKey),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    // The first section of the main column.
+    final handle = find.descendant(
+      of: find.byKey(const ValueKey('summary')),
+      matching: find.byIcon(Icons.drag_indicator_rounded),
+    );
+    await tester.scrollUntilVisible(handle, 100, scrollable: scrollable);
+    await tester.pumpAndSettle();
+    final position = tester.state<ScrollableState>(scrollable).position;
+    final before = position.pixels;
+    expect(position.maxScrollExtent, greaterThan(before + 100));
+
+    final panel = tester.getRect(find.byKey(StudioEditorScreen.controlsKey));
+    final drag = await tester.startGesture(tester.getCenter(handle));
+    await tester.pump(const Duration(milliseconds: 100));
+    await drag.moveTo(Offset(panel.center.dx, panel.bottom - 4));
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final after = position.pixels;
+    await drag.up();
+    await tester.pump(_pause);
+    await tester.pumpAndSettle();
+
+    expect(after, greaterThan(before + 50));
+  });
+
   testWidgets('"Remove my design" asks first, then goes back to the '
       'standard design', (tester) async {
-    await openEditor(tester, saved: _sideColumn);
+    await openEditor(tester, saved: _sideColumn, size: _tall);
     await openLayoutTab(tester);
 
     await tapAndWait(tester, find.text(AppStrings.studioRemove));

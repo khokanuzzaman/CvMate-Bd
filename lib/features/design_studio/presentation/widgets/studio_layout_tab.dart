@@ -13,10 +13,14 @@ import 'package:careermatebd/features/design_studio/presentation/controllers/stu
 import 'package:careermatebd/features/design_studio/presentation/utils/studio_labels.dart';
 import 'package:careermatebd/features/design_studio/presentation/widgets/studio_group.dart';
 import 'package:careermatebd/features/profile/presentation/widgets/settings_group.dart';
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The "Layout" tab: one column or a side column, which section goes where
 /// and in what order, how the skills are shown, and "Remove my design".
+///
+/// A sliver, so the section lists scroll with the panel they sit in: a
+/// section dragged to the panel's edge scrolls it.
 class StudioLayoutTab extends StatelessWidget {
   const StudioLayoutTab({
     super.key,
@@ -35,91 +39,107 @@ class StudioLayoutTab extends StatelessWidget {
   final StudioEditorController editor;
   final VoidCallback onRemove;
 
+  static const Widget _afterList = SliverToBoxAdapter(
+    child: SizedBox(height: AppSpacing.s20),
+  );
+
   @override
   Widget build(BuildContext context) {
     final placement = layout.place(cv.visibleSections);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        StudioGroup(
-          title: AppStrings.studioColumns,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SettingsGroup(
-                children: [
-                  for (final columns in StudioColumns.values)
-                    Semantics(
-                      selected: columns == layout.columns,
-                      child: SettingsRow(
-                        label: columns.label,
-                        subtitle: columns == StudioColumns.single
-                            ? AppStrings.studioOneColumnHint
-                            : null,
-                        trailing: columns == layout.columns
-                            ? const Icon(
-                                Icons.check_rounded,
-                                size: 20,
-                                color: AppColors.primary,
-                              )
-                            : null,
-                        onTap: () => editor.setColumns(columns),
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: StudioGroup(
+            title: AppStrings.studioColumns,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SettingsGroup(
+                  children: [
+                    for (final columns in StudioColumns.values)
+                      Semantics(
+                        selected: columns == layout.columns,
+                        child: SettingsRow(
+                          label: columns.label,
+                          subtitle: columns == StudioColumns.single
+                              ? AppStrings.studioOneColumnHint
+                              : null,
+                          trailing: columns == layout.columns
+                              ? const Icon(
+                                  Icons.check_rounded,
+                                  size: 20,
+                                  color: AppColors.primary,
+                                )
+                              : null,
+                          onTap: () => editor.setColumns(columns),
+                        ),
                       ),
-                    ),
+                  ],
+                ),
+                if (layout.hasSidebar) ...[
+                  const SizedBox(height: AppSpacing.s10),
+                  const _SideColumnNote(),
                 ],
-              ),
-              if (layout.hasSidebar) ...[
-                const SizedBox(height: AppSpacing.s10),
-                const _SideColumnNote(),
               ],
-            ],
+            ),
           ),
         ),
-        if (layout.hasSidebar)
-          StudioGroup(
-            title: AppStrings.studioSideColumn,
-            child: placement.sidebar.isEmpty
-                ? Text(
-                    AppStrings.studioSideColumnEmpty,
-                    style: AppTextStyles.bodySm,
-                  )
-                : _SectionList(
-                    sections: placement.sidebar,
-                    inSideColumn: true,
-                    canMoveAcross: (_) => true,
-                    editor: editor,
-                  ),
+        if (layout.hasSidebar) ...[
+          const SliverToBoxAdapter(
+            child: StudioGroupTitle(AppStrings.studioSideColumn),
           ),
-        StudioGroup(
-          title: layout.hasSidebar
-              ? AppStrings.studioMainColumn
-              : AppStrings.studioSectionOrder,
-          child: _SectionList(
-            sections: placement.main,
-            inSideColumn: false,
-            canMoveAcross: (section) =>
-                layout.hasSidebar &&
-                CvLayout.sidebarKinds.contains(section.kind),
-            editor: editor,
+          if (placement.sidebar.isEmpty)
+            SliverToBoxAdapter(
+              child: Text(
+                AppStrings.studioSideColumnEmpty,
+                style: AppTextStyles.bodySm,
+              ),
+            )
+          else
+            _SectionList(
+              sections: placement.sidebar,
+              inSideColumn: true,
+              canMoveAcross: (_) => true,
+              editor: editor,
+            ),
+          _afterList,
+        ],
+        SliverToBoxAdapter(
+          child: StudioGroupTitle(
+            layout.hasSidebar
+                ? AppStrings.studioMainColumn
+                : AppStrings.studioSectionOrder,
           ),
         ),
-        StudioGroup(
-          title: AppStrings.studioSkillsStyle,
-          child: SegmentedToggle<StudioSkills>(
-            options: [
-              for (final value in StudioSkills.values)
-                SegmentedOption(value: value, label: value.label),
-            ],
-            value: layout.skills,
-            onChanged: editor.setSkills,
+        _SectionList(
+          sections: placement.main,
+          inSideColumn: false,
+          canMoveAcross: (section) =>
+              layout.hasSidebar && CvLayout.sidebarKinds.contains(section.kind),
+          editor: editor,
+        ),
+        _afterList,
+        SliverToBoxAdapter(
+          child: StudioGroup(
+            title: AppStrings.studioSkillsStyle,
+            child: SegmentedToggle<StudioSkills>(
+              options: [
+                for (final value in StudioSkills.values)
+                  SegmentedOption(value: value, label: value.label),
+              ],
+              value: layout.skills,
+              onChanged: editor.setSkills,
+            ),
           ),
         ),
         if (hasLayout)
-          SecondaryButton(
-            label: AppStrings.studioRemove,
-            leadingIcon: Icons.delete_outline_rounded,
-            outlineColor: AppColors.lineStrong,
-            onPressed: onRemove,
+          SliverToBoxAdapter(
+            child: SecondaryButton(
+              label: AppStrings.studioRemove,
+              leadingIcon: Icons.delete_outline_rounded,
+              outlineColor: AppColors.lineStrong,
+              onPressed: onRemove,
+            ),
           ),
       ],
     );
@@ -176,38 +196,51 @@ class _SectionList extends StatelessWidget {
   final bool Function(CvSection section) canMoveAcross;
   final StudioEditorController editor;
 
+  void _move(int from, int to) =>
+      editor.reorder(inSideColumn: inSideColumn, from: from, to: to);
+
   @override
   Widget build(BuildContext context) {
-    return ReorderableListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      buildDefaultDragHandles: false,
+    final labels = WidgetsLocalizations.of(context);
+    return SliverReorderableList(
       itemCount: sections.length,
       // See cv_sections_screen.dart: `onReorder` reports the index before
       // the moved item is removed, the controller wants the final one.
       // ignore: deprecated_member_use
-      onReorder: (oldIndex, newIndex) => editor.reorder(
-        inSideColumn: inSideColumn,
-        from: oldIndex,
-        to: newIndex > oldIndex ? newIndex - 1 : newIndex,
-      ),
+      onReorder: (oldIndex, newIndex) =>
+          _move(oldIndex, newIndex > oldIndex ? newIndex - 1 : newIndex),
+      // The row being dragged sits over the page, outside the screen's own
+      // Material, and its move button needs one.
+      proxyDecorator: (child, index, animation) =>
+          Material(type: MaterialType.transparency, child: child),
       itemBuilder: (context, index) {
         final section = sections[index];
         final title = section.titleOr(defaultSectionTitle(section.kind));
-        return Padding(
+        return Semantics(
           key: ValueKey(section.config.id),
-          padding: const EdgeInsets.only(bottom: AppSpacing.s8),
-          child: _SectionRow(
-            index: index,
-            title: title,
-            moveTooltip: !canMoveAcross(section)
-                ? null
-                : inSideColumn
-                ? AppStrings.studioMoveToMain(title)
-                : AppStrings.studioMoveToSide(title),
-            onMove: () => editor.moveSection(
-              section.config.id,
-              toSideColumn: !inSideColumn,
+          // For people who cannot drag: move one place up or down.
+          customSemanticsActions: {
+            if (index > 0)
+              CustomSemanticsAction(label: labels.reorderItemUp): () =>
+                  _move(index, index - 1),
+            if (index < sections.length - 1)
+              CustomSemanticsAction(label: labels.reorderItemDown): () =>
+                  _move(index, index + 1),
+          },
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+            child: _SectionRow(
+              index: index,
+              title: title,
+              moveTooltip: !canMoveAcross(section)
+                  ? null
+                  : inSideColumn
+                  ? AppStrings.studioMoveToMain(title)
+                  : AppStrings.studioMoveToSide(title),
+              onMove: () => editor.moveSection(
+                section.config.id,
+                toSideColumn: !inSideColumn,
+              ),
             ),
           ),
         );

@@ -8,10 +8,18 @@ import 'package:material_ui/material_ui.dart';
 
 /// The overall score: ring plus a one-line verdict ("Good, with 3 fixes").
 class AtsScoreCard extends StatelessWidget {
-  const AtsScoreCard({super.key, required this.score, required this.fixes});
+  const AtsScoreCard({
+    super.key,
+    required this.score,
+    required this.fixes,
+    this.body,
+  });
 
   final int score;
   final int fixes;
+
+  /// Shown in place of the score's own line when given.
+  final String? body;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +43,7 @@ class AtsScoreCard extends StatelessWidget {
                 Text(band.headline(fixes), style: AppTextStyles.title),
                 const SizedBox(height: AppSpacing.s6),
                 Text(
-                  band.body,
+                  body ?? band.body,
                   style: AppTextStyles.bodySm.copyWith(color: AppColors.muted),
                 ),
               ],

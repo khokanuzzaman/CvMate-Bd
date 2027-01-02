@@ -20,6 +20,7 @@ class StudioEditorState {
     required this.layout,
     required this.hasLayout,
     this.undoStack = const [],
+    this.saveFailed = false,
   });
 
   final String cvId;
@@ -32,13 +33,25 @@ class StudioEditorState {
   final bool hasLayout;
   final List<StudioSnapshot> undoStack;
 
+  /// True when the last change could not be saved and was taken back.
+  final bool saveFailed;
+
   bool get canUndo => undoStack.isNotEmpty;
+
+  StudioEditorState _notSaved() => StudioEditorState(
+    cvId: cvId,
+    layout: layout,
+    hasLayout: hasLayout,
+    undoStack: undoStack,
+    saveFailed: true,
+  );
 }
 
 final studioEditorControllerProvider =
-    AsyncNotifierProvider.autoDispose<StudioEditorController, StudioEditorState>(
-      StudioEditorController.new,
-    );
+    AsyncNotifierProvider.autoDispose<
+      StudioEditorController,
+      StudioEditorState
+    >(StudioEditorController.new);
 
 /// The Design Studio editor for the CV open in the builder.
 ///
@@ -110,7 +123,8 @@ class StudioEditorController extends AsyncNotifier<StudioEditorState> {
     ];
   }
 
-  Future<void> setAccent(int accent) => _change((l) => l.copyWith(accent: accent));
+  Future<void> setAccent(int accent) =>
+      _change((l) => l.copyWith(accent: accent));
 
   Future<void> setHeading(StudioHeading heading) =>
       _change((l) => l.copyWith(heading: heading));
@@ -139,13 +153,11 @@ class StudioEditorController extends AsyncNotifier<StudioEditorState> {
         for (final section in cv.visibleSections)
           if (_firstSideColumn.contains(section.kind)) section.config.id,
       ];
-      return _withColumns(
-        next,
-        side: first,
-        main: [
-          for (final section in next.place(cv.visibleSections).main)
-            if (!first.contains(section.config.id)) section.config.id,
-        ],
+      // Only the side column is written. The order of the main column is
+      // left as it is, so going back to one column gives the same order as
+      // before.
+      return next.copyWith(
+        sidebar: [...first, ...next.sidebar.where((id) => !first.contains(id))],
       );
     });
   }
@@ -236,12 +248,14 @@ class StudioEditorController extends AsyncNotifier<StudioEditorState> {
         undoStack: current.undoStack.sublist(0, current.undoStack.length - 1),
       ),
     );
-    if (previous.hasLayout) {
-      await _save(current.cvId, previous.layout);
-    } else {
-      _cancelPreviewUpdate();
-      await ref.read(cvDesignActionsProvider).remove(current.cvId);
-    }
+    await _persist(current, () async {
+      if (previous.hasLayout) {
+        await _save(current.cvId, previous.layout);
+      } else {
+        _cancelPreviewUpdate();
+        await ref.read(cvDesignActionsProvider).remove(current.cvId);
+      }
+    });
   }
 
   /// Back to the CV's standard design.
@@ -258,8 +272,25 @@ class StudioEditorController extends AsyncNotifier<StudioEditorState> {
         hasLayout: false,
       ),
     );
-    _cancelPreviewUpdate();
-    await ref.read(cvDesignActionsProvider).remove(current.cvId);
+    await _persist(current, () async {
+      _cancelPreviewUpdate();
+      await ref.read(cvDesignActionsProvider).remove(current.cvId);
+    });
+  }
+
+  /// Runs [write]. When it fails, [before] goes back on screen, marked, so a
+  /// change that was not saved is never shown as saved.
+  Future<void> _persist(
+    StudioEditorState before,
+    Future<void> Function() write,
+  ) async {
+    try {
+      await write();
+    } catch (_) {
+      if (ref.mounted) {
+        state = AsyncData(before._notSaved());
+      }
+    }
   }
 
   Future<void> _save(String cvId, CvLayout layout) async {
@@ -306,6 +337,6 @@ class StudioEditorController extends AsyncNotifier<StudioEditorState> {
             : undoStack,
       ),
     );
-    await _save(current.cvId, next);
+    await _persist(current, () => _save(current.cvId, next));
   }
 }

@@ -86,8 +86,8 @@ class CvRepositoryImpl implements CvRepository {
   @override
   Future<void> deleteCv(String id) async {
     await _localDataSource.deleteCv(id);
-    await _layouts?.deleteLayout(id);
     _mirror((uid) => _remoteDataSource.delete(uid, id));
+    await _withLayouts((layouts) => layouts.deleteLayout(id));
   }
 
   @override
@@ -95,7 +95,7 @@ class CvRepositoryImpl implements CvRepository {
     // Local-only reset (e.g. sign-out): never propagate a clear to the cloud,
     // so a user's Firestore backup is preserved and can be restored later.
     await _localDataSource.clearAllCvs();
-    await _layouts?.clearAll();
+    await _withLayouts((layouts) => layouts.clearAll());
   }
 
   /// Deletes the signed-in user's CV backup in Firestore and waits for it, so
@@ -127,7 +127,9 @@ class CvRepositoryImpl implements CvRepository {
     );
 
     await saveCv(duplicated);
-    await _layouts?.copyLayout(from: id, to: duplicated.id);
+    await _withLayouts(
+      (layouts) => layouts.copyLayout(from: id, to: duplicated.id),
+    );
     return duplicated;
   }
 
@@ -244,6 +246,22 @@ class CvRepositoryImpl implements CvRepository {
         _onSyncError?.call(error);
       }),
     );
+  }
+
+  /// A CV's own design rides along with the CV. A layout store that fails is
+  /// reported and never fails the CV operation itself.
+  Future<void> _withLayouts(
+    Future<void> Function(CvLayoutRepository layouts) action,
+  ) async {
+    final layouts = _layouts;
+    if (layouts == null) {
+      return;
+    }
+    try {
+      await action(layouts);
+    } catch (error) {
+      _onSyncError?.call(error);
+    }
   }
 
   String _generateId() => DateTime.now().microsecondsSinceEpoch.toString();

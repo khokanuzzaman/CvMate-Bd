@@ -333,10 +333,13 @@ class TailoringController extends Notifier<TailoringState> {
 
     try {
       final saved = await ref.read(cvRepositoryProvider).saveCv(copy);
-      // The copy keeps the CV's own design, if it has one.
-      await ref
-          .read(cvLayoutRepositoryProvider)
-          .copyLayout(from: cv.id, to: saved.id);
+      // The copy keeps the CV's own design, if it has one. The copy is
+      // saved either way: without it, it prints with its standard design.
+      try {
+        await ref
+            .read(cvLayoutRepositoryProvider)
+            .copyLayout(from: cv.id, to: saved.id);
+      } catch (_) {}
       ref.invalidate(cvLibraryControllerProvider);
 
       final nextCvs = [

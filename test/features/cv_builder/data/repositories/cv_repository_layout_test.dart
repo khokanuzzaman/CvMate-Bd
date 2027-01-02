@@ -71,6 +71,22 @@ void main() {
     expect(copy.id, isNot('a'));
     expect(layouts.store[copy.id], _layout);
   });
+
+  test('a broken layout store never fails a CV delete, clear or '
+      'duplicate', () async {
+    await repo.saveCv(_cv('a'));
+    await repo.saveCv(_cv('b'));
+    layouts.failWrites = true;
+
+    final copy = await repo.duplicateCv('a');
+    expect(await repo.getCvById(copy.id), isNotNull);
+
+    await repo.deleteCv('a');
+    expect(await repo.getCvById('a'), isNull);
+
+    await repo.clearAllCvs();
+    expect(await repo.getAllCvs(), isEmpty);
+  });
 }
 
 class _NoRemote implements CvRemoteDataSource {

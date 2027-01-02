@@ -233,6 +233,11 @@ class CvLayout {
     return StudioPlacement(sidebar: side, main: body);
   }
 
+  /// Whether a CV showing [visible] is printed with anything in a side
+  /// column. Such a CV is never called safe for employer software.
+  bool usesSideColumn(List<CvSection> visible) =>
+      place(visible).sidebar.isNotEmpty;
+
   CvLayout copyWith({
     int? accent,
     StudioHeading? heading,

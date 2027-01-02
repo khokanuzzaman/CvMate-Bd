@@ -9,6 +9,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/personal_info.d
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/design_studio/data/repositories/hive_cv_layout_repository.dart';
 import 'package:careermatebd/features/design_studio/domain/entities/cv_layout.dart';
+import 'package:careermatebd/features/design_studio/studio_gate.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -222,6 +223,42 @@ void main() {
       expect(find.text('Classic'), findsOneWidget);
       expect(find.text(AppStrings.studioMyDesign), findsNothing);
     });
+  });
+
+  testWidgets('with Studio off (a release build), a layout left on the phone '
+      'changes nothing: standard name, no "My design" card', (tester) async {
+    await pumpBuilderApp(
+      tester,
+      repository: FakeCvRepository([_profile(CvTemplate.modern)]),
+      initialLocation: RouteNames.cvPreviewPath,
+      loadDraftId: 'cv-1',
+      overrides: [
+        cvLayoutRepositoryProvider.overrideWithValue(
+          MemoryCvLayoutRepository({
+            'cv-1': const CvLayout(
+              columns: StudioColumns.sidebarLeft,
+              sidebar: ['summary', 'skills', 'education'],
+            ),
+          }),
+        ),
+        studioAvailableProvider.overrideWithValue(false),
+      ],
+    );
+    expect(find.text('Modern'), findsOneWidget);
+    expect(find.text(AppStrings.studioMyDesign), findsNothing);
+    expect(find.text(AppStrings.studioSideColumnDropped), findsNothing);
+
+    await tester.tap(
+      find.widgetWithText(SecondaryButton, AppStrings.previewTemplate),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.studioMyDesign), findsNothing);
+    expect(find.text('Use Modern design'), findsOneWidget);
+    expect(
+      find.text(AppStrings.templateAtsBadge),
+      findsNWidgets(CvTemplate.values.length),
+    );
   });
 
   testWidgets('a CV without its own design has no "My design" card', (

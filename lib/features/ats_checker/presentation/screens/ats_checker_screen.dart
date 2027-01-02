@@ -23,6 +23,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/widgets/cv_picker.dart';
+import 'package:careermatebd/shared/services/pdf/cv_pdf_exporter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -298,7 +299,18 @@ class _AtsCheckerScreenState extends ConsumerState<AtsCheckerScreen> {
                 ref.read(atsCheckerControllerProvider.notifier).clearJobPost(),
           ),
           const SizedBox(height: AppSpacing.s14),
-          AtsScoreCard(score: report.score, fixes: report.issues.length),
+          AtsScoreCard(
+            score: report.score,
+            fixes: report.issues.length,
+            body:
+                ref
+                        .watch(cvLayoutProvider(cv.id))
+                        .value
+                        ?.usesSideColumn(cv.visibleSections) ??
+                    false
+                ? AppStrings.atsBodySideColumn
+                : null,
+          ),
           const SizedBox(height: AppSpacing.s14),
           AtsSectionScores(scores: report.categoryScores),
           const SizedBox(height: AppSpacing.s20),

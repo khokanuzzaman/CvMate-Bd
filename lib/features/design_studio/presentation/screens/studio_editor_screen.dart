@@ -60,13 +60,26 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
       return;
     }
     await ref.read(studioEditorControllerProvider.notifier).removeDesign();
-    if (mounted) {
+    final removed =
+        ref.read(studioEditorControllerProvider).value?.saveFailed != true;
+    if (mounted && removed) {
       context.pop();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    // A change that could not be saved was taken back: say so.
+    ref.listen(studioEditorControllerProvider, (previous, next) {
+      if (next.value?.saveFailed == true &&
+          previous?.value?.saveFailed != true) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            const SnackBar(content: Text(AppStrings.studioSaveFailed)),
+          );
+      }
+    });
     final builder = ref.watch(cvBuilderControllerProvider);
     if (!builder.hasActiveDraft) {
       return Scaffold(
@@ -139,36 +152,48 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
               ),
               Expanded(
                 flex: 6,
-                child: SingleChildScrollView(
+                // One scrolling list, so a section dragged to its edge on
+                // the Layout tab scrolls it.
+                child: CustomScrollView(
                   key: StudioEditorScreen.controlsKey,
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.screen,
-                    AppSpacing.s14,
-                    AppSpacing.screen,
-                    AppSpacing.s22,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SegmentedToggle<_Tab>(
-                        options: const [
-                          SegmentedOption(
-                            value: _Tab.look,
-                            label: AppStrings.studioTabLook,
-                          ),
-                          SegmentedOption(
-                            value: _Tab.layout,
-                            label: AppStrings.studioTabLayout,
-                          ),
-                        ],
-                        value: _tab,
-                        onChanged: (tab) => setState(() => _tab = tab),
+                  slivers: [
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.screen,
+                        AppSpacing.s14,
+                        AppSpacing.screen,
+                        AppSpacing.s18,
                       ),
-                      const SizedBox(height: AppSpacing.s18),
-                      switch (_tab) {
-                        _Tab.look => StudioLookTab(
-                          layout: state.layout,
-                          editor: controller,
+                      sliver: SliverToBoxAdapter(
+                        child: SegmentedToggle<_Tab>(
+                          options: const [
+                            SegmentedOption(
+                              value: _Tab.look,
+                              label: AppStrings.studioTabLook,
+                            ),
+                            SegmentedOption(
+                              value: _Tab.layout,
+                              label: AppStrings.studioTabLayout,
+                            ),
+                          ],
+                          value: _tab,
+                          onChanged: (tab) => setState(() => _tab = tab),
+                        ),
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.screen,
+                        0,
+                        AppSpacing.screen,
+                        AppSpacing.s22,
+                      ),
+                      sliver: switch (_tab) {
+                        _Tab.look => SliverToBoxAdapter(
+                          child: StudioLookTab(
+                            layout: state.layout,
+                            editor: controller,
+                          ),
                         ),
                         _Tab.layout => StudioLayoutTab(
                           cv: cv,
@@ -178,8 +203,8 @@ class _StudioEditorScreenState extends ConsumerState<StudioEditorScreen> {
                           onRemove: () => _confirmRemove(cv),
                         ),
                       },
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ],

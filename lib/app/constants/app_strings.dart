@@ -506,6 +506,8 @@ abstract final class AppStrings {
   static String studioMoveToMain(String section) =>
       'Move $section to the main column';
   static String studioDragHandle(String section) => 'Drag to move $section';
+  static const String studioSaveFailed =
+      'Could not save this change. Please try again.';
   static const String studioSkillsStyle = 'Skills shown as';
   static const String studioSkillsInline = 'In a line';
   static const String studioSkillsTags = 'Tags';
@@ -1093,6 +1095,11 @@ abstract final class AppStrings {
   static const String atsBodyNeedsWork =
       'Some employer software may struggle to read this CV. Start with '
       'the high-priority items.';
+  /// For a CV whose own design has a side column, whatever its score: it is
+  /// never said to read well in employer software.
+  static const String atsBodySideColumn =
+      'This CV has a side column. Good for sending to a person. For online '
+      'application forms, use one column.';
   static const String atsWhatToFix = 'What to fix';
   static const String atsFix = 'Fix';
   static const String atsSeverityHigh = 'HIGH';
