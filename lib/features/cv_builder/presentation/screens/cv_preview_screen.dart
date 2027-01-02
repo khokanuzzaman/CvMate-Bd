@@ -18,6 +18,7 @@ import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_bui
 import 'package:careermatebd/features/cv_builder/presentation/widgets/cv_pdf_pages_view.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/preview_warnings_banner.dart';
 import 'package:careermatebd/features/subscription/presentation/export_gate.dart';
+import 'package:careermatebd/shared/services/pdf/cv_pdf_exporter.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_service.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:careermatebd/features/guidance/presentation/widgets/first_export_sheet.dart';
@@ -195,8 +196,8 @@ class CvPreviewScreen extends ConsumerWidget {
     }
 
     final profile = state.draft;
-    final pdfService = ref.read(cvPdfServiceProvider);
-    final fileName = pdfService.buildFileName(profile);
+    final exporter = ref.read(cvPdfExporterProvider);
+    final fileName = ref.read(cvPdfServiceProvider).buildFileName(profile);
 
     await runGatedExport(
       ref: ref,
@@ -219,7 +220,7 @@ class CvPreviewScreen extends ConsumerWidget {
         switch (choice) {
           // The PDF just exported, shared again: not a new export.
           case FirstExportChoice.share:
-            final bytes = await pdfService.generateCvPdf(profile: profile);
+            final bytes = await exporter.generate(profile: profile);
             await Printing.sharePdf(bytes: bytes, filename: fileName);
           case FirstExportChoice.tailor:
             context.push(RouteNames.tailoringPath);
@@ -230,15 +231,13 @@ class CvPreviewScreen extends ConsumerWidget {
       export: () async {
         switch (kind) {
           case _ExportKind.share:
-            final bytes = await pdfService.generateCvPdf(profile: profile);
+            final bytes = await exporter.generate(profile: profile);
             await Printing.sharePdf(bytes: bytes, filename: fileName);
           case _ExportKind.print:
             await Printing.layoutPdf(
               name: fileName,
-              onLayout: (format) => pdfService.generateCvPdf(
-                profile: profile,
-                pageFormat: format,
-              ),
+              onLayout: (format) =>
+                  exporter.generate(profile: profile, pageFormat: format),
             );
         }
       },
