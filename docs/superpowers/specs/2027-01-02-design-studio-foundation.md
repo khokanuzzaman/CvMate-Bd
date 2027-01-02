@@ -17,6 +17,7 @@ cannot affect the 1.0 submission.
 | `lib/shared/services/pdf/cv_studio_pdf_service.dart` | `CvStudioPdfService.generate(profile, layout)`; returns bytes, page count and whether the sidebar was used |
 | `test/features/design_studio/cv_layout_test.dart` | 10 tests: JSON, tolerant reading, placement rules |
 | `test/shared/services/pdf/cv_pdf_studio_test.dart` | 8 tests: order of exported text, sidebar on page 1, fallbacks |
+| `test/shared/services/pdf/cv_pdf_studio_market_test.dart` | 2 tests: Bangla; photo, personal details and declaration with a sidebar |
 
 One change to existing code: `CvPdfTemplateBuilders._orderedSections` now calls
 a new public `sectionWidgets(profile, section, ...)`, which holds the switch it
@@ -69,18 +70,40 @@ Rules the code enforces:
 In a Linux VM with Flutter 3.50.1:
 
 - `flutter analyze` on the new and changed files: no issues.
-- `flutter test test/shared/services/pdf test/features/design_studio`: 70
-  passed (52 existing PDF tests and the 18 new ones).
-- Three sample PDFs rendered and looked at: banner + left sidebar + chips on
-  one page; right sidebar on a two-page CV; one column with filled headings.
+- `flutter test test/shared/services/pdf test/features/design_studio`: 82
+  passed (62 existing PDF tests and the 20 new ones).
+- Bangla in a sidebar layout (header, main column and chips) is shaped and
+  keeps its selectable text; photo, personal details and declaration print
+  around the sidebar in the expected order
+  (`cv_pdf_studio_market_test.dart`).
+- Four sample PDFs rendered and looked at: banner + left sidebar + chips on
+  one page; right sidebar on a two-page CV; one column with filled headings;
+  a Bangla South Asia CV with photo, details, sidebar and declaration.
+
+## Found: a sidebar is not safe for every ATS
+
+The PDF stores the text one column after the other (the tests read that
+order). But poppler's default `pdftotext`, which rebuilds the order from where
+the words sit on the page, mixes the sidebar and the main column line by line
+on every sidebar sample ("SKILLS", "PROFESSIONAL SUMMARY", a skill, the
+summary text, ...). `pdftotext -raw` gives the right order. Some ATS parsers
+work like the first, some like the second; we cannot tell which a given
+employer uses.
+
+What this means for the product:
+
+- Only a one-column layout may be called ATS-safe. Keep one column as the
+  default, for the editor and for the AI.
+- Wherever a sidebar is offered, say it plainly: good for sending to a person,
+  use one column for online application forms.
+- The "reads in order" check must not pass a sidebar layout on the strength of
+  the stored order alone.
 
 ## Not checked
 
 - The full test suite and the debug APK build (CI does both on the PR).
-- Bangla text in a Studio layout. The code path is a copy of the standard
-  export's, but no test or sample covers it yet.
-- Photo, personal details and declaration together with a sidebar.
 - Nothing was run on a phone.
+- How real ATS products read a sidebar layout (see above).
 
 ## Known limits
 

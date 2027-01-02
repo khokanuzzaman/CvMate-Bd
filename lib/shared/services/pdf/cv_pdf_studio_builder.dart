@@ -19,8 +19,13 @@ import 'package:pdf/widgets.dart' as pw;
 ///
 /// Reading order: a sidebar exists on page 1 only, inside one block with the
 /// header. That block is drawn sidebar first (or main first, for a right
-/// sidebar), and everything after it is a single full-width column. Exported
-/// text therefore never alternates between the two columns.
+/// sidebar), and everything after it is a single full-width column. The text
+/// is therefore written to the file one column after the other.
+///
+/// That is not a guarantee for every reader. A program that rebuilds the order
+/// from where the words sit on the page (poppler's default `pdftotext` does)
+/// still mixes the two columns line by line. Only a one-column layout is safe
+/// for every ATS; the UI must say so wherever a sidebar is offered.
 final class CvPdfStudioBuilder {
   CvPdfStudioBuilder(this.extras, this.layout);
 
