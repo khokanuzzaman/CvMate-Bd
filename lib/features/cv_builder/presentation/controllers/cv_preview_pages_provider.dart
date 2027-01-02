@@ -20,6 +20,7 @@ class CvPreviewPages {
     required this.pdf,
     required this.pages,
     required this.pageFormat,
+    this.sideColumnDropped = false,
   });
 
   /// The draft the pages were built from (template included).
@@ -27,6 +28,9 @@ class CvPreviewPages {
   final Uint8List pdf;
   final List<Uint8List> pages;
   final PdfPageFormat pageFormat;
+
+  /// See `CvPdf.sideColumnDropped`.
+  final bool sideColumnDropped;
 
   double get aspectRatio => pageFormat.width / pageFormat.height;
 }
@@ -41,14 +45,15 @@ final cvPreviewPagesProvider = FutureProvider.autoDispose<CvPreviewPages>((
   final draft = ref.watch(cvBuilderControllerProvider.select((s) => s.draft));
   // Rebuild when the CV gets, changes or loses a Design Studio layout.
   await ref.watch(cvLayoutProvider(draft.id).future);
-  final pdf = await ref.read(cvPdfExporterProvider).generate(profile: draft);
+  final pdf = await ref.read(cvPdfExporterProvider).render(profile: draft);
   final pages = await ref
       .read(cvPdfRasterizerProvider)
-      .rasterize(pdf, dpi: cvPreviewDpi);
+      .rasterize(pdf.bytes, dpi: cvPreviewDpi);
   return CvPreviewPages(
     profile: draft,
-    pdf: pdf,
+    pdf: pdf.bytes,
     pages: pages,
     pageFormat: CvPdfService.pageFormatFor(draft.paperSize),
+    sideColumnDropped: pdf.sideColumnDropped,
   );
 });

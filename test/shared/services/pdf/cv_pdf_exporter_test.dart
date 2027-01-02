@@ -137,4 +137,23 @@ void main() {
 
     expect(await container.read(cvLayoutProvider('cv-1').future), _sideColumn);
   });
+
+  test('render says when the side column was too long to print', () async {
+    final tall = _cv.copyWith(
+      skills: [
+        for (var i = 0; i < 150; i++)
+          SkillInfo.empty(id: 's$i').copyWith(name: 'Skill number $i'),
+      ],
+    );
+    final layouts = MemoryCvLayoutRepository({
+      'cv-1': _sideColumn.copyWith(skills: StudioSkills.list),
+    });
+    final exporter = _container(layouts).read(cvPdfExporterProvider);
+
+    expect((await exporter.render(profile: tall)).sideColumnDropped, isTrue);
+    expect((await exporter.render(profile: _cv)).sideColumnDropped, isFalse);
+
+    await layouts.deleteLayout('cv-1');
+    expect((await exporter.render(profile: tall)).sideColumnDropped, isFalse);
+  });
 }
