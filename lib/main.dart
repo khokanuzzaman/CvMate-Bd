@@ -1,5 +1,7 @@
 import 'package:careermatebd/app/app.dart';
 import 'package:careermatebd/core/config/env_config.dart';
+import 'package:careermatebd/features/design_studio/data/repositories/hive_cv_layout_repository.dart';
+import 'package:careermatebd/features/design_studio/studio_gate.dart';
 import 'package:careermatebd/features/subscription/data/paywall_exit_store.dart';
 import 'package:careermatebd/firebase_options.dart';
 import 'package:careermatebd/shared/services/app_check/app_check_service.dart';
@@ -42,6 +44,10 @@ Future<void> main() async {
   await HivePaywallExitStore.openBox();
   await HiveGuidanceStore.openBox();
   await HiveWhatsNewStore.openBox();
+  // Design Studio is debug-only for now: a release build never opens this.
+  if (kStudioAvailable) {
+    await HiveCvLayoutRepository.openBox();
+  }
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await activateAppCheck();

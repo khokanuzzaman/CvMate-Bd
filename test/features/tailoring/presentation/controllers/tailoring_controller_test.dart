@@ -6,6 +6,8 @@ import 'package:careermatebd/features/cv_builder/domain/entities/experience_info
 import 'package:careermatebd/features/cv_builder/domain/entities/personal_info.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/skill_info.dart';
 import 'package:careermatebd/features/cv_builder/domain/repositories/cv_repository.dart';
+import 'package:careermatebd/features/design_studio/data/repositories/hive_cv_layout_repository.dart';
+import 'package:careermatebd/features/design_studio/domain/entities/cv_layout.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_stage.dart';
 import 'package:careermatebd/shared/models/ai/ai_models.dart';
@@ -13,6 +15,8 @@ import 'package:careermatebd/shared/services/ai/ai_career_service.dart';
 import 'package:careermatebd/shared/services/ai/mock_ai_career_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../../../helpers/memory_cv_layout_repository.dart';
 
 const _jobPost =
     'We are hiring a Flutter Developer skilled in Flutter, Dart, Firebase, '
@@ -104,6 +108,33 @@ void main() {
       stillSource!.professionalSummary,
       'Junior Flutter developer with app-building experience.',
     );
+  });
+
+  test('a tailored copy keeps the CV\'s own design', () async {
+    const layout = CvLayout(heading: StudioHeading.filled);
+    final layouts = MemoryCvLayoutRepository({'cv-1': layout});
+    final container = ProviderContainer(
+      overrides: [
+        cvRepositoryProvider.overrideWithValue(
+          _FakeCvRepository([_sampleCv()]),
+        ),
+        cvLayoutRepositoryProvider.overrideWithValue(layouts),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final controller = container.read(tailoringControllerProvider.notifier);
+    await controller.initialize();
+    controller.updateJobPost(
+      jobPostText: _jobPost,
+      jobTitle: 'Flutter Developer',
+      company: 'Acme Ltd',
+    );
+    await controller.analyze();
+    await controller.tailor();
+    final saved = await controller.saveAsTailoredCopy();
+
+    expect(layouts.store[saved!.id], layout);
   });
 
   test('tailor() surfaces a Failure when the AI service fails', () async {

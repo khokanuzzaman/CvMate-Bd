@@ -7,6 +7,8 @@ import 'package:careermatebd/features/cv_builder/data/datasources/cv_remote_data
 import 'package:careermatebd/features/cv_builder/data/dtos/cv_profile_dto.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/domain/repositories/cv_repository.dart';
+import 'package:careermatebd/features/design_studio/data/repositories/hive_cv_layout_repository.dart';
+import 'package:careermatebd/features/design_studio/domain/repositories/cv_layout_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Concrete repository. Exposed separately from [cvRepositoryProvider] so the
@@ -17,6 +19,7 @@ final cvRepositoryImplProvider = Provider<CvRepositoryImpl>((ref) {
     localDataSource: ref.watch(cvLocalDataSourceProvider),
     remoteDataSource: ref.watch(cvRemoteDataSourceProvider),
     authRepository: ref.watch(authRepositoryProvider),
+    layoutRepository: ref.watch(cvLayoutRepositoryProvider),
   );
 });
 
@@ -35,15 +38,21 @@ class CvRepositoryImpl implements CvRepository {
     required CvLocalDataSource localDataSource,
     required CvRemoteDataSource remoteDataSource,
     required AuthRepository authRepository,
+    CvLayoutRepository? layoutRepository,
     void Function(Object error)? onSyncError,
   }) : _localDataSource = localDataSource,
        _remoteDataSource = remoteDataSource,
        _authRepository = authRepository,
+       _layouts = layoutRepository,
        _onSyncError = onSyncError;
 
   final CvLocalDataSource _localDataSource;
   final CvRemoteDataSource _remoteDataSource;
   final AuthRepository _authRepository;
+
+  /// Design Studio layouts, which live and die with their CV. Device-only:
+  /// they are not mirrored to Firestore.
+  final CvLayoutRepository? _layouts;
   final void Function(Object error)? _onSyncError;
 
   String? get _uid => _authRepository.currentUser?.uid;
@@ -77,14 +86,16 @@ class CvRepositoryImpl implements CvRepository {
   @override
   Future<void> deleteCv(String id) async {
     await _localDataSource.deleteCv(id);
+    await _layouts?.deleteLayout(id);
     _mirror((uid) => _remoteDataSource.delete(uid, id));
   }
 
   @override
-  Future<void> clearAllCvs() {
+  Future<void> clearAllCvs() async {
     // Local-only reset (e.g. sign-out): never propagate a clear to the cloud,
     // so a user's Firestore backup is preserved and can be restored later.
-    return _localDataSource.clearAllCvs();
+    await _localDataSource.clearAllCvs();
+    await _layouts?.clearAll();
   }
 
   /// Deletes the signed-in user's CV backup in Firestore and waits for it, so
@@ -116,6 +127,7 @@ class CvRepositoryImpl implements CvRepository {
     );
 
     await saveCv(duplicated);
+    await _layouts?.copyLayout(from: id, to: duplicated.id);
     return duplicated;
   }
 
