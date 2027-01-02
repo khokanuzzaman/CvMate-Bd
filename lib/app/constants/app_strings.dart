@@ -457,6 +457,15 @@ abstract final class AppStrings {
   static const String templateAtsBadge = 'Simple';
   static String templateUse(String name) => 'Use $name design';
 
+  // A CV's own design (Design Studio)
+  static const String studioMyDesign = 'My design';
+  static const String studioKeepMyDesign = 'Keep my design';
+  static String studioReplaceTitle(String name) =>
+      'Use $name instead of your own design?';
+  static const String studioReplaceBody =
+      'Your own design will be removed from this CV.';
+  static String studioReplaceConfirm(String name) => 'Use $name';
+
   // CV sections (reorder / hide / rename / custom)
   static const String sectionsTitle = 'Sections';
   static const String sectionsTooltip = 'Sections';

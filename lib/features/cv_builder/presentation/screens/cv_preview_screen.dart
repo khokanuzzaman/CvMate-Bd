@@ -70,6 +70,7 @@ class CvPreviewScreen extends ConsumerWidget {
     }
 
     final draft = state.draft;
+    final hasOwnDesign = ref.watch(cvLayoutProvider(draft.id)).value != null;
     final warnings = ref
         .read(cvBuilderControllerProvider.notifier)
         .previewWarnings();
@@ -96,7 +97,9 @@ class CvPreviewScreen extends ConsumerWidget {
                   ),
                   const SizedBox(width: AppSpacing.s8),
                   _TemplatePill(
-                    template: draft.template,
+                    label: hasOwnDesign
+                        ? AppStrings.studioMyDesign
+                        : draft.template.label,
                     onTap: () => context.push(RouteNames.cvTemplatePath),
                   ),
                   OverflowMenuButton(
@@ -247,11 +250,11 @@ class CvPreviewScreen extends ConsumerWidget {
 
 enum _ExportKind { share, print }
 
-/// The current template's name as a white pill; tapping opens the picker.
+/// The current design's name as a white pill; tapping opens the picker.
 class _TemplatePill extends StatelessWidget {
-  const _TemplatePill({required this.template, required this.onTap});
+  const _TemplatePill({required this.label, required this.onTap});
 
-  final CvTemplate template;
+  final String label;
   final VoidCallback onTap;
 
   @override
@@ -279,7 +282,7 @@ class _TemplatePill extends StatelessWidget {
               ),
               child: ExcludeSemantics(
                 child: Text(
-                  template.label,
+                  label,
                   style: AppTextStyles.bodySm.copyWith(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w700,

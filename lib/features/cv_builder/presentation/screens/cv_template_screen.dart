@@ -8,13 +8,20 @@ import 'package:careermatebd/core/widgets/app_buttons.dart';
 import 'package:careermatebd/core/widgets/app_top_bar.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
+import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_preview_pages_provider.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/template_thumbnail.dart';
+import 'package:careermatebd/features/design_studio/presentation/controllers/cv_design_actions.dart';
+import 'package:careermatebd/shared/services/pdf/cv_pdf_exporter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// Template picker opened from the preview. The choice is applied with the
+/// Design picker opened from the preview. The choice is applied with the
 /// existing `selectTemplate` when the user confirms.
+///
+/// A CV that has its own design (a Design Studio layout) also shows a
+/// "My design" card, selected until the user picks a standard design; using a
+/// standard design instead asks first, because it removes the own design.
 class CvTemplateScreen extends ConsumerStatefulWidget {
   const CvTemplateScreen({super.key});
 
@@ -23,17 +30,28 @@ class CvTemplateScreen extends ConsumerStatefulWidget {
 }
 
 class _CvTemplateScreenState extends ConsumerState<CvTemplateScreen> {
-  late CvTemplate _selected;
+  /// The standard design the user tapped, or null while none was tapped (or
+  /// "My design" was tapped last).
+  CvTemplate? _picked;
 
-  @override
-  void initState() {
-    super.initState();
-    _selected = ref.read(cvBuilderControllerProvider).draft.template;
-  }
-
-  Future<void> _confirm() async {
+  Future<void> _confirm({required bool hasOwnDesign}) async {
+    final picked = _picked;
+    if (hasOwnDesign) {
+      if (picked == null) {
+        context.pop(); // "My design" stays.
+        return;
+      }
+      final replace = await _confirmReplace(picked);
+      if (replace != true || !mounted) {
+        return;
+      }
+      final cvId = ref.read(cvBuilderControllerProvider).draft.id;
+      await ref.read(cvDesignActionsProvider).remove(cvId);
+    }
     final notifier = ref.read(cvBuilderControllerProvider.notifier);
-    notifier.selectTemplate(_selected);
+    notifier.selectTemplate(
+      picked ?? ref.read(cvBuilderControllerProvider).draft.template,
+    );
     await notifier.flushAutosave();
     if (!mounted) {
       return;
@@ -41,8 +59,35 @@ class _CvTemplateScreenState extends ConsumerState<CvTemplateScreen> {
     context.pop();
   }
 
+  Future<bool?> _confirmReplace(CvTemplate template) {
+    return showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(AppStrings.studioReplaceTitle(template.label)),
+        content: const Text(AppStrings.studioReplaceBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text(AppStrings.studioKeepMyDesign),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(AppStrings.studioReplaceConfirm(template.label)),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final draft = ref.watch(
+      cvBuilderControllerProvider.select((state) => state.draft),
+    );
+    final hasOwnDesign = ref.watch(cvLayoutProvider(draft.id)).value != null;
+    final mineSelected = hasOwnDesign && _picked == null;
+    final selected = mineSelected ? null : _picked ?? draft.template;
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -70,13 +115,26 @@ class _CvTemplateScreenState extends ConsumerState<CvTemplateScreen> {
                       spacing: gap,
                       runSpacing: gap,
                       children: [
+                        if (hasOwnDesign)
+                          SizedBox(
+                            width: width,
+                            child: _DesignCard(
+                              label: AppStrings.studioMyDesign,
+                              thumbnail: const _OwnDesignThumbnail(),
+                              simple: false,
+                              selected: mineSelected,
+                              onTap: () => setState(() => _picked = null),
+                            ),
+                          ),
                         for (final template in CvTemplate.values)
                           SizedBox(
                             width: width,
-                            child: _TemplateCard(
-                              template: template,
-                              selected: template == _selected,
-                              onTap: () => setState(() => _selected = template),
+                            child: _DesignCard(
+                              label: template.label,
+                              thumbnail: TemplateThumbnail(template: template),
+                              simple: true,
+                              selected: template == selected,
+                              onTap: () => setState(() => _picked = template),
                             ),
                           ),
                       ],
@@ -93,9 +151,11 @@ class _CvTemplateScreenState extends ConsumerState<CvTemplateScreen> {
                 AppSpacing.s16,
               ),
               child: PrimaryButton(
-                label: AppStrings.templateUse(_selected.label),
+                label: selected == null
+                    ? AppStrings.studioKeepMyDesign
+                    : AppStrings.templateUse(selected.label),
                 trailingIcon: Icons.arrow_forward_rounded,
-                onPressed: _confirm,
+                onPressed: () => _confirm(hasOwnDesign: hasOwnDesign),
               ),
             ),
           ],
@@ -105,14 +165,22 @@ class _CvTemplateScreenState extends ConsumerState<CvTemplateScreen> {
   }
 }
 
-class _TemplateCard extends StatelessWidget {
-  const _TemplateCard({
-    required this.template,
+class _DesignCard extends StatelessWidget {
+  const _DesignCard({
+    required this.label,
+    required this.thumbnail,
+    required this.simple,
     required this.selected,
     required this.onTap,
   });
 
-  final CvTemplate template;
+  final String label;
+  final Widget thumbnail;
+
+  /// Whether to show the "Simple" badge: the six standard designs only. A
+  /// user's own design may have a side column, which some employer software
+  /// reads in the wrong order.
+  final bool simple;
   final bool selected;
   final VoidCallback onTap;
 
@@ -121,7 +189,7 @@ class _TemplateCard extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: template.label,
+      label: label,
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.surface,
@@ -145,7 +213,7 @@ class _TemplateCard extends StatelessWidget {
                   children: [
                     Stack(
                       children: [
-                        TemplateThumbnail(template: template),
+                        thumbnail,
                         if (selected)
                           const Positioned(
                             top: AppSpacing.s8,
@@ -158,24 +226,58 @@ class _TemplateCard extends StatelessWidget {
                     // The badge sits under the name, not beside it: next to it,
                     // "Professional" was cut off on phone widths.
                     Text(
-                      template.label,
+                      label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.itemTitle.copyWith(
                         color: selected ? AppColors.primary : AppColors.ink,
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.s6),
-                    const Align(
-                      alignment: Alignment.centerLeft,
-                      child: _AtsBadge(),
-                    ),
+                    if (simple) ...[
+                      const SizedBox(height: AppSpacing.s6),
+                      const Align(
+                        alignment: Alignment.centerLeft,
+                        child: _AtsBadge(),
+                      ),
+                    ],
                   ],
                 ),
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The top of page 1 of the CV as it prints now, in the same frame as a
+/// [TemplateThumbnail]; blank paper until the preview is ready.
+class _OwnDesignThumbnail extends ConsumerWidget {
+  const _OwnDesignThumbnail();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final pages = ref.watch(cvPreviewPagesProvider).value?.pages;
+    return ExcludeSemantics(
+      child: Container(
+        height: TemplateThumbnail.height,
+        width: double.infinity,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          border: Border.all(color: AppColors.line),
+          borderRadius: BorderRadius.circular(AppRadii.iconTile + 2),
+        ),
+        child: pages == null || pages.isEmpty
+            ? null
+            : Image.memory(
+                pages.first,
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+                filterQuality: FilterQuality.medium,
+                gaplessPlayback: true,
+              ),
       ),
     );
   }
