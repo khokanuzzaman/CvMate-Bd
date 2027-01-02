@@ -466,6 +466,74 @@ abstract final class AppStrings {
       'Your own design will be removed from this CV.';
   static String studioReplaceConfirm(String name) => 'Use $name';
 
+  // "My design" editor (Design Studio; debug builds only for now)
+  static const String studioDebugEntry = 'My design (debug)';
+  static const String studioUndo = 'Undo';
+  static const String studioTabLook = 'Look';
+  static const String studioTabLayout = 'Layout';
+  static const String studioStartFrom = 'Start from';
+  static String studioStartFromLabel(String name) => 'Start from $name';
+  static const String studioColour = 'Colour';
+  static const String studioSectionTitles = 'Section titles';
+  static const String studioTopOfPage = 'Top of page';
+  static const String studioSpacing = 'Spacing';
+  static const String studioHeadingUnderline = 'Underlined';
+  static const String studioHeadingFilled = 'Filled';
+  static const String studioHeadingPlain = 'Plain';
+  static const String studioHeadingBar = 'Bar';
+  static const String studioHeaderLeft = 'Left';
+  static const String studioHeaderCentred = 'Centred';
+  static const String studioHeaderBand = 'Band';
+  static const String studioSpacingTight = 'Tight';
+  static const String studioSpacingNormal = 'Normal';
+  static const String studioSpacingRoomy = 'Roomy';
+  static const String studioColumns = 'Columns';
+  static const String studioOneColumn = 'One column';
+  static const String studioOneColumnHint =
+      'Best for online application forms';
+  static const String studioSideLeft = 'Side column on the left';
+  static const String studioSideRight = 'Side column on the right';
+  static const String studioSideColumnNote =
+      'Good for sending to a person. For online application forms, use one '
+      'column.';
+  static const String studioSideColumn = 'Side column';
+  static const String studioMainColumn = 'Main column';
+  static const String studioSectionOrder = 'Order of sections';
+  static const String studioSideColumnEmpty =
+      'Nothing here yet. Move a short section here, such as Skills.';
+  static String studioMoveToSide(String section) =>
+      'Move $section to the side column';
+  static String studioMoveToMain(String section) =>
+      'Move $section to the main column';
+  static String studioDragHandle(String section) => 'Drag to move $section';
+  static const String studioSkillsStyle = 'Skills shown as';
+  static const String studioSkillsInline = 'In a line';
+  static const String studioSkillsTags = 'Tags';
+  static const String studioSkillsList = 'List';
+  static const String studioRemove = 'Remove my design';
+  static const String studioRemoveTitle = 'Remove your own design?';
+  static String studioRemoveBody(String name) =>
+      'This CV will use the $name design again.';
+  static const String studioRemoveConfirm = 'Remove';
+  static const String studioSideColumnDropped =
+      'The side column is too long for one page, so this CV is printed in '
+      'one column. Move a section to the main column.';
+  static const String studioLoading = 'Opening your design...';
+  static const String studioLoadFailedTitle = "Couldn't open your design";
+  static const String studioLoadFailedBody = 'Please try again.';
+  static const List<String> studioColourNames = [
+    'Slate',
+    'Black',
+    'Grey',
+    'Navy',
+    'Blue',
+    'Teal',
+    'Green',
+    'Maroon',
+    'Purple',
+    'Brown',
+  ];
+
   // CV sections (reorder / hide / rename / custom)
   static const String sectionsTitle = 'Sections';
   static const String sectionsTooltip = 'Sections';

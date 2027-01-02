@@ -19,6 +19,8 @@ import 'package:careermatebd/features/cv_builder/presentation/screens/cv_declara
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_sections_screen.dart';
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_style_screen.dart';
 import 'package:careermatebd/features/cv_builder/presentation/screens/cv_template_screen.dart';
+import 'package:careermatebd/features/design_studio/presentation/screens/studio_editor_screen.dart';
+import 'package:careermatebd/features/design_studio/studio_gate.dart';
 import 'package:careermatebd/features/guidance/presentation/screens/how_to_use_screen.dart';
 import 'package:careermatebd/features/home/presentation/screens/home_screen.dart';
 import 'package:careermatebd/features/interview_prep/presentation/screens/interview_prep_screen.dart';
@@ -269,6 +271,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           path: RouteNames.componentGalleryPath,
           name: RouteNames.componentGallery,
           builder: (context, state) => const ComponentGalleryScreen(),
+        ),
+      // Design Studio's editor: debug builds only until it is released.
+      if (kStudioAvailable)
+        GoRoute(
+          path: RouteNames.studioEditorPath,
+          name: RouteNames.studioEditor,
+          builder: (context, state) => const StudioEditorScreen(),
         ),
       GoRoute(
         path: RouteNames.feedbackPath,

@@ -17,6 +17,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/cv_template.dar
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/cv_pdf_pages_view.dart';
 import 'package:careermatebd/features/cv_builder/presentation/widgets/preview_warnings_banner.dart';
+import 'package:careermatebd/features/design_studio/studio_gate.dart';
 import 'package:careermatebd/features/subscription/presentation/export_gate.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_exporter.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_service.dart';
@@ -105,6 +106,14 @@ class CvPreviewScreen extends ConsumerWidget {
                   OverflowMenuButton(
                     tooltip: AppStrings.previewMoreOptions,
                     items: [
+                      // Debug builds only, until Design Studio is released.
+                      if (ref.watch(studioAvailableProvider))
+                        OverflowMenuItem(
+                          label: AppStrings.studioDebugEntry,
+                          icon: Icons.brush_outlined,
+                          onSelected: () =>
+                              context.push(RouteNames.studioEditorPath),
+                        ),
                       OverflowMenuItem(
                         label: AppStrings.sectionsTitle,
                         icon: Icons.view_list_outlined,

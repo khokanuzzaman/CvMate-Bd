@@ -30,6 +30,9 @@ void main() {
   late MemoryCvLayoutRepository layouts;
   late ProviderContainer container;
 
+  /// Stands in for the editor screen, which keeps the controller alive.
+  late ProviderSubscription<Object?> screen;
+
   Future<StudioEditorController> open([CvLayout? saved]) async {
     layouts = MemoryCvLayoutRepository({'cv-1': ?saved});
     container = ProviderContainer(
@@ -40,7 +43,7 @@ void main() {
     );
     addTearDown(container.dispose);
     await container.read(cvBuilderControllerProvider.notifier).loadDraft('cv-1');
-    container.listen(studioEditorControllerProvider, (_, _) {});
+    screen = container.listen(studioEditorControllerProvider, (_, _) {});
     await container.read(studioEditorControllerProvider.future);
     return container.read(studioEditorControllerProvider.notifier);
   }
@@ -184,5 +187,19 @@ void main() {
     );
     expect(seen, [layouts.store['cv-1']]);
     expect(seen.single?.density, StudioDensity.compact);
+  });
+
+  test('the editor is let go once it is closed and the preview was '
+      'told', () async {
+    final editor = await open(_saved);
+    await editor.setAccent(0x0F766E);
+    await editor.setHeading(StudioHeading.plain);
+
+    screen.close(); // the editor screen closes
+    await Future<void>.delayed(
+      StudioEditorController.previewPause + const Duration(milliseconds: 100),
+    );
+
+    expect(container.exists(studioEditorControllerProvider), isFalse);
   });
 }

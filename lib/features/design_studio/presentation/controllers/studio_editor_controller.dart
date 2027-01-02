@@ -9,6 +9,7 @@ import 'package:careermatebd/features/design_studio/domain/entities/cv_layout.da
 import 'package:careermatebd/features/design_studio/presentation/controllers/cv_design_actions.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_exporter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show KeepAliveLink;
 
 /// A design as it was before a change, for undo.
 typedef StudioSnapshot = ({CvLayout layout, bool hasLayout});
@@ -55,6 +56,10 @@ class StudioEditorController extends AsyncNotifier<StudioEditorState> {
   static const Duration previewPause = Duration(milliseconds: 300);
 
   Timer? _previewTimer;
+
+  /// Keeps this controller alive while a preview update is waiting, even if
+  /// the editor closes first.
+  KeepAliveLink? _previewPending;
 
   /// Sections a new side column starts with, when the CV shows them.
   static const List<CvSectionKind> _firstSideColumn = [
@@ -234,7 +239,7 @@ class StudioEditorController extends AsyncNotifier<StudioEditorState> {
     if (previous.hasLayout) {
       await _save(current.cvId, previous.layout);
     } else {
-      _previewTimer?.cancel();
+      _cancelPreviewUpdate();
       await ref.read(cvDesignActionsProvider).remove(current.cvId);
     }
   }
@@ -253,7 +258,7 @@ class StudioEditorController extends AsyncNotifier<StudioEditorState> {
         hasLayout: false,
       ),
     );
-    _previewTimer?.cancel();
+    _cancelPreviewUpdate();
     await ref.read(cvDesignActionsProvider).remove(current.cvId);
   }
 
@@ -262,13 +267,19 @@ class StudioEditorController extends AsyncNotifier<StudioEditorState> {
     if (!ref.mounted) {
       return;
     }
-    // Stay alive until the preview is told, even if the editor closes first.
-    final alive = ref.keepAlive();
-    _previewTimer?.cancel();
+    _cancelPreviewUpdate();
+    _previewPending = ref.keepAlive();
     _previewTimer = Timer(previewPause, () {
       ref.invalidate(cvLayoutProvider(cvId));
-      alive.close();
+      _cancelPreviewUpdate();
     });
+  }
+
+  void _cancelPreviewUpdate() {
+    _previewTimer?.cancel();
+    _previewTimer = null;
+    _previewPending?.close();
+    _previewPending = null;
   }
 
   Future<void> _change(CvLayout Function(CvLayout layout) edit) async {
