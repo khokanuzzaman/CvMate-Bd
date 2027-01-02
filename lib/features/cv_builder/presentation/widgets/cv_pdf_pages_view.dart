@@ -1,7 +1,9 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/core/theme/app_colors.dart';
+import 'package:careermatebd/core/theme/app_radii.dart';
 import 'package:careermatebd/core/theme/app_shadows.dart';
 import 'package:careermatebd/core/theme/app_spacing.dart';
+import 'package:careermatebd/core/theme/app_text_styles.dart';
 import 'package:careermatebd/core/widgets/custom_error_view.dart';
 import 'package:careermatebd/core/widgets/custom_loading_view.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_style.dart';
@@ -51,6 +53,10 @@ class CvPdfPagesView extends ConsumerWidget {
               ? const LinearProgressIndicator(minHeight: 3)
               : null,
         ),
+        if (pages.sideColumnDropped) ...[
+          const _SideColumnDroppedNotice(),
+          const SizedBox(height: AppSpacing.s12),
+        ],
         for (var i = 0; i < count; i++) ...[
           if (i > 0) const SizedBox(height: AppSpacing.s16),
           Semantics(
@@ -75,6 +81,28 @@ class CvPdfPagesView extends ConsumerWidget {
 
   static double _aspect(PaperSize size) =>
       size == PaperSize.letter ? 8.5 / 11 : 1 / 1.414;
+}
+
+/// Shown above the pages when the CV's own design has a side column that is
+/// too long for one page, so the CV is printed in one column.
+class _SideColumnDroppedNotice extends StatelessWidget {
+  const _SideColumnDroppedNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.s12),
+      decoration: BoxDecoration(
+        color: AppColors.accentSoft,
+        borderRadius: BorderRadius.circular(AppRadii.input + 4),
+      ),
+      child: Text(
+        AppStrings.studioSideColumnDropped,
+        style: AppTextStyles.bodySm.copyWith(color: AppColors.accentInk),
+      ),
+    );
+  }
 }
 
 /// A white page with the paper shadow, at the page's aspect ratio.

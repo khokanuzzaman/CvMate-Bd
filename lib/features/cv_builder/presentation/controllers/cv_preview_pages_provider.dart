@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
+import 'package:careermatebd/shared/services/pdf/cv_pdf_exporter.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_rasterizer.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +20,7 @@ class CvPreviewPages {
     required this.pdf,
     required this.pages,
     required this.pageFormat,
+    this.sideColumnDropped = false,
   });
 
   /// The draft the pages were built from (template included).
@@ -27,27 +29,31 @@ class CvPreviewPages {
   final List<Uint8List> pages;
   final PdfPageFormat pageFormat;
 
+  /// See `CvPdf.sideColumnDropped`.
+  final bool sideColumnDropped;
+
   double get aspectRatio => pageFormat.width / pageFormat.height;
 }
 
 /// Builds the preview from the active draft with the same call Export uses
-/// (`generateCvPdf(profile: draft)`), so the preview and the exported PDF have
-/// the same layout, fonts and page breaks. Rebuilt whenever the draft changes,
-/// e.g. after picking another template.
+/// (`CvPdfExporter.generate(profile: draft)`), so the preview and the exported
+/// PDF have the same layout, fonts and page breaks. Rebuilt whenever the draft
+/// changes, e.g. after picking another template.
 final cvPreviewPagesProvider = FutureProvider.autoDispose<CvPreviewPages>((
   ref,
 ) async {
   final draft = ref.watch(cvBuilderControllerProvider.select((s) => s.draft));
-  final pdf = await ref
-      .read(cvPdfServiceProvider)
-      .generateCvPdf(profile: draft);
+  // Rebuild when the CV gets, changes or loses a Design Studio layout.
+  await ref.watch(cvLayoutProvider(draft.id).future);
+  final pdf = await ref.read(cvPdfExporterProvider).render(profile: draft);
   final pages = await ref
       .read(cvPdfRasterizerProvider)
-      .rasterize(pdf, dpi: cvPreviewDpi);
+      .rasterize(pdf.bytes, dpi: cvPreviewDpi);
   return CvPreviewPages(
     profile: draft,
-    pdf: pdf,
+    pdf: pdf.bytes,
     pages: pages,
     pageFormat: CvPdfService.pageFormatFor(draft.paperSize),
+    sideColumnDropped: pdf.sideColumnDropped,
   );
 });

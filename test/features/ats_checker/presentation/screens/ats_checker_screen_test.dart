@@ -11,6 +11,8 @@ import 'package:careermatebd/features/ats_checker/presentation/widgets/ats_sever
 import 'package:careermatebd/features/cv_builder/data/repositories/cv_repository_impl.dart';
 import 'package:careermatebd/features/cv_builder/domain/entities/cv_profile.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
+import 'package:careermatebd/features/design_studio/data/repositories/hive_cv_layout_repository.dart';
+import 'package:careermatebd/features/design_studio/domain/entities/cv_layout.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
 import 'package:careermatebd/features/tailoring/presentation/screens/tailoring_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../../helpers/clipboard_mock.dart';
 import '../../../../helpers/design_cv.dart';
 import '../../../../helpers/fake_cv_repository.dart';
+import '../../../../helpers/memory_cv_layout_repository.dart';
 import '../../../../helpers/routed_screen_harness.dart';
 
 Future<RoutedScreen> _open(
@@ -65,6 +68,36 @@ void main() {
     expect(find.byType(AtsSeverityChip), findsNWidgets(report.issues.length));
     expect(find.text(AppStrings.atsFix), findsNWidgets(report.issues.length));
     expect(find.text(AppStrings.atsCheckedNow), findsOneWidget);
+  });
+
+  testWidgets('a CV whose own design has a side column is never said to '
+      'read well', (tester) async {
+    final cv = designCv();
+    await pumpRoutedScreen(
+      tester,
+      path: RouteNames.atsCheckerPath,
+      screen: const AtsCheckerScreen(),
+      overrides: [
+        cvRepositoryProvider.overrideWithValue(FakeCvRepository([cv])),
+        cvLayoutRepositoryProvider.overrideWithValue(
+          MemoryCvLayoutRepository({
+            cv.id: const CvLayout(
+              columns: StudioColumns.sidebarLeft,
+              sidebar: ['skills'],
+            ),
+          }),
+        ),
+      ],
+    );
+
+    expect(find.text(AppStrings.atsBodySideColumn), findsOneWidget);
+    for (final body in [
+      AppStrings.atsBodyStrong,
+      AppStrings.atsBodyGood,
+      AppStrings.atsBodyNeedsWork,
+    ]) {
+      expect(find.text(body), findsNothing);
+    }
   });
 
   testWidgets('an issue example is labelled once, not "Example: Example:"', (

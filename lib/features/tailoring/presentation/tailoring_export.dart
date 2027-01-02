@@ -1,6 +1,7 @@
 import 'package:careermatebd/app/constants/app_strings.dart';
 import 'package:careermatebd/features/subscription/presentation/export_gate.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_controller.dart';
+import 'package:careermatebd/shared/services/pdf/cv_pdf_exporter.dart';
 import 'package:careermatebd/shared/services/pdf/cv_pdf_service.dart';
 import 'package:careermatebd/shared/services/analytics/analytics_params.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,8 +39,8 @@ Future<void> saveAndExportTailored(WidgetRef ref, BuildContext context) async {
   if (profile == null) {
     return;
   }
-  final pdfService = ref.read(cvPdfServiceProvider);
-  final fileName = pdfService.buildFileName(profile);
+  final exporter = ref.read(cvPdfExporterProvider);
+  final fileName = ref.read(cvPdfServiceProvider).buildFileName(profile);
 
   await runGatedExport(
     ref: ref,
@@ -48,7 +49,7 @@ Future<void> saveAndExportTailored(WidgetRef ref, BuildContext context) async {
     format: ExportFormat.share,
     cvId: _exportedCvId(ref, profile.id),
     export: () async {
-      final bytes = await pdfService.generateCvPdf(profile: profile);
+      final bytes = await exporter.generate(profile: profile);
       await Printing.sharePdf(bytes: bytes, filename: fileName);
     },
   );
@@ -62,8 +63,8 @@ Future<void> printTailored(WidgetRef ref, BuildContext context) async {
   if (profile == null) {
     return;
   }
-  final pdfService = ref.read(cvPdfServiceProvider);
-  final fileName = pdfService.buildFileName(profile);
+  final exporter = ref.read(cvPdfExporterProvider);
+  final fileName = ref.read(cvPdfServiceProvider).buildFileName(profile);
 
   await runGatedExport(
     ref: ref,
@@ -74,7 +75,7 @@ Future<void> printTailored(WidgetRef ref, BuildContext context) async {
     export: () => Printing.layoutPdf(
       name: fileName,
       onLayout: (format) =>
-          pdfService.generateCvPdf(profile: profile, pageFormat: format),
+          exporter.generate(profile: profile, pageFormat: format),
     ),
   );
 }

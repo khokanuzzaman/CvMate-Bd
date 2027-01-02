@@ -10,6 +10,7 @@ import 'package:careermatebd/features/cv_builder/domain/entities/experience_info
 import 'package:careermatebd/features/cv_builder/domain/entities/skill_info.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_builder_controller.dart';
 import 'package:careermatebd/features/cv_builder/presentation/controllers/cv_library_controller.dart';
+import 'package:careermatebd/features/design_studio/data/repositories/hive_cv_layout_repository.dart';
 import 'package:careermatebd/features/tailoring/domain/entities/tailor_outcome.dart';
 import 'package:careermatebd/features/tailoring/domain/entities/tailoring_result.dart';
 import 'package:careermatebd/features/tailoring/presentation/controllers/tailoring_stage.dart';
@@ -332,6 +333,13 @@ class TailoringController extends Notifier<TailoringState> {
 
     try {
       final saved = await ref.read(cvRepositoryProvider).saveCv(copy);
+      // The copy keeps the CV's own design, if it has one. The copy is
+      // saved either way: without it, it prints with its standard design.
+      try {
+        await ref
+            .read(cvLayoutRepositoryProvider)
+            .copyLayout(from: cv.id, to: saved.id);
+      } catch (_) {}
       ref.invalidate(cvLibraryControllerProvider);
 
       final nextCvs = [
