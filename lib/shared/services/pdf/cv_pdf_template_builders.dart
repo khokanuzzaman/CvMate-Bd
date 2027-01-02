@@ -412,78 +412,93 @@ final class CvPdfTemplateBuilders {
     CvProfile profile, {
     required pw.Widget Function(String title) sectionTitleBuilder,
   }) {
-    final widgets = <pw.Widget>[];
-
-    for (final section in profile.visibleSections) {
-      final title = section.titleOr(defaultSectionTitle(section.kind));
-      switch (section.kind) {
-        case CvSectionKind.summary:
-          _appendSimpleSection(
-            widgets,
-            title: title,
-            content: profile.professionalSummary,
-            sectionTitleBuilder: sectionTitleBuilder,
-          );
-        case CvSectionKind.objective:
-          _appendSimpleSection(
-            widgets,
-            title: title,
-            content: profile.careerObjective,
-            sectionTitleBuilder: sectionTitleBuilder,
-          );
-        case CvSectionKind.education:
-          _appendEducationSection(
-            widgets,
-            profile.education,
-            title: title,
-            sectionTitleBuilder: sectionTitleBuilder,
-          );
-        case CvSectionKind.experience:
-          _appendExperienceSection(
-            widgets,
-            profile.experiences,
-            title: title,
-            sectionTitleBuilder: sectionTitleBuilder,
-          );
-        case CvSectionKind.skills:
-          _appendSkillsSection(
-            widgets,
-            profile,
-            title: title,
-            sectionTitleBuilder: sectionTitleBuilder,
-          );
-        case CvSectionKind.projects:
-          _appendProjectsSection(
-            widgets,
-            profile.projects,
-            title: title,
-            sectionTitleBuilder: sectionTitleBuilder,
-          );
-        case CvSectionKind.training:
-          _appendTrainingSection(
-            widgets,
-            profile.trainings,
-            title: title,
-            sectionTitleBuilder: sectionTitleBuilder,
-          );
-        case CvSectionKind.languages:
-          _appendLanguagesSection(
-            widgets,
-            profile,
-            title: title,
-            sectionTitleBuilder: sectionTitleBuilder,
-          );
-        case CvSectionKind.custom:
-          _appendCustomSection(
-            widgets,
-            section.custom,
-            title: title,
-            sectionTitleBuilder: sectionTitleBuilder,
-          );
-      }
-    }
-
+    final widgets = <pw.Widget>[
+      for (final section in profile.visibleSections)
+        ...sectionWidgets(
+          profile,
+          section,
+          sectionTitleBuilder: sectionTitleBuilder,
+        ),
+    ];
     _ensureNotEmpty(widgets);
+    return widgets;
+  }
+
+  /// One section's widgets (title, content, closing gap), or nothing when the
+  /// section has no content. Every design draws its sections through this,
+  /// Design Studio included.
+  List<pw.Widget> sectionWidgets(
+    CvProfile profile,
+    CvSection section, {
+    required pw.Widget Function(String title) sectionTitleBuilder,
+  }) {
+    final widgets = <pw.Widget>[];
+    final title = section.titleOr(defaultSectionTitle(section.kind));
+    switch (section.kind) {
+      case CvSectionKind.summary:
+        _appendSimpleSection(
+          widgets,
+          title: title,
+          content: profile.professionalSummary,
+          sectionTitleBuilder: sectionTitleBuilder,
+        );
+      case CvSectionKind.objective:
+        _appendSimpleSection(
+          widgets,
+          title: title,
+          content: profile.careerObjective,
+          sectionTitleBuilder: sectionTitleBuilder,
+        );
+      case CvSectionKind.education:
+        _appendEducationSection(
+          widgets,
+          profile.education,
+          title: title,
+          sectionTitleBuilder: sectionTitleBuilder,
+        );
+      case CvSectionKind.experience:
+        _appendExperienceSection(
+          widgets,
+          profile.experiences,
+          title: title,
+          sectionTitleBuilder: sectionTitleBuilder,
+        );
+      case CvSectionKind.skills:
+        _appendSkillsSection(
+          widgets,
+          profile,
+          title: title,
+          sectionTitleBuilder: sectionTitleBuilder,
+        );
+      case CvSectionKind.projects:
+        _appendProjectsSection(
+          widgets,
+          profile.projects,
+          title: title,
+          sectionTitleBuilder: sectionTitleBuilder,
+        );
+      case CvSectionKind.training:
+        _appendTrainingSection(
+          widgets,
+          profile.trainings,
+          title: title,
+          sectionTitleBuilder: sectionTitleBuilder,
+        );
+      case CvSectionKind.languages:
+        _appendLanguagesSection(
+          widgets,
+          profile,
+          title: title,
+          sectionTitleBuilder: sectionTitleBuilder,
+        );
+      case CvSectionKind.custom:
+        _appendCustomSection(
+          widgets,
+          section.custom,
+          title: title,
+          sectionTitleBuilder: sectionTitleBuilder,
+        );
+    }
     return widgets;
   }
 
